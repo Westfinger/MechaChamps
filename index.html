@@ -74,7 +74,7 @@ canvas{display:block}
 .sp .go{width:100%;margin-top:8px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 button.go.alt{background:#fff;box-shadow:0 6px 0 #8aa}
-@media(max-width:820px){.screen.shop{grid-template-columns:minmax(0,1fr);grid-template-rows:34vh auto auto;overflow:auto;align-content:start}.shop .sp{max-height:none}.shop .mid{grid-row:1}.shop #shopL{grid-row:2}.shop #shopR{grid-row:3}}
+@media(max-width:820px) and (min-height:521px){.screen.shop{grid-template-columns:minmax(0,1fr);grid-template-rows:34vh auto auto;overflow:auto;align-content:start}.shop .sp{max-height:none}.shop .mid{grid-row:1}.shop #shopL{grid-row:2}.shop #shopR{grid-row:3}}
 .ladder{list-style:none;margin:14px 0;padding:0;text-align:left;display:grid;gap:8px}
 .ladder li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(8,14,40,.85);border:2px solid #3b4fd8;border-radius:12px;padding:8px 12px;transform:skewX(-6deg)}
 .ladder li>*{transform:skewX(6deg)}
@@ -263,7 +263,7 @@ button.fab{position:fixed;right:18px;bottom:18px;z-index:7;display:flex;align-it
 button.fab svg{width:38px;height:38px;flex:none}
 #shop #shopR{align-self:start;max-height:calc(100vh - 124px)}
 #shopR .go{margin-top:12px}
-@media(max-width:820px){button.fab{font-size:20px;min-height:56px;padding:12px 20px}button.fab svg{width:28px;height:28px}.screen.shop{padding-bottom:90px}#shop #shopR{max-height:none}}
+@media(max-width:820px) and (min-height:521px){button.fab{font-size:20px;min-height:56px;padding:12px 20px}button.fab svg{width:28px;height:28px}.screen.shop{padding-bottom:90px}#shop #shopR{max-height:none}}
 /* Personalización */
 .pt{margin:0 0 10px}
 .pt h4{margin:12px 0 6px;font:14px 'Share Tech Mono',monospace;color:var(--cy);letter-spacing:.12em;text-transform:uppercase}
@@ -395,6 +395,121 @@ button.link:active,.linkbtn:active{transform:translateY(2px)}
 @media (max-height:500px){.panel{top:16px}.panel h2{margin-top:-16px}#dunHud{top:auto;bottom:6px}}
 @media (max-width:700px){#hint{white-space:normal;max-width:96vw;text-align:center;line-height:1.7}}
 #dunTitle,#stageName{font-size:clamp(30px,6.4vw,58px);overflow-wrap:anywhere}
+.meter.chg.full .bar i{background:linear-gradient(90deg,#ffb21a,#fff2a0,#ffb21a);background-size:200% 100%;animation:chgGold 1s linear infinite;box-shadow:0 0 8px #ffd23f}
+@keyframes chgGold{to{background-position:-200% 0}}
+.row.sealed span::after{content:' 🔒';font-size:10px}
+.row span{white-space:nowrap}
+.row.sealed .bar{box-shadow:inset 0 0 0 1px #9fb4ff,0 0 6px rgba(140,170,255,.6)}
+.edgeArr{position:absolute;display:none;pointer-events:none;font-size:22px;line-height:1;text-shadow:0 0 6px #000,0 0 2px #000;z-index:3}
+
+/* ===== móvil apaisado / pantallas bajas ===== */
+@media (max-height:520px){
+  .screen{padding:8px}
+  .card{padding:12px 18px 12px}
+  .card.wide{width:min(96vw,960px)}
+  .card h1{font-size:clamp(26px,10vh,40px)}
+  .card p{font-size:13px;margin:4px 0}
+  .card .stage,.card .note{font-size:11px}
+  .card .nuts{font-size:14px;margin:2px 0}
+  .btns{gap:8px;margin-top:6px}
+  button.go{font-size:15px;padding:8px 18px;min-height:40px}
+  .linkbtn,button.link{font-size:11px;min-height:30px;padding:4px 10px}
+  button.fab{right:8px;bottom:8px;font-size:14px;min-height:42px;padding:6px 14px 6px 10px;gap:8px}
+  button.fab svg{width:22px;height:22px}
+  .ladder li{padding:4px 8px;min-height:0}
+  .ladder b{font-size:13px}.ladder small{font-size:10px}
+  #champ .card{max-height:calc(100vh - 16px);overflow:auto}
+  #champText{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #dunIntro{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .bestiary{gap:6px}
+  /* tienda: ofertas en dos columnas compactas */
+  .offers{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+  .offers .inv{padding:6px 8px;margin:0}
+  .offers img,.inv img,.thumb{width:56px!important;height:56px!important}
+  #store .card > p:first-of-type{display:none}
+  /* taller */
+  .screen.shop{grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,210px);gap:6px;padding:6px}
+  .shop .sp{padding:10px 10px 10px}
+  .sp h2{font-size:22px;margin:0 0 4px}
+  #shopL > .note{display:none}
+  .tabs{gap:4px}
+  .tabs button{min-height:30px;font-size:11px;padding:2px 8px}
+  .inv{padding:6px 8px;margin-bottom:6px}
+  .inv .ch span,.opt .ch span{font-size:10px}
+  .acts button{min-height:32px;font-size:11px;padding:2px 8px}
+  #shopR h3{font-size:15px;margin:0}
+  #shopR .nuts{font-size:13px;margin:2px 0}
+  #sum{font-size:11px}
+  #sum .bar{height:6px}
+  #shop #shopR{max-height:calc(100vh - 70px)}
+  .dragHint{display:none}
+  /* combate: marcadores y botones más pequeños */
+  #msg{font-size:clamp(30px,11vh,54px)!important}
+  #wins{font-size:12px;top:6px}
+  #dunHud{font-size:10px}
+  /* opciones */
+  #optPanel .sp,#optPanel .card{max-height:calc(100vh - 16px);overflow:auto;padding:12px 16px}
+  #optTitle{font-size:24px}
+  .optRow{margin:4px 0}
+  /* menú de modos */
+  .mCard small{font-size:10px}
+}
+@media (max-height:520px){
+  body.touch .tb{width:60px;height:60px;font-size:11px;transform:none}
+  body.touch #stick{width:120px;height:120px;left:18px;bottom:18px;transform:none}
+  body.touch #knob{left:35px;top:35px;width:50px;height:50px}
+  body.touch #tPunch{right:16px;bottom:78px}
+  body.touch #tShot{right:86px;bottom:22px}
+  body.touch #tDash{right:14px;bottom:6px;width:54px;height:54px}
+  body.touch #tGuard{right:156px;bottom:8px;width:54px;height:54px}
+  body.touch #tSpec{right:88px;bottom:96px;width:54px;height:54px;font-size:10px}
+  body.touch #tTgt{right:16px;bottom:150px;width:50px;height:50px;font-size:10px}
+  body.touch #tPrev{right:150px;bottom:160px;width:40px;height:40px}
+  body.touch #tNext{right:96px;bottom:160px;width:40px;height:40px}
+  #optBtn{width:38px;height:38px;top:6px;right:6px}#optBtn svg{width:22px;height:22px}
+  #en{right:50px}
+  .panel{width:min(200px,25vw)}
+  .row{grid-template-columns:52px minmax(0,1fr);font-size:9px}.meter span{font-size:9px}
+  #shop #shopR{margin-top:40px}
+  #dunTitle,#stageName,#stageTitle{font-size:clamp(24px,9vh,38px)!important}
+}
+#champText,#dunIntro{display:none!important}
+.bestDD{margin:6px auto 4px;max-width:900px;text-align:left}
+.bestDD summary{list-style:none;cursor:pointer;display:inline-flex;gap:10px;align-items:center;font:14px 'Share Tech Mono',monospace;letter-spacing:.08em;color:#ff8a7a;background:linear-gradient(180deg,#2c3447,#161b28);box-shadow:inset 0 0 0 1px #6a3a40;clip-path:var(--cutS);padding:8px 16px;min-height:36px}
+.bestDD summary::-webkit-details-marker{display:none}
+.bestDD summary span{transition:transform .2s;font-size:11px}
+.bestDD[open] summary span{transform:rotate(180deg)}
+.bestDD summary:hover{color:#fff;box-shadow:inset 0 0 0 1px #ff5a4a}
+.bestDD{text-align:center}.bestDD .bestiary{text-align:left;margin-top:8px}
+
+/* ===== menú de mazmorra temático ===== */
+#dungeonScr{background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(0,0,0,.65) 100%)}
+#dungeonScr .card{background:linear-gradient(180deg,rgba(20,14,12,.72),rgba(12,9,8,.82));backdrop-filter:blur(2px)}
+#dungeonScr::before,#dungeonScr::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
+#dungeonScr[data-dun="factory"] .card{box-shadow:inset 0 0 0 2px #ff6a2a,0 0 40px rgba(255,90,30,.35)}
+#dungeonScr[data-dun="factory"] .card::before{background:repeating-linear-gradient(-45deg,#ff6a2a 0 14px,#14100c 14px 28px)!important}
+#dungeonScr[data-dun="factory"] #dunTitle{color:#ffb347;text-shadow:0 0 18px rgba(255,90,20,.8),0 4px 0 #6a1a08;animation:neonFlick 4s infinite}
+#dungeonScr[data-dun="factory"] .stage{color:#ff8a4a}
+#dungeonScr[data-dun="factory"]::after{background:radial-gradient(2px 2px at 10% 90%,#ffb040,transparent),radial-gradient(2px 2px at 30% 95%,#ff7a20,transparent),radial-gradient(3px 3px at 55% 92%,#ffd060,transparent),radial-gradient(2px 2px at 75% 96%,#ff8a30,transparent),radial-gradient(2px 2px at 90% 94%,#ffb040,transparent);background-size:100% 100%;animation:embers 3.5s linear infinite}
+#dungeonScr[data-dun="factory"]::before{background:linear-gradient(0deg,rgba(255,80,20,.22),transparent 40%);animation:heat 2.2s ease-in-out infinite alternate}
+#dungeonScr[data-dun="sewer"] .card{background:linear-gradient(180deg,rgba(8,20,12,.74),rgba(5,12,8,.84));box-shadow:inset 0 0 0 2px #7aff3a,0 0 40px rgba(110,255,60,.3)}
+#dungeonScr[data-dun="sewer"] .card::before{background:repeating-linear-gradient(-45deg,#7aff3a 0 14px,#0a1408 14px 28px)!important}
+#dungeonScr[data-dun="sewer"] #dunTitle{color:#b8ff6a;text-shadow:0 0 20px rgba(120,255,60,.8),0 4px 0 #1a4a0a;animation:toxic 3s ease-in-out infinite}
+#dungeonScr[data-dun="sewer"] .stage{color:#8aff5a}
+#dungeonScr[data-dun="sewer"]::before{background:linear-gradient(0deg,rgba(90,255,40,.25),transparent 35%);animation:heat 3s ease-in-out infinite alternate}
+#dungeonScr[data-dun="sewer"]::after{background:radial-gradient(circle at 12% 100%,rgba(160,255,90,.7) 0 4px,transparent 5px),radial-gradient(circle at 34% 100%,rgba(160,255,90,.6) 0 6px,transparent 7px),radial-gradient(circle at 61% 100%,rgba(160,255,90,.7) 0 3px,transparent 4px),radial-gradient(circle at 83% 100%,rgba(160,255,90,.6) 0 5px,transparent 6px);animation:bubbles 4s ease-in infinite}
+#dungeonScr[data-dun="sewer"] .dunPick button[aria-pressed="true"]{background:#7aff3a;color:#0a1408}
+#dungeonScr[data-dun="factory"] .dunPick button[aria-pressed="true"]{background:#ff6a2a;color:#14100c}
+#dungeonScr .bestDD summary{color:inherit}
+#dungeonScr[data-dun="sewer"] .bestDD summary{color:#b8ff6a;box-shadow:inset 0 0 0 1px #3a7a2a}
+#dungeonScr .card.dunIn{animation:dunIn .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes dunIn{from{transform:translateY(30px) scale(.94);opacity:0}to{transform:none;opacity:1}}
+@keyframes neonFlick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
+@keyframes toxic{0%,100%{text-shadow:0 0 14px rgba(120,255,60,.6),0 4px 0 #1a4a0a}50%{text-shadow:0 0 30px rgba(160,255,90,1),0 4px 0 #1a4a0a}}
+@keyframes embers{from{transform:translateY(0);opacity:1}to{transform:translateY(-60vh);opacity:0}}
+@keyframes bubbles{from{transform:translateY(0);opacity:.9}to{transform:translateY(-45vh);opacity:0}}
+@keyframes heat{from{opacity:.6}to{opacity:1}}
+@media (min-width:901px){#dungeonScr{place-items:center start;padding-left:4vw}#dungeonScr .card{width:min(46vw,560px)}}
 </style>
 </head>
 <body>
@@ -444,7 +559,7 @@ button.link:active,.linkbtn:active{transform:translateY(2px)}
   <div class="card wide">
     <p class="stage" id="stagePlace"></p>
     <h1 id="stageTitle">CAMPEONATO</h1>
-    <p id="champText"></p>
+    <p id="champText" hidden></p>
     <p class="nuts" id="hubNuts"></p>
     <ul class="ladder" id="ladder"></ul>
     <div class="btns"><button class="go" id="nextBtn">¡COMBATE!</button><button class="go alt" id="champShopBtn">TALLER</button></div>
@@ -457,13 +572,13 @@ button.link:active,.linkbtn:active{transform:translateY(2px)}
     <p class="stage">Modo mazmorra</p>
     <div class="tabs dunPick" id="dunPick"></div>
     <h1 id="dunTitle">LA FÁBRICA ABANDONADA</h1>
-    <p id="dunIntro"></p>
+    <details class="bestDD" id="bestDD"><summary>👾 ENEMIGOS DE ESTA MAZMORRA <span>▼</span></summary><div class="bestiary" id="bestiary"></div></details>
+    <p id="dunIntro" hidden></p>
     <p class="nuts" id="dunNuts"></p>
     <p class="note warn" id="dunMsg"></p>
     <p class="note" id="dunRecord"></p>
     <div class="tabs dunLvls" id="dunLvls"></div>
     <p class="note" id="dunLvlNote"></p>
-    <div class="bestiary" id="bestiary"></div>
     <div class="btns"><button class="go" id="dunGoBtn">ENTRAR · 100 TUERCAS</button><button class="go alt" id="dunShopBtn">TALLER</button></div>
     <button class="linkbtn back" id="dunBackBtn">Volver</button>
   </div>
@@ -587,7 +702,7 @@ const CAT = {
     {id:'visor', name:'Visor', desc:'Equilibrada. Un 12% de tus golpes y disparos son críticos. Especial: rayo visor.', crit:.12, special:'beam', sname:'RAYO VISOR'},
     {id:'horns', name:'Cuernos', desc:'Agresiva. Golpes cuerpo a cuerpo +20%. Especial: embestida.', meleeMul:1.2, special:'charge', sname:'EMBESTIDA'},
     {id:'antenna', name:'Antena', desc:'Táctica. Disparas un 25% más rápido y apuntas mejor. Especial: bombardeo de misiles.', shotCdMul:.75, aim:.2, special:'missiles', sname:'BOMBARDEO'},
-    {id:'skull', name:'Calavera', desc:'Vampírica. Tus golpes reparan tu pieza más dañada. Especial: grito sónico que aturde.', lifesteal:.15, special:'scream', sname:'GRITO SÓNICO'},
+    {id:'skull', name:'Calavera', desc:'Vampírica. Tus golpes reparan tu pieza más dañada. Especial: grito sónico que aturde.', lifesteal:.06, special:'scream', sname:'GRITO SÓNICO'},
     {id:'dome', name:'Cúpula', desc:'Defensiva. Tu guardia gasta un 40% menos. Especial: escudo total de 4 segundos.', guardMul:.6, special:'shield', sname:'ESCUDO TOTAL'},
   ],
   core:[
@@ -891,8 +1006,11 @@ const sfx = {
 };
 
 // ---------- Escena ----------
-const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const MOBILE = matchMedia('(pointer:coarse)').matches || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+const COMPACT = () => innerHeight <= 520 || innerWidth <= 600 || document.body.classList.contains('touch');
+const autoPR = () => MOBILE ? Math.min(devicePixelRatio, 1.35) : Math.min(devicePixelRatio, 2);
+const renderer = new THREE.WebGLRenderer({antialias:!MOBILE, powerPreference:'high-performance'});
+renderer.setPixelRatio(autoPR());
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 document.body.prepend(renderer.domElement);
@@ -913,7 +1031,7 @@ const camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, .1, 200);
 const hemi = new THREE.HemisphereLight(0xffffff, 0x6a7fd0, .6); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff4e0, .95);
 sun.position.set(8,16,6); sun.castShadow = true;
-sun.shadow.mapSize.set(1024,1024);
+sun.shadow.mapSize.set(MOBILE ? 512 : 1024, MOBILE ? 512 : 1024);
 Object.assign(sun.shadow.camera, {left:-15,right:15,top:15,bottom:-15});
 scene.add(sun);
 
@@ -2189,7 +2307,7 @@ const smokeMat = new THREE.MeshBasicMaterial({color:0x444455, transparent:true, 
 
 function reset(){
   lockOn = false;
-  dungeon.mobs?.forEach(m => scene.remove(m.b.group));
+  dungeon.mobs?.forEach(m => { scene.remove(m.b.group); killMarker(m); }); edgeArrows.forEach(e => e.style.display = 'none'); crowdK = ghostK = 0;
   dungeon = {on:false, mobs:[]}; $('dunHud').hidden = true; $('en').style.visibility = ''; $('fade').style.opacity = 0;
   if (P) P.face = 0;
   [P,E].forEach(f => f && f.r && !f.mob && scene.remove(f.r.group));
@@ -2198,6 +2316,7 @@ function reset(){
   sparks.forEach(s => scene.remove(s.m)); sparks = [];
   smokes.forEach(s => scene.remove(s.m)); smokes = [];
   fx.forEach(e => scene.remove(e.m)); fx = [];
+  waves.forEach(w => scene.remove(w.g)); waves = [];
   nums.forEach(n => n.el.remove()); nums = [];
   P = makeFighter('VOLTA', PLAYER_COLS, -5, true, paintedLo(debugLo || equippedLo()));
   E = makeFighter(rival.name, rival.colors, 5, false, enemyLo);
@@ -2236,6 +2355,7 @@ function updBars(){
       const i = row.querySelector('i'); i.style.width = pct+'%';
       i.style.background = pct>50 ? '#4fe07a' : pct>25 ? '#ffd23f' : '#ff4a3d';
       row.classList.toggle('dead', q.hp<=0);
+      if (p.id === 'core') row.classList.toggle('sealed', coreSealed(f));
     });
 }
 function updNuts(){ const t = save.nuts + ' tuercas'; for (const id of ['wins','hubNuts','storeNuts','shopNuts','dunNuts']) $(id).textContent = t; }
@@ -2246,6 +2366,7 @@ function say(t, dur=1){ $('msg').textContent = t; $('msg').style.opacity = 1; ms
 const alive = (f,id) => f.parts[id]?.hp > 0;
 const TGT = ['core','armR','armL','legs'];
 const facing = (f, other) => { const d = other.pos.clone().sub(f.pos).setY(0).normalize(); return Math.sin(f.face)*d.x + Math.cos(f.face)*d.z; };
+function coreSealed(t){ return !!t && !t.mob && t.parts && PARTS.every(p => p.id === 'core' || !t.parts[p.id] || t.parts[p.id].hp > 0); }
 function damage(t, dmg, from, o={}){
   if (t === P) dmg *= [.7, 1, 1.3][opt.diff] ?? 1;   // dificultad elegida en opciones
   if (t === P && from === E && E?.ai?.d?.dmg) dmg *= E.ai.d.dmg;   // ajuste de daño de cada rival
@@ -2264,6 +2385,14 @@ function damage(t, dmg, from, o={}){
   if (!pick){
     let sum = cands.reduce((a,p)=>a+p.w,0), r = Math.random()*sum; pick = cands[0];
     for (const p of cands){ r -= p.w; if (r<=0){ pick = p; break; } }
+  }
+  // núcleo blindado: no se puede dañar hasta que se rompa al menos otra pieza
+  if (pick && pick.id === 'core' && coreSealed(t)){
+    const limbs = cands.filter(p => p.id !== 'core');
+    if (limbs.length){
+      if (from === P && want === 'core' && (t.sealMsgT||0) <= 0){ say('¡NÚCLEO BLINDADO! Rompe otra pieza', 1); t.sealMsgT = 3; }
+      pick = limbs[Math.floor(Math.random()*limbs.length)];
+    }
   }
   const crit = from && Math.random() < from.st.crit;
   if (crit) dmg = Math.round(dmg*1.6);
@@ -2332,6 +2461,41 @@ function billboard(geo, color, pos, life, s0, s1, spin=0){
   const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({color, transparent:true, depthTest:false, side:THREE.DoubleSide}));
   m.renderOrder = 10; m.position.copy(pos); scene.add(m);
   fx.push({m, t:0, life, s0, s1, rot:Math.random()*6, spin});
+}
+// onda expansiva en el suelo: sale del atacante y crece hasta su alcance máximo.
+// onHit(target) se llama cuando el frente de la onda alcanza a cada objetivo.
+let waves = [];
+const waveFrontGeo = new THREE.RingGeometry(.9, 1, 72), waveFillGeo = new THREE.CircleGeometry(1, 72), waveEdgeGeo = new THREE.RingGeometry(.97, 1, 72);
+function groundWave(center, color, maxR, dur, targets=[], onHit=null, minR=0){
+  const g = new THREE.Group(); g.position.set(center.x, .06, center.z);
+  const mk = (geo, op, add) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({color, transparent:true, opacity:op, side:THREE.DoubleSide, depthWrite:false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending})); m.rotation.x = -Math.PI/2; m.renderOrder = 9; g.add(m); return m; };
+  const fill = mk(waveFillGeo, .18, false), front = mk(waveFrontGeo, .95, true), front2 = mk(waveFrontGeo, .6, true), edge = mk(waveEdgeGeo, .55, false);
+  front2.material.color.set(0xffffff); edge.scale.setScalar(maxR);
+  // anillo interior del radio mínimo (ondas que no golpean de cerca)
+  let inner = null; if (minR > 0){ inner = mk(waveEdgeGeo, .45, false); inner.scale.setScalar(minR); }
+  // pilares de polvo/chispas en el frente
+  scene.add(g);
+  waves.push({g, fill, front, front2, edge, inner, color, maxR, minR, dur, t:0, targets, onHit, done:new Set(), sparkT:0, c:center.clone().setY(0)});
+}
+function stepWaves(dt){
+  for (const w of waves){
+    w.t += dt; const k = Math.min(1, w.t/w.dur), e = 1 - Math.pow(1-k, 2.2), r = Math.max(.05, w.maxR*e), fade = w.t > w.dur ? Math.max(0, 1 - (w.t-w.dur)/.35) : 1;
+    w.front.scale.setScalar(r); w.front2.scale.setScalar(Math.max(.05, r*.985));
+    w.fill.scale.setScalar(r);
+    w.front.material.opacity = .95*fade; w.front2.material.opacity = .6*fade*(1-k*.5);
+    w.fill.material.opacity = .2*fade*(1-k*.4);
+    w.edge.material.opacity = (.35 + .3*Math.abs(Math.sin(w.t*18)))*fade;
+    if (w.inner) w.inner.material.opacity = .4*fade;
+    w.sparkT -= dt;
+    if (k < 1 && w.sparkT <= 0){ w.sparkT = .03; for (let i=0;i<3;i++){ const a = Math.random()*Math.PI*2; spark(w.c.clone().add(new THREE.Vector3(Math.cos(a)*r, .15, Math.sin(a)*r)), 1, w.color); } }
+    if (w.onHit && k <= 1) for (const tg of w.targets){
+      if (!tg || tg.ko || w.done.has(tg)) continue;
+      const d = Math.hypot(tg.pos.x - w.c.x, tg.pos.z - w.c.z);
+      if (d <= r + .5 && d >= w.minR - .5){ w.done.add(tg); w.onHit(tg, d); }
+    }
+    if (w.t >= w.dur + .35){ scene.remove(w.g); w.g.children.forEach(m => m.material.dispose()); }
+  }
+  waves = waves.filter(w => w.t < w.dur + .35);
 }
 let nums = [];
 function dmgNum(pos, n, broke, onPlayer, crit, blocked){
@@ -2517,18 +2681,15 @@ function trySpecial(f){
     }, i*130);
   } else if (kind === 'scream'){
     f.specT = .4;
-    billboard(ringGeo, 0xff8ad8, head, .5, .5, 9); billboard(ringGeo, 0xffffff, head, .35, .3, 7);
     shake = .6;
-    if (other.pos.distanceTo(f.pos) < 5.5){
-      const res = damage(other, Math.round(16*k), f, {pierce:true, special:true});
-      if (res){ impact(other.pos.clone().setY(1.4), other, f, res, 1.1, 0xff8ad8); other.stun = Math.max(other.stun, 1.5); }
-    }
-    if (dungeon.on && f === P) for (const m of dungeon.mobs){
-      if (m === other || m.ko || m.pos.distanceTo(f.pos) > 5.5) continue;
-      const r2 = damage(m, Math.round(16*k), f, {pierce:true, special:true});
-      if (r2){ impact(m.pos.clone().setY(1), m, f, r2, 1, 0xff8ad8); m.stun = Math.max(m.stun, 1.5); }
-    }
-    repair(f, 20*k);
+    const tg = dungeon.on && f === P ? dungeon.mobs.filter(m => !m.ko) : [other];
+    if (!tg.includes(other)) tg.push(other);
+    groundWave(f.pos, 0xff8ad8, 5.5, .45, tg, (t) => {
+      if (f.ko) return;
+      const res = damage(t, Math.round(16*k), f, {pierce:true, special:true});
+      if (res){ impact(t.pos.clone().setY(t === other && !t.T ? 1.4 : 1), t, f, res, 1.1, 0xff8ad8); t.stun = Math.max(t.stun || 0, 1.5); }
+    });
+    repair(f, 8*k);
   } else if (kind === 'shield'){
     f.shieldT = 4; f.sta = 100;
   }
@@ -2762,14 +2923,16 @@ function partPos(f, id, out){
 // Si el juego va a tirones, baja la resolución y luego quita las sombras.
 const perf = {t:0, n:0, lvl:0};
 function perfCheck(dt){
-  if (opt.quality !== 'auto' || mode !== 'fight' || !running || document.hidden || dt > .5 || perf.lvl >= 2) return;
+  if (opt.quality !== 'auto' || document.hidden || dt > .5 || perf.lvl >= 3) return;
+  if (!MOBILE && (mode !== 'fight' || !running)) return;
   perf.t += dt; perf.n++;
-  if (perf.t < 3) return;
+  if (perf.t < (MOBILE ? 2 : 3)) return;
   const fps = perf.n/perf.t; perf.t = 0; perf.n = 0;
-  if (fps > 42) return;
+  if (fps > (MOBILE ? 48 : 42)) return;
   perf.lvl++;
   if (perf.lvl === 1){ renderer.setPixelRatio(Math.min(devicePixelRatio, 1)); renderer.setSize(innerWidth, innerHeight); }
-  else { sun.castShadow = false; }
+  else if (perf.lvl === 2){ sun.castShadow = false; }
+  else { renderer.setPixelRatio(.75); renderer.setSize(innerWidth, innerHeight); }
 }
 
 // ---------- Bucle ----------
@@ -2919,8 +3082,34 @@ function animate(f, other, dir, sp, dt){
   }
   if (f.ko && !f.koThud && g.rotation.x < -1.1){ f.koThud = true; thud(.7); shake = Math.max(shake, .3); }
 }
+// especial listo: resplandor dorado y luz dorada sobre la cabeza
+function specReady(f, dt){
+  const ready = f.chg >= 100 && !f.ko;
+  if (ready && !f.chgReady){
+    f.chgReady = true;
+    const c = f.pos.clone().setY(1.4);
+    glowFx(c, 0xffd23f, 3.2, .45, 2.2, .9); glowFx(c, 0xffffff, 1.6, .25, 2.4, .8);
+    spark(c, 22, 0xffd23f); f.goldT = .5;
+    if (f === P){ beep(880,.09,'triangle',.06); setTimeout(() => beep(1320,.16,'triangle',.06), 90); }
+  }
+  if (!ready) f.chgReady = false;
+  f.goldT = Math.max(0, (f.goldT||0) - dt);
+  // brillo dorado breve sobre el cuerpo
+  // aura dorada que se mantiene hasta lanzar el especial
+  if (!f.aura){
+    const sp = new THREE.Sprite(glowMat(0xffb000, .7)); sp.renderOrder = 8; sp.material.depthTest = false; sp.position.y = 1.5; sp.scale.set(3.4, 4.2, 1); sp.visible = false; f.r.group.add(sp); f.aura = sp;
+  }
+  f.auraOn = ready && f.goldT < .3;
+  f.aura.visible = f.auraOn;
+  if (f.auraOn){
+    f.auraT = (f.auraT||0) + dt; const p = .5 + .5*Math.sin(f.auraT*5);
+    f.aura.material.opacity = .45 + .25*p; f.aura.scale.set(3.4 + .6*p, 4.4 + .6*p, 1);
+    if (Math.random() < dt*12) glowFx(f.pos.clone().add(new THREE.Vector3((Math.random()-.5)*1.6, .3 + Math.random()*2.2, (Math.random()-.5)*1.6)), 0xffd23f, .35, .5, .2, .9);
+  }
+}
 function stepFighter(f, dir, dt){
   const other = f===P ? E : P;
+  specReady(f, dt); if (f.sealMsgT > 0) f.sealMsgT -= dt;
   f.punchCd = Math.max(0, f.punchCd-dt); f.shotCd = Math.max(0,f.shotCd-dt); f.dashCd = Math.max(0,f.dashCd-dt);
   f.flash = Math.max(0, f.flash-dt);
   f.stun = Math.max(0, f.stun-dt);
@@ -2985,8 +3174,9 @@ function stepFighter(f, dir, dt){
   if (f.r.spider) f.r.spider.forEach((lg, i) => { lg.rotation.x = moving ? Math.sin(f.walk*1.2 + i*Math.PI/2)*.3 : 0; });
   // parpadeo al recibir daño
   for (const m of f.r.flashMats){
-    m.emissive.setHex(f.flash>0 ? 0xffffff : 0x000000);
-    m.emissiveIntensity = f.flash>0 ? .9 : 0;
+    if (f.flash > 0){ m.emissive.setHex(0xffffff); m.emissiveIntensity = .9; }
+    else if (f.goldT > 0 || f.auraOn){ m.emissive.setHex(0xffb000); m.emissiveIntensity = Math.max(Math.min(1, f.goldT*2.4), f.auraOn ? .2 + .12*Math.sin((f.auraT||0)*5) : 0); }
+    else { m.emissive.setHex(0x000000); m.emissiveIntensity = 0; }
   }
   // humo en piezas rotas
   if (!alive(f,'core') || PARTS.some(p => !alive(f,p.id))){
@@ -3628,8 +3818,8 @@ function mobStep(m, dt, active){
       else if (k === 'snap'){ m.dashV.copy(to).multiplyScalar(11); m.dashT = .24; beep(160,.12,'square',.06,-80); }
       else if (k === 'sweep'){
         m.dashT = 0; m.spinT = .55; m.cd2 = m.enraged ? 3 : 4.2; thud(1.4); shake = Math.max(shake, .5); sfx.swing();
-        const c = m.pos.clone().setY(.4); billboard(ringGeo, 0x7aff3a, c, .35, .4, 12); spark(c, 18, 0xc0ff80);
-        if (dist < 5.6 && P.dashT <= 0) mobHitP(m, Math.round(T.dmg*.7), 1.5);
+        const c = m.pos.clone().setY(.4); spark(c, 18, 0xc0ff80);
+        groundWave(m.pos, 0x7aff3a, 5.6, .4, [P], () => { if (!m.ko && P.dashT <= 0) mobHitP(m, Math.round(T.dmg*.7), 1.5); });
       }
       else if (k === 'acid'){
         const o = m.pos.clone().setY(1.5).add(new THREE.Vector3(Math.sin(m.face), 0, Math.cos(m.face)).multiplyScalar(3.2));
@@ -3650,13 +3840,12 @@ function mobStep(m, dt, active){
       else if (k === 'stomp'){
         m.dashT = 0; shake = Math.max(shake, .9); thud(2);
         const c = m.pos.clone().setY(.2);
-        billboard(ringGeo, 0xff5040, c, .45, .5, 9); billboard(ringGeo, 0xffffff, c, .3, .4, 7);
         spark(c, 30, 0xffa040);
-        if (dist < 6 && P.dashT <= 0) mobHitP(m, Math.round(18*(1 + .3*(dungeon.lvl||0))), 1.3);
+        groundWave(m.pos, 0xff5040, 6, .5, [P], () => { if (!m.ko && P.dashT <= 0) mobHitP(m, Math.round(18*(1 + .3*(dungeon.lvl||0))), 1.3); });
         if (m.enraged && !m.second){   // segunda onda, más grande
           m.second = true;
-          setTimeout(() => { m.second = false; if (m.ko || !dungeon.on || dungeon.over) return; const c2 = m.pos.clone().setY(.2); billboard(ringGeo, 0xff5040, c2, .5, .5, 13); spark(c2, 20, 0xffa040); shake = Math.max(shake, .7); thud(1.6);
-            const d2 = P.pos.distanceTo(m.pos); if (d2 > 3 && d2 < 8.5 && P.dashT <= 0) mobHitP(m, Math.round(12*(1 + .3*(dungeon.lvl||0))), 1); }, 550);
+          setTimeout(() => { m.second = false; if (m.ko || !dungeon.on || dungeon.over) return; const c2 = m.pos.clone().setY(.2); spark(c2, 20, 0xffa040); shake = Math.max(shake, .7); thud(1.6);
+            groundWave(m.pos, 0xff7a30, 8.5, .65, [P], () => { if (!m.ko && P.dashT <= 0) mobHitP(m, Math.round(12*(1 + .3*(dungeon.lvl||0))), 1); }, 3); }, 550);
         }
       }
     }
@@ -3735,9 +3924,9 @@ function underStep(m, dt, active){
   if (m.underT >= 2.15 || !active){
     m.under = false; scene.remove(m.warn); m.warn = null; m.state = 'move';
     const c = m.pos.clone().setY(.4);
-    billboard(ringGeo, 0x7aff3a, c, .45, .5, 11); billboard(ringGeo, 0xffffff, c, .3, .4, 7); spark(c, 40, 0x9aff5a); glowFx(c, 0x7aff3a, 5, .3, 1.8);
+    spark(c, 40, 0x9aff5a); glowFx(c, 0x7aff3a, 5, .3, 1.8);
     shake = Math.max(shake, 1); thud(2.2);
-    if (active && P.pos.distanceTo(m.pos) < 3.1 && P.dashT <= 0) mobHitP(m, Math.round(T.dmg*1.1), 1.9);
+    if (active) groundWave(m.pos, 0x7aff3a, 3.1, .3, [P], () => { if (P.dashT <= 0) mobHitP(m, Math.round(T.dmg*1.1), 1.9); });
     m.stun = 1.9; m.dazed = 1.9; m.cd = .6; say('¡EXPUESTO!', 1.3);
   }
 }
@@ -3748,9 +3937,72 @@ function summonMobs(list){
   }
   say('¡REFUERZOS!', 1); updDunHud();
 }
+// ---- visibilidad de enemigos pequeños en la mazmorra ----
+const mkGM = (c, op, dt=false) => new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:op, depthTest:dt, depthWrite:false, side:THREE.DoubleSide, polygonOffset:dt, polygonOffsetFactor:-2, polygonOffsetUnits:-2});
+const mobRingGeo = new THREE.RingGeometry(.86, 1, 40), mobDotGeo = new THREE.CircleGeometry(1, 36);
+let crowdK = 0, ghostK = 0;
+function mobMarker(m){
+  if (m.mk) return m.mk;
+  const g = new THREE.Group(); g.renderOrder = 20;
+  const ring = new THREE.Mesh(mobRingGeo, mkGM(m.T.boss ? 0xff2a2a : 0xff4a3d, .9, true)); ring.rotation.x = -Math.PI/2; ring.renderOrder = 2;
+  const dot = new THREE.Mesh(mobDotGeo, mkGM(0xff2a2a, .18, true)); dot.rotation.x = -Math.PI/2; dot.renderOrder = 1;
+  const tri = new THREE.Shape(); tri.moveTo(-.22,.28); tri.lineTo(.22,.28); tri.lineTo(0,-.05); tri.lineTo(-.22,.28);
+  const arrow = new THREE.Mesh(new THREE.ShapeGeometry(tri), mkGM(0xff5a4a, .95)); arrow.renderOrder = 21;
+  g.add(ring, dot, arrow); g.userData = {ring, dot, arrow};
+  const sc = Math.max(.9, m.T.r*1.45); ring.scale.setScalar(sc); dot.scale.setScalar(sc);
+  scene.add(g); m.mk = g; return g;
+}
+function killMarker(m){ if (m.mk){ scene.remove(m.mk); m.mk.traverse(o => { if (o.material) o.material.dispose(); }); m.mk = null; } }
+const edgeArrows = [];
+function edgeArrow(i){
+  if (!edgeArrows[i]){ const d = document.createElement('div'); d.className = 'edgeArr'; d.textContent = '▲'; $('hud').appendChild(d); edgeArrows[i] = d; }
+  return edgeArrows[i];
+}
+function mobVisibility(dt){
+  const on = dungeon.on && P && mode === 'fight';
+  let n = 0, near = 0, ea = 0;
+  if (on) for (const m of dungeon.mobs){
+    if (m.ko || m.spawnT > 0 || m.T.gate){ killMarker(m); continue; }
+    const d = Math.hypot(m.pos.x - P.pos.x, m.pos.z - P.pos.z);
+    if (d < 4.5 && !m.T.boss) near++;
+    const g = mobMarker(m), u = g.userData;
+    g.position.set(m.pos.x, .03, m.pos.z);
+    const pul = .5 + .5*Math.sin(performance.now()/120 + m.seed);
+    u.ring.material.opacity = (m === E && lockOn ? 1 : .75) * (m.under ? .2 : 1);
+    u.dot.material.opacity = .12 + .1*pul;
+    const top = (m.T.fly ? m.T.fly : 0) + m.T.r*1.4 + .9 + .15*pul;
+    u.arrow.position.set(0, top, 0); u.arrow.quaternion.copy(camera.quaternion);
+    u.arrow.visible = !m.under && d < 9;
+    u.arrow.material.color.setHex(m === E && lockOn ? 0xffd23f : 0xff5a4a);
+    // flecha en el borde de la pantalla si está fuera de la vista
+    const v = m.pos.clone().setY(1).project(camera);
+    const behind = v.z > 1, off = behind || Math.abs(v.x) > .95 || Math.abs(v.y) > .95;
+    if (off && d < 14 && !m.under){
+      let x = v.x, y = v.y; if (behind){ x = -x; y = -Math.abs(y) - .5; }
+      const a = Math.atan2(y, x), k = 1/Math.max(Math.abs(Math.cos(a))/.9, Math.abs(Math.sin(a))/.82);
+      const el = edgeArrow(ea++); el.style.display = 'block';
+      el.style.left = (50 + Math.cos(a)*k*50) + '%'; el.style.top = (50 - Math.sin(a)*k*50) + '%';
+      el.style.transform = `translate(-50%,-50%) rotate(${90 - a*180/Math.PI}deg)`;
+      el.style.color = m.T.boss ? '#ff2a2a' : d < 4.5 ? '#ff5a4a' : '#ffb0a8';
+      el.style.fontSize = (d < 4.5 ? 30 : 22) + 'px';
+    }
+    n++;
+  }
+  for (let i = ea; i < edgeArrows.length; i++) edgeArrows[i].style.display = 'none';
+  // cámara más alta y alejada cuando te rodean; tu robot se vuelve translúcido
+  crowdK += ((on ? Math.min(1, near/3) : 0) - crowdK)*Math.min(1, dt*3);
+  ghostK += ((on && near > 0 ? 1 : 0) - ghostK)*Math.min(1, dt*6);
+  if (P && P.r){
+    if (!P.r.outl){ P.r.outl = []; P.r.group.traverse(o => { if (o.isMesh && o.material === outlineMat) P.r.outl.push(o); }); }
+    const op = 1 - .55*ghostK, ghost = op < .97;
+    for (const mt of P.r.flashMats){ mt.transparent = ghost; mt.opacity = op; mt.depthWrite = !ghost; }
+    for (const o of P.r.outl) o.visible = !ghost;
+  }
+}
 function dungeonStep(dt, active){
   stepGate(dt);
   for (const m of dungeon.mobs) mobStep(m, dt, active);
+  for (const m of dungeon.mobs) if (m.ko) killMarker(m);
   dungeon.mobs = dungeon.mobs.filter(m => !(m.ko && m.deadT > 2.2));
   if (!active) return;
   pickFocus(false);
@@ -3784,7 +4036,7 @@ function startDungeon(lvl, free, room=0){
   enterRoom(room || 0);
 }
 function enterRoom(i){
-  for (const m of dungeon.mobs){ scene.remove(m.b.group); if (m.warn){ scene.remove(m.warn); m.warn = null; } }
+  for (const m of dungeon.mobs){ scene.remove(m.b.group); killMarker(m); if (m.warn){ scene.remove(m.warn); m.warn = null; } }
   dungeon.mobs = []; dungeon.room = i; dungeon.gateOpen = false; gate.open = 0; setGate(false);
   shots.forEach(s => disposeBolt(s.m)); shots = [];
   const R = DUNGEON.rooms[i], L = dungeon.lvl || 0;
@@ -3888,6 +4140,36 @@ function renderDunLvls(){
   $('dunLvls').innerHTML = u ? Array.from({length:u+1}, (_, L) => `<button data-lvl="${L}" aria-pressed="${dunSel === L}">Nivel ${L+1} · ${lvlName(L)}</button>`).join('') : '';
   $('dunLvlNote').textContent = u ? (dunSel ? `Nivel ${dunSel+1}: robots con un ${50*dunSel}% más de vida, un ${30*dunSel}% más de daño y más enemigos por sala. Mejores premios.` : 'Nivel 1: dificultad normal.') : `Derrota a ${MOBS[DUNGEON.boss].name} para desbloquear un nivel más difícil.`;
 }
+// escaparate 3D detrás del menú de mazmorra: el escenario, su jefe y algunos de sus robots
+let showcase = null;
+function dunShowcase(on){
+  if (showcase){ scene.remove(showcase.g); showcase = null; }
+  if (P?.r?.group) P.r.group.visible = !on;
+  if (E?.r?.group) E.r.group.visible = !on;
+  if (!on) return;
+  const g = new THREE.Group(), list = [];
+  const boss = buildMob(DUNGEON.boss); boss.group.position.set(0, 0, -1.5); g.add(boss.group); list.push({b:boss, boss:true, base:0});
+  const minis = DUNGEON.mobs.filter(k => !MOBS[k].boss).slice(0, 4);
+  minis.forEach((k, i) => { const b = buildMob(k), a = -1.1 + i*(2.2/Math.max(1, minis.length-1)); b.group.position.set(Math.sin(a)*6.5, MOBS[k].fly || 0, Math.cos(a)*6.5 - 1); b.group.rotation.y = a + Math.PI; g.add(b.group); list.push({b, base:MOBS[k].fly || 0, seed:i*1.7}); });
+  scene.add(g); showcase = {g, list, t:0};
+}
+function stepShowcase(dt){
+  const sc = showcase; sc.t += dt; const t = sc.t;
+  for (const it of sc.list){
+    const gr = it.b.group;
+    if (it.boss){ gr.position.y = Math.abs(Math.sin(t*1.4))*.08; gr.rotation.y = Math.sin(t*.4)*.35; }
+    else { gr.position.y = it.base + (it.base ? Math.sin(t*3 + it.seed)*.25 : Math.abs(Math.sin(t*5 + it.seed))*.06); }
+    for (const w of it.b.wings || []) { const o = w.isObject3D ? w : (w.m || w.g); if (o?.rotation) o.rotation.z = Math.sin(t*40)*.6; }
+    for (const e of it.b.eyes || []) if (e.children[0]) e.children[0].material.opacity = .6 + .4*Math.abs(Math.sin(t*3 + (it.seed||0)));
+    for (const [i, L] of (it.b.legs || []).entries()) if (L.rotation) L.rotation.x = Math.sin(t*2 + i)*.08;
+  }
+  const a = Math.sin(t*.1)*.7, R = Math.min(10.5, ARENA_R - .5);
+  camera.position.set(Math.sin(a)*R, 4.6 + Math.sin(t*.3)*.4, Math.cos(a)*R);
+  camera.lookAt(0, 1.6, 0);
+  if (camera.fov !== 55){ camera.fov = 55; camera.updateProjectionMatrix(); }
+  for (const fi of fires) fi.scale.set(1, .8 + Math.random()*.5, 1);
+  sky.position.copy(camera.position);
+}
 function openDungeonScr(){
   initAudio();
   gameMode = 'dungeon'; mode = 'menu'; running = false;
@@ -3895,6 +4177,9 @@ function openDungeonScr(){
   $('hud').style.visibility = 'hidden'; $('touch').style.visibility = 'hidden';
   if (!dunOpen(dunIdx)) setDungeon(0);
   applyTheme(DUNGEON.theme);
+  $('dungeonScr').dataset.dun = dunIdx === 1 ? 'sewer' : 'factory';
+  const card = $('dungeonScr').querySelector('.card'); card.classList.remove('dunIn'); void card.offsetWidth; card.classList.add('dunIn');
+  dunShowcase(true);
   const d = dunData(dunIdx);
   dunSel = Math.min(dunSel, dunUnlocked()); renderDunLvls();
   $('dunMsg').textContent = '';
@@ -3918,6 +4203,10 @@ function frame(now){
   perfCheck(rawDt);
   if (optOpen && mode === 'fight'){ renderer.render(scene, camera); return; }
   if (mode === 'title' && title.built){ stepTitle(dt); renderer.render(titleScene, titleCam); return; }
+  if (showcase){
+    if ($('dungeonScr').hidden) dunShowcase(false);
+    else { const W = innerWidth, H = innerHeight; if (W > 900) camera.setViewOffset(W, H, -W*.2, 0, W, H); else if (camera.view && camera.view.enabled) camera.clearViewOffset(); stepShowcase(dt); renderer.render(scene, camera); return; }
+  }
   if (mode === 'shop' && P){
     const g = P.r.group;
     if (view.drag == null && Math.abs(view.vel) > .01){ view.yaw += view.vel*dt; view.vel *= Math.pow(.04, dt); } else if (view.drag == null) view.vel = 0;
@@ -3995,6 +4284,7 @@ function frame(now){
   sparks = sparks.filter(s => s.t>0);
   for (const s of smokes){ s.t -= dt; s.m.position.y += dt*1.2; s.m.scale.setScalar(1+(1-s.t)*1.5); s.m.material.opacity = .5*s.t; if (s.t<=0) scene.remove(s.m); }
   smokes = smokes.filter(s => s.t>0);
+  stepWaves(dt);
   for (const e of fx){
     e.t += dt; const k = Math.min(1, e.t/e.life);
     if (e.beam){
@@ -4025,19 +4315,26 @@ function frame(now){
     reticle.visible = true;
     partPos(E, TGT[P.tgt], reticle.position);
     reticle.quaternion.copy(camera.quaternion); reticle.rotateZ(now/400);
-    updMeters();
   } else reticle.visible = false;
+  if (P && mode === 'fight') updMeters();
+  mobVisibility(dt);
   // cámara detrás del jugador mirando al rival
   if (P){
     const locked = lockOn && E && !E.ko;
     let toE, dist;
     if (locked){ toE = E.pos.clone().sub(P.pos); toE.y = 0; dist = toE.length(); toE.normalize(); let dy = Math.atan2(toE.x, toE.z) - camYaw; camYaw += Math.atan2(Math.sin(dy), Math.cos(dy))*Math.min(1, dt*8); }
     else { toE = new THREE.Vector3(Math.sin(camYaw), 0, Math.cos(camYaw)); dist = 5; }
-    const back = 7 + dist*.3;
-    const want = P.pos.clone().addScaledVector(toE, -back).add(new THREE.Vector3(-toE.z, 0, toE.x).multiplyScalar(locked ? 2.4 : 1.2)).setY(4.8 + dist*.15);
+    const cz = COMPACT() ? .7 : 1;
+    const back = (7 + dist*.3)*cz + crowdK*3.5*cz;
+    const want = P.pos.clone().addScaledVector(toE, -back).add(new THREE.Vector3(-toE.z, 0, toE.x).multiplyScalar((locked ? 2.4 : 1.2)*cz)).setY((4.8 + dist*.15)*(COMPACT() ? .7 : 1) + crowdK*3.2*cz);
+    { // ángulo de cámara 6º más alto y un poco más cerca
+      const L0 = locked ? P.pos.clone().add(E.pos).multiplyScalar(.5).setY(1.1) : P.pos.clone().addScaledVector(toE, 4 - crowdK*2.6).setY(1.2 - crowdK*.6);
+      const v = want.clone().sub(L0), h = Math.hypot(v.x, v.z), r = v.length(), el = Math.min(1.3, Math.atan2(v.y, h) + 6*Math.PI/180), rr = r*.88;
+      want.set(L0.x + v.x/h*rr*Math.cos(el), L0.y + rr*Math.sin(el), L0.z + v.z/h*rr*Math.cos(el));
+    }
     if (dungeon.on){ const L = Math.hypot(want.x, want.z); if (L > ARENA_R + 2.2){ want.x *= (ARENA_R + 2.2)/L; want.z *= (ARENA_R + 2.2)/L; want.y += 1.2; } }
     camPos.lerp(want, 1-Math.pow(.002, dt));
-    camLook.lerp(locked ? P.pos.clone().add(E.pos).multiplyScalar(.5).setY(1.1) : P.pos.clone().addScaledVector(toE, 4).setY(1.2), 1-Math.pow(locked ? .002 : .0005, dt));
+    camLook.lerp(locked ? P.pos.clone().add(E.pos).multiplyScalar(.5).setY(1.1) : P.pos.clone().addScaledVector(toE, 4 - crowdK*2.6).setY(1.2 - crowdK*.6), 1-Math.pow(locked ? .002 : .0005, dt));
     camera.position.copy(camPos);
     if (shake>0){ shake -= dt; if (opt.shake){ camera.position.x += (Math.random()-.5)*shake; camera.position.y += (Math.random()-.5)*shake; } }
     camera.lookAt(camLook);
@@ -4428,7 +4725,7 @@ $('debugBtn').addEventListener('click', openDebug);
 // ---------- Opciones ----------
 let optTab = 'sound', optReturn = null;
 function applyQuality(){
-  const pr = opt.quality === 'low' ? 1 : Math.min(devicePixelRatio, 2);
+  const pr = opt.quality === 'low' ? (MOBILE ? .8 : 1) : opt.quality === 'high' ? Math.min(devicePixelRatio, 2) : autoPR();
   renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight);
   sun.castShadow = opt.quality !== 'low';
   if (opt.quality !== 'auto'){ perf.lvl = 0; perf.t = 0; perf.n = 0; }
