@@ -1,0 +1,5 @@
+Fuentes incluidas (todas con licencia SIL Open Font License 1.1, https://openfontlicense.org):
+- Russo One — Jovanny Lemonad
+- Nunito — Vernon Adams, Cyreal, Jacques Le Bailly
+- Share Tech Mono — Carrois Apostrophe
+Archivos obtenidos de los paquetes @fontsource.

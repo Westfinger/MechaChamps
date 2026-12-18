@@ -1,0 +1,32 @@
+{
+  "name": "mechachamps",
+  "productName": "MechaChamps",
+  "version": "1.0.0",
+  "description": "Juego de combate de robots en 3D: de los bajos fondos al Campeonato Mundial.",
+  "main": "electron/main.js",
+  "author": "MechaChamps",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.mechachamps.game",
+    "productName": "MechaChamps",
+    "files": ["index.html", "lib/**", "fonts/**", "icons/**", "electron/**", "manifest.webmanifest"],
+    "directories": { "output": "dist" },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }], "icon": "icons/icon-512.png" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "artifactName": "MechaChamps-Instalador-${version}.exe" },
+    "portable": { "artifactName": "MechaChamps-Portable-${version}.exe" },
+    "mac": { "target": ["dmg"], "icon": "icons/icon-512.png", "category": "public.app-category.games", "artifactName": "MechaChamps-${version}-mac.${ext}" },
+    "linux": { "target": ["AppImage"], "icon": "icons/icon-512.png", "category": "Game", "artifactName": "MechaChamps-${version}.${ext}" }
+  }
+}
