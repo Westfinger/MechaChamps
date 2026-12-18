@@ -12,7 +12,7 @@ Funciona sin conexión a internet: todo lo que necesita está en esta carpeta.
 | Golpe | J o clic izquierdo | GOLPE |
 | Disparo | K o clic derecho | DISPARO |
 | Guardia | L o Mayús | GUARDIA (mantener) |
-| Ataque especial | I | ESPECIAL |
+| Ataque especial | R | ESPECIAL |
 | Impulso | Espacio | IMPULSO |
 | Fijar objetivo | F | FIJAR |
 | Cambiar objetivo | Q / E o rueda | ◀ ▶ |
