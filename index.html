@@ -660,6 +660,9 @@ body.tEdit #hud,body.tEdit #optBtn,body.tEdit #backBtn{visibility:hidden!importa
 #tutoBox .nm{display:block;font:15px 'Russo One',sans-serif;letter-spacing:.12em;color:#ffd23f;margin-bottom:4px}
 #tutoBox .nm::before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;background:#5ff4ff;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);vertical-align:0}
 #tutoTxt b{color:#ffd23f}
+#tutoBox.fit3 #tutoTxt{max-height:calc(3 * 1.35em);line-height:1.35em;overflow:hidden}
+#tutoBox.fit3{top:clamp(8px,2vh,74px)!important}
+@media (min-height:521px){ #tutoBox.fit3{top:clamp(56px,7vh,74px)!important} }
 #tutoTxt kbd{display:inline-block;min-width:1.6em;padding:0 .35em;margin:0 .1em;border:2px solid #8892a6;border-bottom-width:4px;border-radius:4px;background:#1a1f30;color:#fff;font:.9em 'Share Tech Mono',monospace;text-align:center}
 #tutoTxt .tCnt{display:inline-block;margin-left:6px;padding:0 8px;background:#ffd23f;color:#14102a;font:.85em 'Russo One',sans-serif;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
 #tutoNext{position:absolute;right:14px;bottom:4px;color:#ffd23f;font-size:14px;animation:spBlink 1s steps(2) infinite}
@@ -1128,6 +1131,15 @@ hot?.snapshot?.(() => ({save}));
 
 // ---------- Sonido ----------
 let actx = null;
+// al bloquear el móvil, cambiar de app o de pestaña: silencio total (y vuelve al regresar)
+function audioVisibility(){
+  if (!actx) return;
+  if (document.hidden){ if (actx.state === 'running') actx.suspend(); }
+  else if (actx.state === 'suspended') actx.resume();
+}
+document.addEventListener('visibilitychange', audioVisibility);
+addEventListener('pagehide', () => { if (actx && actx.state === 'running') actx.suspend(); });
+addEventListener('blur', () => { if (actx && actx.state === 'running' && document.hidden) actx.suspend(); });
 function beep(f, dur, type='square', vol=.08, slide=0){
   if(!actx) return;
   const o = actx.createOscillator(), g = actx.createGain();
@@ -6451,10 +6463,11 @@ function tutoSay(lines, done, o={}){
 // en combate, el bocadillo ocupa justo el hueco entre los dos paneles de vida, con el mismo margen a cada lado
 function fitTutoBox(){
   const box = $('tutoBox'), top = $('tuto').dataset.pos === 'top' && mode === 'fight';
-  if (!top || innerWidth <= 860){ box.style.left = box.style.width = box.style.transform = ''; return; }
+  box.classList.toggle('fit3', top);
+  if (!top || innerWidth < 480){ box.style.left = box.style.width = box.style.transform = ''; return; }
   const a = $('pl').getBoundingClientRect(), b = $('en').getBoundingClientRect();
   if (!a.width || !b.width) return;
-  const gap = 14, w = Math.max(220, b.left - a.right - gap*2);
+  const gap = innerWidth <= 900 ? 3 : 10, w = Math.max(160, b.left - a.right - gap*2);
   box.style.left = (a.right + gap) + 'px'; box.style.width = w + 'px'; box.style.transform = 'none';
 }
 addEventListener('resize', () => { if (tuto.lines) fitTutoBox(); });
@@ -6492,7 +6505,7 @@ function tutoTick(dt){
     if (tuto.typed < tuto.full.length) tuto.typed = Math.min(tuto.full.length, tuto.typed + dt*55);
     let n = Math.floor(tuto.typed); const f = tuto.full;
     const lt = f.lastIndexOf('<', n - 1); if (lt >= 0 && f.indexOf('>', lt) >= n){ n = f.indexOf('>', lt) + 1; tuto.typed = Math.max(tuto.typed, n); }
-    if (n !== tuto.shownN){ tuto.shownN = n; $('tutoTxt').innerHTML = f.slice(0, n); }
+    if (n !== tuto.shownN){ tuto.shownN = n; const tx = $('tutoTxt'); tx.innerHTML = f.slice(0, n); tx.scrollTop = tx.scrollHeight; }
     if (n >= f.length){
       const line = tuto.lines[tuto.i];
       if (line.opts){ $('tutoOpts').innerHTML = line.opts.map((o, k) => `<button class="go${k ? ' alt' : ''}" data-to="${k}">${o.label}</button>`).join(''); }
