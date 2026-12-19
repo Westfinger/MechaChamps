@@ -2280,6 +2280,61 @@ addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDra
 addEventListener('wheel', e => { if (!inViewArea(e)) return; view.dist = Math.max(5.5, Math.min(14, view.dist + Math.sign(e.deltaY)*.6)); e.preventDefault(); }, {passive:false});
 addEventListener('dblclick', e => { if (inViewArea(e)) resetView(); });
 
+// ---- acabado LEGENDARIO: placas pulidas sin tornillería, líneas de energía, nodos de luz y anillos flotantes ----
+const legendEdgeCache = new WeakMap();
+function legendFinish(r, lo, sets){
+  const g = r.group; g.updateMatrixWorld(true);
+  r.legend = [];
+  for (const sl of SLOTS){
+    const item = lo[sl.id]; if (!item || item.rar < 3) continue;
+    const pt = item.paint, base = new THREE.Color(pt?.a ?? 0x5ff4ff), hsl = {}; base.getHSL(hsl);
+    const glowC = new THREE.Color().setHSL(hsl.h, Math.max(.75, hsl.s), .62);
+    const lineM = new THREE.LineBasicMaterial({color:glowC, transparent:true, opacity:.85, blending:THREE.AdditiveBlending, depthWrite:false});
+    const nodeM = new THREE.MeshBasicMaterial({color:glowC.clone().lerp(new THREE.Color(0xffffff), .35), transparent:true, opacity:.95, blending:THREE.AdditiveBlending, depthWrite:false});
+    const ringM = new THREE.MeshBasicMaterial({color:glowC, transparent:true, opacity:.7, blending:THREE.AdditiveBlending, depthWrite:false, side:THREE.DoubleSide});
+    r.legend.push({lineM, nodeM, ringM, rings:[]});
+    const L = r.legend[r.legend.length-1];
+    const meshes = [];
+    g.traverse(o => {
+      if (!o.isMesh || o.userData.slot !== sl.id || o.material === outlineMat) return;
+      const gp = o.geometry.parameters || {};
+      // fuera tornillos y remaches: superficie lisa y pulida
+      if (o.geometry.type === 'CylinderGeometry' && gp.radiusTop <= .03 && gp.height <= .04){ o.visible = false; return; }
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      const sz = o.geometry.boundingBox.getSize(new THREE.Vector3()); const v = sz.x*sz.y*sz.z;
+      if ((o.material === sets[sl.id].M || o.material === sets[sl.id].A) && v > .004) meshes.push({o, v, sz});
+    });
+    meshes.sort((a, b) => b.v - a.v);
+    meshes.slice(0, 9).forEach(({o, sz}, i) => {
+      let eg = legendEdgeCache.get(o.geometry); if (!eg){ eg = new THREE.EdgesGeometry(o.geometry, 28); legendEdgeCache.set(o.geometry, eg); }
+      const ln = new THREE.LineSegments(eg, lineM); ln.scale.setScalar(1.012); ln.userData.slot = sl.id; ln.raycast = () => {}; o.add(ln);
+      if (i < 3){   // nodo hexagonal de energía en la cara delantera
+        const bb = o.geometry.boundingBox, rad = Math.min(sz.x, sz.y)*.16;
+        if (rad > .02){
+          const hx = new THREE.Mesh(new THREE.CircleGeometry(rad, 6), nodeM); hx.position.set((bb.min.x + bb.max.x)/2, (bb.min.y + bb.max.y)/2, bb.max.z + .006); hx.userData.slot = sl.id; o.add(hx);
+          const fr = new THREE.Mesh(new THREE.RingGeometry(rad*1.25, rad*1.5, 6), ringM); fr.position.copy(hx.position); fr.position.z += .002; fr.userData.slot = sl.id; o.add(fr);
+        }
+      }
+    });
+    // anillo flotante propio de cada tipo de pieza
+    const ring = (parent, rad, y, tilt=0, spin=1) => { const m = new THREE.Mesh(new THREE.TorusGeometry(rad, .018, 6, 40), ringM); m.rotation.x = Math.PI/2 + tilt; m.position.y = y; m.userData.slot = sl.id; m.userData.spin = spin; parent.add(m); L.rings.push(m); return m; };
+    if (sl.id === 'head' && r.head){ ring(r.head, .36, .42, 0, 1.4); ring(r.head, .28, .48, .15, -2); }
+    else if (sl.id === 'core' && r.core){ ring(r.core, .8, .3, .05, .8); }
+    else if (sl.id === 'armR' && r.elbowR){ ring(r.elbowR, .2, -.42, 0, 3); }
+    else if (sl.id === 'armL' && r.elbowL){ ring(r.elbowL, .22, -.5, 0, -3); }
+    else if (sl.id === 'legs'){ if (r.kneeL){ ring(r.kneeL, .2, 0, 0, 2); ring(r.kneeR, .2, 0, 0, -2); } else ring(r.legs, .62, .3, 0, 1.2); }
+  }
+  if (!r.legend.length) r.legend = null;
+}
+function stepLegend(r, dt){
+  if (!r || !r.legend) return;
+  const t = performance.now()*.001;
+  for (const L of r.legend){
+    const p = .5 + .5*Math.sin(t*3.2);
+    L.lineM.opacity = .55 + .4*p; L.nodeM.opacity = .7 + .3*Math.sin(t*5.1); L.ringM.opacity = .45 + .35*p;
+    for (const m of L.rings) m.rotation.z += dt*m.userData.spin;
+  }
+}
 function buildRobot(main, accent, visor, lo){
   const SK = SLOTS.filter(sl => lo[sl.id]?.type === 'sk').map(sl => sl.id);
   if (SK.length) lo = Object.fromEntries(SLOTS.map(sl => [sl.id, lo[sl.id]?.type === 'sk' ? {...lo[sl.id], type:SK_BASE[sl.id], rar:0, lvl:0} : lo[sl.id]]));
@@ -2774,6 +2829,7 @@ function buildRobot(main, accent, visor, lo){
   tagNew();
   tagNew();
   if (SK.length) skinnify(r, SK);
+  else legendFinish(r, lo, sets);
   return r;
 }
 
@@ -3917,6 +3973,7 @@ function stepFighter(f, dir, dt){
     if (by && !by.ko){ dir = by.pos.clone().sub(f.pos).setY(0); dir = dir.length() > 1.6 ? dir.normalize().multiplyScalar(.45) : new THREE.Vector3(); }
   }
   stepStatusFx(f, dt);
+  stepLegend(f.r, dt);
   if (f.st.regen && !f.ko && running){ f.regAcc = (f.regAcc || 0) + dt*f.st.regen; if (f.regAcc >= 1){ f.regAcc -= 1; repair(f, 1); } }
   const other = f===P ? E : P;
   specReady(f, dt); if (f.sealMsgT > 0) f.sealMsgT -= dt;
