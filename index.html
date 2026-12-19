@@ -384,6 +384,7 @@ button.link:active,.linkbtn:active{transform:translateY(2px)}
   clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
   background:linear-gradient(180deg,#2c3448,#1a2030);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 55%,transparent),inset 0 -4px 0 rgba(0,0,0,.35);
   transition:box-shadow .15s,background .15s,transform .1s}
+.mTabs{display:flex;gap:16px;width:min(100%,var(--tw,774px))}.mTabs .mTab{width:auto;flex:1 1 0;min-width:0;justify-content:center;padding:12px 14px}.mTabs .mTab small{display:none}.mTabs .mTab .mGo{display:none}.mTabs .mTab b::after{content:" ▶";font-size:.7em}.mTab.mStoreTab{--c:#ffd23f}
 .mTab.in{animation:mTabIn .55s cubic-bezier(.2,1.4,.4,1) .45s both}
 @keyframes mTabIn{from{opacity:0;transform:translateY(40px) scaleX(.6)}to{opacity:1;transform:none}}
 .mTab::before{content:'';position:absolute;inset:0 auto 0 0;width:6px;background:repeating-linear-gradient(-45deg,var(--c) 0 6px,#111 6px 12px)}
@@ -394,6 +395,7 @@ button.link:active,.linkbtn:active{transform:translateY(2px)}
 .mTab .mGo{font:14px 'Russo One',sans-serif;color:#0b1020;background:var(--c);padding:6px 14px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .mTab.hit{transform:scale(.97)}
 @media (max-width:600px){.mTab small{display:none}.mTab{justify-content:center}}
+@media (max-height:520px){.mTabs .mTab small{display:none}}
 
 /* revisión: pantallas altas se pueden desplazar sin cortar la parte de arriba */
 .screen{overflow-y:auto;place-items:safe center}
@@ -641,6 +643,44 @@ body.tEdit #hud,body.tEdit #optBtn,body.tEdit #backBtn{visibility:hidden!importa
 @keyframes spSweep{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
 @keyframes spLoad{to{width:86%}}
 @keyframes spBlink{50%{opacity:.55}}
+/* ---- tutorial ---- */
+#tuto{position:fixed;inset:0;z-index:40;display:none;cursor:pointer}
+#tuto.on{display:block}
+#tuto.pass{pointer-events:none;cursor:default}
+#tuto.pass #tutoOpts{pointer-events:auto}
+#tutoCv{position:fixed;left:0;bottom:0;width:clamp(170px,24vw,300px);height:clamp(190px,30vw,330px);z-index:41;pointer-events:none;display:block;opacity:0;transition:opacity .3s}
+#tutoCv.on{opacity:1}
+#tutoBox{position:absolute;left:clamp(150px,22vw,280px);right:clamp(12px,4vw,60px);bottom:clamp(14px,4vh,40px);max-width:760px;
+  background:linear-gradient(180deg,#232a42,#12162a);border:3px solid #ffd23f;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);
+  padding:12px 20px 18px;color:#eef3fa;font:700 clamp(15px,2vw,19px)/1.4 Nunito,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.6);filter:drop-shadow(0 0 10px rgba(255,210,63,.25))}
+#tutoBox.pop{animation:tutoPop .25s cubic-bezier(.2,1.5,.4,1)}
+#tutoBox .nm{display:block;font:15px 'Russo One',sans-serif;letter-spacing:.12em;color:#ffd23f;margin-bottom:4px}
+#tutoBox .nm::before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;background:#5ff4ff;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);vertical-align:0}
+#tutoTxt b{color:#ffd23f}
+#tutoTxt kbd{display:inline-block;min-width:1.6em;padding:0 .35em;margin:0 .1em;border:2px solid #8892a6;border-bottom-width:4px;border-radius:4px;background:#1a1f30;color:#fff;font:.9em 'Share Tech Mono',monospace;text-align:center}
+#tutoTxt .tCnt{display:inline-block;margin-left:6px;padding:0 8px;background:#ffd23f;color:#14102a;font:.85em 'Russo One',sans-serif;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+#tutoNext{position:absolute;right:14px;bottom:4px;color:#ffd23f;font-size:14px;animation:spBlink 1s steps(2) infinite}
+#tutoOpts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+#tutoOpts:empty{display:none}
+#tutoOpts .go{font-size:16px;padding:10px 18px}
+#tuto[data-pos="top"] #tutoBox{top:clamp(56px,7vh,74px);bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:min(520px,44vw);font-size:clamp(12.5px,1.35vw,16px)}
+#tuto[data-pos="mid"] #tutoBox{top:clamp(64px,10vh,96px);bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:min(420px,32vw);font-size:clamp(12.5px,1.4vw,16px)}
+@keyframes tutoPop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+#tuto[data-pos="top"] #tutoBox.pop,#tuto[data-pos="mid"] #tutoBox.pop{animation:none}
+body.tutoLock #optBtn,body.tutoLock #backBtn,body.tutoLock #toTitleBtn,body.tutoLock #debugBtn{display:none!important}
+body.tutoForce #start .mCard,body.tutoForce #start #menuShopBtn,body.tutoForce #start #menuStoreBtn{pointer-events:none;filter:brightness(.35) saturate(.3)}
+body.tutoForce #start #freeBtn{pointer-events:auto;filter:none;outline:4px solid #ffd23f;outline-offset:4px;box-shadow:0 0 40px rgba(255,210,63,.6)}
+body.tutoForce #start #freeBtn .mIco{animation:tutoPulse .9s ease-in-out infinite}
+@keyframes tutoPulse{50%{transform:scale(1.06)}}
+body.tutoTaller #toStoreBtn,body.tutoTaller #shopBackBtn,body.tutoTaller .paintTab,body.tutoTaller #opts .acts .sec{display:none!important}
+body.tutoTaller #fightBtn:disabled{filter:grayscale(.8) brightness(.7);cursor:not-allowed}
+@media (max-height:520px){
+  #tutoCv{width:150px;height:170px}
+  #tutoBox{left:140px;padding:8px 14px 14px;font-size:14px}
+  #tuto[data-pos="top"] #tutoBox{top:44px;width:min(440px,50vw);font-size:12px}
+  #tuto[data-pos="mid"] #tutoBox{top:56px;width:min(340px,36vw);font-size:12px}
+}
+@media (max-width:600px){ #tutoBox{left:12px;right:12px;bottom:clamp(150px,26vh,240px)} #tutoCv{width:130px;height:150px} #tuto[data-pos="top"] #tutoBox{width:90vw} #tuto[data-pos="mid"] #tutoBox{width:90vw} }
 </style>
 </head>
 <body>
@@ -679,6 +719,9 @@ body.tEdit #hud,body.tEdit #optBtn,body.tEdit #backBtn{visibility:hidden!importa
 <div id="flash"></div>
 <div id="dunHud" hidden></div>
 <div id="fade"></div>
+<div id="tuto"><div id="tutoBox" hidden><span class="nm">TUERKO</span><div id="tutoTxt"></div><div id="tutoOpts"></div><span id="tutoNext" hidden>▶</span></div></div>
+<canvas id="tutoCv"></canvas>
+
 <div id="speed"></div>
 <div id="vs"><div class="b b1">VOLTA</div><div class="b b2">BRASA</div><div class="v">VS</div><div id="vsLine"></div></div>
 <div id="touch">
@@ -708,7 +751,10 @@ body.tEdit #hud,body.tEdit #optBtn,body.tEdit #backBtn{visibility:hidden!importa
     <button class="mCard mFree" id="freeBtn" style="--i:1"><span class="mShine"></span><span class="mIco">⚔️</span><b>COMBATE LIBRE</b><small>Practica con tu robot contra un rival al azar. Sin riesgos y sin ganar tuercas.</small><span class="mGo">ENTRAR ▶</span></button>
     <button class="mCard mDun" id="dungeonBtn" style="--i:2" hidden><span class="mShine"></span><span class="mNew" id="mDunNew">¡NUEVO!</span><span class="mIco">💀</span><b>MAZMORRA</b><small>Baja con tu robot a limpiar salas llenas de robots salvajes y derrota al jefe. Entrada: 100 tuercas.</small><span class="mGo">ENTRAR ▶</span></button>
   </div>
-  <button class="mTab" id="menuShopBtn"><span class="mShine"></span><span class="mIco">🔧</span><b>TALLER</b><small>Monta, mejora, vende y pinta las piezas de tu robot</small><span class="mGo">ENTRAR ▶</span></button>
+  <div class="mTabs" id="mTabs">
+    <button class="mTab" id="menuShopBtn"><span class="mShine"></span><span class="mIco">🔧</span><b>TALLER</b><small>Monta, mejora y pinta tus piezas</small><span class="mGo">ENTRAR ▶</span></button>
+    <button class="mTab mStoreTab" id="menuStoreBtn"><span class="mShine"></span><span class="mIco">🛒</span><b>TIENDA</b><small>Compra piezas nuevas a TUERKO</small><span class="mGo">ENTRAR ▶</span></button>
+  </div>
   <p class="mLock" id="mDunLock">🔒 Gana el Torneo Clandestino para descubrir un nuevo modo.</p>
   <div class="mFoot"><button class="link" id="debugBtn">Modo debug</button></div>
 </div>
@@ -777,14 +823,21 @@ body.tEdit #hud,body.tEdit #optBtn,body.tEdit #backBtn{visibility:hidden!importa
       <label class="optChk"><input type="checkbox" id="oSlow"> Cámara lenta en el KO</label>
     </section>
     <section data-os="keys" hidden>
+      <div class="tabs" id="oKeysSub"><button data-k="pc">🖥 PC</button><button data-k="mob">📱 Móvil</button></div>
+      <div data-ks="pc">
       <p class="note">Pulsa una acción y luego la tecla que quieras. Si la tecla ya estaba en uso, se intercambian.</p>
       <div class="keyList" id="keyList"></div>
       <div class="btns small"><button class="link" id="keysReset">Restablecer teclas</button></div>
       <p class="note">Siempre funcionan también: flechas para moverte, Mayús para la guardia, clic izquierdo para golpear, clic derecho para disparar, rueda para cambiar de objetivo, ratón para la cámara y Esc para opciones y pausa.</p>
+      </div>
+      <div data-ks="mob" hidden>
       <h3 class="optH">Pantalla táctil</h3>
       <div class="tabs" id="oTouch"><button data-t="auto">Automático</button><button data-t="on">Siempre</button><button data-t="off">Nunca</button></div>
       <p class="note">Muestra el joystick y los botones táctiles. En automático salen solo en móviles y tabletas.</p>
       <div class="btns small"><button class="linkbtn" id="tEditBtn">✥ Colocar los controles táctiles</button></div>
+      <h3 class="optH">Botones</h3>
+      <p class="note">Joystick (izquierda): moverte · Arrastrar en la pantalla: mover la cámara · 👊 Golpe · 🔫 Disparo · 💨 Impulso · 🛡 Guardia (mantener) · ★ Especial · 🎯 Fijar objetivo · ◀ ▶ Cambiar de pieza o de enemigo · ⚙ Opciones y pausa.</p>
+      </div>
     </section>
     <section data-os="save" hidden>
       <p class="note">Copia tu partida como un código para llevarla a otro ordenador, o carga una que hayas copiado.</p>
@@ -808,6 +861,7 @@ body.tEdit #hud,body.tEdit #optBtn,body.tEdit #backBtn{visibility:hidden!importa
     <div class="dbgCtl"><span>Cámara</span><div class="tabs"><button id="dbgResetView">Restablecer vista</button></div></div>
     <div id="dbgSum"></div>
     <button class="go" id="dbgFight">PROBAR EN COMBATE</button>
+    <button class="linkbtn" id="dbgTuto">Probar el tutorial (sin tocar tu partida)</button>
     <div class="btns small"><button class="link" id="dbgAdd">Añadir estas piezas a mi partida</button><button class="link" id="dbgNuts">+1000 tuercas</button></div>
     <h3 class="dbgH">JUGAR NIVELES</h3><p class="note">Gratis y sin cambiar tu partida. Usa tu robot del taller en la mazmorra y el robot de pruebas contra rivales.</p>
     <div class="dbgCtl"><span>Mazmorra</span><div class="tabs" id="dbgDun"></div></div>
@@ -902,7 +956,7 @@ const RARITY = [
 ];
 const MAXLVL = 5;
 const powerOf = x => RARITY[x.rar].mult * (1 + .07*x.lvl);
-const rustOf = x => Math.max(0, Math.min(1, .85 - x.rar*.35 - x.lvl*.14));
+const rustOf = x => x.rar >= 2 ? 0 : Math.max(0, Math.min(1, (x.rar ? .15 : .85) - x.lvl*.14));   // rara = poco óxido, épica y legendaria = sin óxido
 const condName = x => { const r = rustOf(x); return r > .6 ? 'Oxidada' : r > .3 ? 'Desgastada' : r > .05 ? 'Buena' : 'Impecable'; };
 const upCost = x => RARITY[x.rar].up * (x.lvl+1);
 const sellPrice = x => Math.round((RARITY[x.rar].price*.4 + x.lvl*RARITY[x.rar].up*.3)/5)*5;
@@ -923,6 +977,11 @@ function stats(lo){
   };
 }
 const it = (type, rar=0, lvl=0) => ({type, rar, lvl});
+// ---------- Tutorial: estado y datos (se usan desde el resto del juego) ----------
+const SK_BASE = {head:'visor', core:'std', armR:'fist', armL:'cannon', legs:'biped'};
+const SK_LO = Object.fromEntries(['head','core','armR','armL','legs'].map(s => [s, {type:'sk', rar:0, lvl:0}]));
+const tuto = {active:false, block:false, fight:null, scene:null, storeAnim:null, task:null, lines:null, i:0, typed:0, full:'', delayT:0, sparks:[], saidT:0};
+function tutoEv(kind){ if (typeof tutoOnEv === 'function') tutoOnEv(kind); }
 const slotOf = type => SLOTS.find(s => CAT[s.id].some(p => p.id===type))?.id;
 // Etapas del modo historia
 const STAGES = [
@@ -998,19 +1057,23 @@ const paintedLo = lo => Object.fromEntries(Object.entries(lo).map(([sl, x]) => [
 // Partida guardada: tuercas, inventario de piezas, piezas montadas, progreso y tienda
 const SAVE_KEY = 'mc_story1';
 function freshSave(){
-  const sv = {nuts:50, inv:[], equip:{}, beaten:0, champion:false, shop:[], uid:1};
+  const sv = {nuts:50, inv:[], equip:{}, beaten:0, champion:false, shop:[], uid:1, tuto:0};
   for (const t of ['visor','std','fist','cannon','biped']){ const x = {...it(t), uid:sv.uid++, slot:slotOf(t)}; sv.inv.push(x); sv.equip[x.slot] = x.uid; }
   return sv;
 }
 let save = freshSave();
-try { const l = JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); if (l && l.inv && l.equip) save = l; } catch(e){}
-const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} };
+try { const l = JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); if (l && l.inv && l.equip){ save = l; if (save.tuto == null) save.tuto = 'done'; } } catch(e){}
+let tutoSandbox = null;
+const persist = () => { if (tutoSandbox) return; try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} };
 const itemBy = uid => save.inv.find(x => x.uid === uid);
 const equippedLo = () => Object.fromEntries(SLOTS.map(s => [s.id, itemBy(save.equip[s.id])]));
 const curStage = () => RIVALS[Math.min(save.beaten, RIVALS.length-1)].stage;
 function rollRarity(w){ let r = Math.random(), i = 0; for (; i < w.length-1; i++){ r -= w[i]; if (r < 0) break; } return i; }
+function bossesBeaten(){ let n = 0; STAGES.forEach((st, i) => { const last = RIVALS.map((r, k) => r.stage === i ? k : -1).filter(k => k >= 0).pop(); if (last != null && save.beaten > last) n++; }); return n; }
 function rollShop(){
-  const w = STAGES[curStage()].weights;
+  const maxR = Math.min(3, bossesBeaten());
+  let w = STAGES[curStage()].weights.map((v, i) => i <= maxR ? v : 0); if (!w.some(v => v > 0)) w = [1,0,0,0];
+  const sum = w.reduce((a, b) => a + b, 0); w = w.map(v => v/sum);
   save.shop = Array.from({length:4}, () => {
     const sl = SLOTS[Math.random()*SLOTS.length|0].id, pp = CAT[sl][Math.random()*CAT[sl].length|0], rar = rollRarity(w);
     return {slot:sl, type:pp.id, rar, lvl:0, price:Math.round(RARITY[rar].price*(.85+Math.random()*.3)/5)*5, sold:false};
@@ -1732,10 +1795,23 @@ function rustMat(opts){
   m.onBeforeCompile = rustShader; m.customProgramCacheKey = () => 'rust';
   return m;
 }
+// reflejo de cromo (cubemap pintado en canvas: vale para cualquier renderizador)
+const chromeEnv = (() => {
+  const face = (top, mid, bot, band) => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0,0,0,64); gr.addColorStop(0, top); gr.addColorStop(.48, mid); gr.addColorStop(.52, band); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0,0,64,64);
+    g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(10,12,8,22); g.fillRect(40,8,14,6); return c; };
+  const side = face('#ffffff', '#9fb4cc', '#1b2230', '#4a5568');
+  const t = new THREE.CubeTexture([side, side, face('#ffffff','#ffffff','#e8f0ff','#ffffff'), face('#3a4150','#2a303c','#1a1e26','#2a303c'), side, side]);
+  t.needsUpdate = true; return t;
+})();
+const chromeMat = (c, k=.6) => new THREE.MeshPhongMaterial({color:new THREE.Color(c).lerp(new THREE.Color(0xffffff), k), specular:0xffffff, shininess:140, envMap:chromeEnv, combine:THREE.MixOperation, reflectivity:.82});
 function wearMats(main, accent, item, ownAccent){
+  if (item.rar >= 3){   // legendaria: cromada
+    return {M:chromeMat(main), A:chromeMat(ownAccent ? accent : 0xffc93f, .15), D:chromeMat(0x6a7488, .3), S:chromeMat(0xe4ebf8, .8), K:chromeMat(0x1c1f2e, .1)};
+  }
   const rust = rustOf(item), map = rustTex[Math.round(rust*4)];
   const mk = c => rustMat({color:new THREE.Color(c).lerp(new THREE.Color(0x6a6460), rust*.25), map});
-  return {M:mk(main), A:mk(item.rar === 3 && !ownAccent ? 0xffc93f : accent), D:mk(0x3a3f55), S:mk(item.rar >= 2 ? 0xe4ebf8 : 0xb9c2dc), K:mk(0x1c1f2e)};
+  return {M:mk(main), A:mk(item.rar === 3 && !ownAccent ? 0xffc93f : accent), D:mk(0x3a3f55), S:mk(item.rar >= 1 ? 0xe4ebf8 : 0xb9c2dc), K:mk(0x1c1f2e)};
 }
 // Caja con aristas biseladas: da un aspecto de pieza mecanizada
 const cbCache = {};
@@ -2153,6 +2229,8 @@ addEventListener('wheel', e => { if (!inViewArea(e)) return; view.dist = Math.ma
 addEventListener('dblclick', e => { if (inViewArea(e)) resetView(); });
 
 function buildRobot(main, accent, visor, lo){
+  const SK = SLOTS.filter(sl => lo[sl.id]?.type === 'sk').map(sl => sl.id);
+  if (SK.length) lo = Object.fromEntries(SLOTS.map(sl => [sl.id, lo[sl.id]?.type === 'sk' ? {...lo[sl.id], type:SK_BASE[sl.id], rar:0, lvl:0} : lo[sl.id]]));
   const g = new THREE.Group(); scene.add(g);
   const T = Object.fromEntries(SLOTS.map(sl => [sl.id, lo[sl.id].type]));
   const mV = new THREE.MeshBasicMaterial({color:visor});
@@ -2222,10 +2300,31 @@ function buildRobot(main, accent, visor, lo){
       part(CB(.14,.3,.16), mS, -.14*s,.36,0, t);
       if (s>0) r.legL = t; else r.legR = t;
     }
+  } else if (T.legs === 'jets'){
+    // un solo reactor: el robot levita y se inclina al moverse
+    r.noSwing = true; r.hover = true;
+    const u = grp(r.legs, 0, hipY, 0); r.reactor = u; r.legL = r.legR = u;
+    det(CB(.62,.22,.4), mD, 0,0,0, u); axle(.7,.07, 0,0,0, u);
+    part(C(.24,.3,.12,18), mD, 0,-.16,0, u);
+    part(C(.3,.26,.26,18), mM, 0,-.34,0, u);                                   // carcasa
+    det(new THREE.TorusGeometry(.3,.035,8,22).rotateX(Math.PI/2), mS, 0,-.22,0, u);
+    for (let i=0;i<8;i++){ const a = i/8*Math.PI*2, fin = det(CB(.04,.24,.14,.015), mA, Math.sin(a)*.31,-.36,Math.cos(a)*.31, u); fin.rotation.y = a; }
+    for (let i=0;i<3;i++) flat(B(.22,.025,.02), mK, 0,-.28 - i*.05,.275, u);   // rejilla de admisión
+    part(C(.2,.33,.26,18), mD, 0,-.6,0, u);                                    // tobera
+    det(new THREE.TorusGeometry(.33,.03,8,22).rotateX(Math.PI/2), mS, 0,-.73,0, u);
+    det(new THREE.TorusGeometry(.2,.025,8,18).rotateX(Math.PI/2), mA, 0,-.48,0, u);
+    flat(C(.19,.19,.02,18), new THREE.MeshBasicMaterial({color:0xfff2c0}), 0,-.5,0, u);
+    const fA = new THREE.MeshBasicMaterial({color:0xff9a3a, transparent:true, opacity:.75, blending:THREE.AdditiveBlending, depthWrite:false});
+    const fB = new THREE.MeshBasicMaterial({color:0xbfe8ff, transparent:true, opacity:.9, blending:THREE.AdditiveBlending, depthWrite:false});
+    const fl = new THREE.Mesh(new THREE.ConeGeometry(.27,.8,14,1,true), fA); fl.position.y = -1.1; fl.rotation.x = Math.PI; u.add(fl);
+    const fi = new THREE.Mesh(new THREE.ConeGeometry(.13,.5,12,1,true), fB); fi.position.y = -.95; fi.rotation.x = Math.PI; u.add(fi);
+    r.flames.push(fl, fi);
+    const gl = new THREE.Mesh(new THREE.CircleGeometry(.55,20), new THREE.MeshBasicMaterial({color:0xff8a3a, transparent:true, opacity:.25, blending:THREE.AdditiveBlending, depthWrite:false}));
+    gl.rotation.x = -Math.PI/2; gl.position.y = -hipY + .02; u.add(gl); r.hoverGlow = gl;
   } else {
     det(CB(.62,.22,.4), mD, 0,hipY,0, r.legs);
     axle(.7,.07, 0,hipY,0, r.legs);
-    const jets = T.legs === 'jets';
+    const jets = false;
     for (const s of [1,-1]){
       const hip = grp(r.legs, .24*s, hipY, 0);
       det(S(.13), mS, 0,0,0, hip);
@@ -2469,6 +2568,8 @@ function buildRobot(main, accent, visor, lo){
     r.muzzle.position.set(0,-.98,0);
   }
   tagNew();
+  tagNew();
+  if (SK.length) skinnify(r, SK);
   return r;
 }
 
@@ -2539,7 +2640,8 @@ function makeFighter(name, colors, x, isPlayer, lo){
     tgt:0, guard:false, sta:100, chg:0, shieldT:0, specT:0, spec:null
   };
   f.lo = lo; f.st = stats(lo);
-  addBackLeds(f);
+  if (lo.core?.type !== 'sk') addBackLeds(f);
+  if (SLOTS.every(sl => lo[sl.id]?.type === 'sk')) skinnyStats(f);
   // burbuja de escudo / guardia
   f.bubble = new THREE.Mesh(new THREE.SphereGeometry(1.25, 20, 14), new THREE.MeshBasicMaterial({color:0x5ff4ff, transparent:true, opacity:.22, depthWrite:false}));
   f.bubble.position.y = 1.2; f.bubble.visible = false; r.group.add(f.bubble);
@@ -2579,7 +2681,7 @@ function reset(){
   glows.forEach(g => { scene.remove(g.m); g.m.material.dispose(); }); glows = [];
   sparks.forEach(s => scene.remove(s.m)); sparks = [];
   smokes.forEach(s => scene.remove(s.m)); smokes = [];
-  fx.forEach(e => scene.remove(e.m)); fx = [];
+  fx.forEach(e => scene.remove(e.m)); fx = []; flushNuts();
   waves.forEach(w => scene.remove(w.g)); waves = [];
   nums.forEach(n => n.el.remove()); nums = [];
   P = makeFighter('VOLTA', PLAYER_COLS, -5, true, paintedLo(debugLo || equippedLo()));
@@ -2634,6 +2736,7 @@ const facing = (f, other) => { const d = other.pos.clone().sub(f.pos).setY(0).no
 function canTgt(t, id){ return alive(t, id) && !(id === 'core' && coreSealed(t)); }
 function coreSealed(t){ return !!t && !t.mob && t.parts && PARTS.every(p => p.id === 'core' || !t.parts[p.id] || t.parts[p.id].hp > 0); }
 function damage(t, dmg, from, o={}){
+  if (from && from.fixDmg != null){ if (!from.fixDmg) return null; dmg = from.fixDmg; }
   if (t === P) dmg *= [.7, 1, 1.3][opt.diff] ?? 1;   // dificultad elegida en opciones
   if (t === P && from === E && E?.ai?.d?.dmg) dmg *= E.ai.d.dmg;   // ajuste de daño de cada rival
   if (t.dashT > 0 || t.ko) return null;
@@ -2674,14 +2777,16 @@ function damage(t, dmg, from, o={}){
   const crit = from && Math.random() < from.st.crit;
   if (crit) dmg = Math.round(dmg*1.6);
   if (!pick) return null;
+  if (t === P && from === E && tuto.fight === 'skinny' && pick.id !== 'core' && !blocked) dmg = Math.max(dmg, t.parts[pick.id].hp);   // MACHACA destroza a CHATARRILLA
   const q = t.parts[pick.id], real = Math.min(q.hp, dmg);
   q.hp = Math.max(0, q.hp - dmg);
+  if (from === P && t === E && real > 0 && pick.id === 'core') tutoEv('coreHit');
   t.flash = .16;
   // sobrecarga: se carga al dar y al recibir
   if (from){ from.chg = Math.min(100, from.chg + real*1.1*from.st.chargeMul); }
   t.chg = Math.min(100, t.chg + real*.7*t.st.chargeMul);
   // robo de vida (Calavera)
-  if (from && from.st.lifesteal > 0 && real > 0) repair(from, real*from.st.lifesteal);
+  if (from && from.st.lifesteal > 0 && real > 0 && (!from.parts?.head || from.parts.head.hp > 0)) repair(from, real*from.st.lifesteal);   // sin cabeza no hay vampirismo
   // espinas (Espinoso)
   if (from && o.melee && t.st.reflect > 0 && !o.noReflect && real > 0){
     const back = damage(from, Math.max(1, Math.round(real*t.st.reflect)), null, {noReflect:true});
@@ -2757,6 +2862,7 @@ function explodeAt(pos, big=1){
   sfx.boom(); shake = Math.max(shake, .5*big);
 }
 function breakPart(f, p){
+  if (f === E && !f.mob && p.id !== 'core') tutoEv('break');
   if (p.id === 'core'){
     const dark = toon(0x3a3a44);
     f.r.core.traverse(m => { if (m.isMesh && m.material !== outlineMat && m.material.type==='MeshToonMaterial') m.material = dark; });
@@ -2907,6 +3013,7 @@ function impact(pos, victim, attacker, res, power, color=0xffe14a){
 
 function tryPunch(f){
   if (f.ko || f.stun>0 || f.punchCd>0 || f.guard || f.specT>0 || !alive(f,'armR')) return;
+  if (f.isPlayer) tutoEv('punch');
   f.punchCd = f.st.punch.cd; f.punchT = 0; f.punchHit = false;
   sfx.swing();
 }
@@ -2956,7 +3063,8 @@ function shotMesh(color, sz, kind='cannon'){
 function aimBolt(m, vel){ m.lookAt(m.position.clone().add(vel)); }
 function disposeBolt(m){ scene.remove(m); m.traverse(o => o.material && o.material !== outlineMat && o.material.dispose()); }
 function tryShot(f){
-  if (f.ko || f.stun>0 || f.shotCd>0 || f.guard || f.specT>0 || !alive(f,'armL')) return;
+  if (f.ko || f.stun>0 || f.shotCd>0 || f.guard || f.specT>0 || !alive(f,'armL') || f.noShot) return;
+  if (f.isPlayer) tutoEv('shot');
   const S = f.st.shot, sz = S.size, color = f.isPlayer ? 0x5ff4ff : 0xff4a2a, kind = f.lo?.armL?.type || 'cannon';
   f.shotCd = S.cd; f.recoil = 1;
   kick(f,'armLx', 7*Math.min(1.6, .6 + sz*3)); kick(f,'elbowL', -6); kick(f,'twist', 3); kick(f,'pitch', -1.2);
@@ -2997,7 +3105,8 @@ function beamFx(a, b, color, life, w){
   fx.push({m:g, t:0, life, s0:1, s1:1, rot:0, spin:0, beam:true});
 }
 function tryDash(f, dir){
-  if (f.ko || f.stun>0 || f.dashCd>0 || f.specT>0) return;
+  if (f.ko || f.stun>0 || f.dashCd>0 || f.specT>0 || f.noDash) return;
+  if (f.isPlayer) tutoEv('dash');
   const legsOk = alive(f,'legs');
   f.guard = false;
   f.dashCd = legsOk ? f.st.dashCd : f.st.dashCd*2;
@@ -3008,7 +3117,8 @@ function tryDash(f, dir){
 }
 // ---------- Ataques especiales (según la cabeza) ----------
 function trySpecial(f){
-  if (f.ko || f.stun>0 || f.chg < 100 || f.specT>0 || !headOk(f)) return;
+  if (f.ko || f.stun>0 || f.chg < 100 || f.specT>0 || !headOk(f) || f.noSpecial) return;
+  if (f.isPlayer) tutoEv('special');
   const other = f===P ? E : P, k = f.st.spow, kind = f.st.special;
   f.chg = 0; f.guard = false;
   say('¡' + f.st.sname + '!', 1); flashScreen(.25); sfx.special();
@@ -3078,7 +3188,7 @@ function renderKeys(){
 let lockOn = false, camYaw = 0, ptrLocked = false;
 function toggleLock(){
   if (!P || !running) return;
-  if (lockOn){ lockOn = false; if (dungeon.on) dungeon.lock = null; sfx.click(); return; }
+  if (lockOn){ lockOn = false; if (dungeon.on) dungeon.lock = null; sfx.click(); tutoEv('lock'); return; }
   if (dungeon.on){
     const fw = new THREE.Vector3(Math.sin(camYaw), 0, Math.cos(camYaw));
     const al = mobAlive().filter(m => m.spawnT <= 0);
@@ -3087,7 +3197,7 @@ function toggleLock(){
     al.sort((a, b) => score(a) - score(b));
     dungeon.lock = al[0]; setFocus(al[0]);
   } else if (!E || E.ko) return;
-  lockOn = true; sfx.click(); beep(980,.05,'square',.03);
+  lockOn = true; sfx.click(); beep(980,.05,'square',.03); tutoEv('lock');
 }
 addEventListener('keydown', e => {
   if (rebinding){
@@ -3099,6 +3209,7 @@ addEventListener('keydown', e => {
     }
     rebinding = null; renderKeys(); return;
   }
+  if (tuto.active){ if (e.code === 'Escape'){ e.preventDefault(); return; } if (tuto.block){ if (['Space','Enter','NumpadEnter'].includes(e.code)){ e.preventDefault(); if (!e.repeat) tutoAdvance(); } return; } }
   if (e.code === 'Escape'){ e.preventDefault(); optOpen ? closeOpts() : openOpts(); return; }
   if (optOpen) return;
   if (e.target.closest?.('textarea,input')) return;
@@ -3146,6 +3257,7 @@ function cycleTgt(d){
     dungeon.lock = nx; setFocus(nx); sfx.click(); return;
   }
   for (let i=0;i<TGT.length;i++){ P.tgt = (P.tgt + d + TGT.length) % TGT.length; if (canTgt(E, TGT[P.tgt])) break; }
+  tutoEv('target');
   sfx.click(); updMeters();
 }
 let touchGuard = false;
@@ -3157,7 +3269,7 @@ $('tPrev').addEventListener('pointerdown', e => { e.preventDefault(); running &&
 $('tNext').addEventListener('pointerdown', e => { e.preventDefault(); running && cycleTgt(1); });
 function applyTouch(){
   const t = opt.touch || 'auto';
-  const on = t === 'on' || (t === 'auto' && (matchMedia('(pointer:coarse)').matches || (navigator.maxTouchPoints > 0 && !matchMedia('(pointer:fine)').matches)));
+  const on = t === 'on' || (t === 'auto' && (MOBILE || matchMedia('(pointer:coarse)').matches || (navigator.maxTouchPoints > 0 && !matchMedia('(pointer:fine)').matches)));
   document.body.classList.toggle('touch', on || document.body.classList.contains('tEdit'));
   applyTouchPos();
 }
@@ -3249,6 +3361,7 @@ function aiPickTarget(){
   E.tgt = TGT.indexOf(id);
 }
 function aiUpdate(dt){
+  if (E.dummy) return dummyAI(dt);
   const a = E.ai, D = a.d, toP = P.pos.clone().sub(E.pos); toP.y = 0;
   const dist = toP.length(); toP.normalize();
   const st = D.style || 'brawler';
@@ -3453,6 +3566,10 @@ function animate(f, other, dir, sp, dt){
     aRx = .25; eR = -.1; aLx = .2; eL = -.2; bodyK = 45; bodyZ = .32; armK = 40; armZ = .25;
   }
   // ---- aplicar con muelles ----
+  if (r.hover && legsOk){   // reactor: flota y se inclina hacia donde lo empuja
+    pitch = vf*.32 + (f.dashT > 0 ? .25 : 0); roll = vs*.3;
+    bob = .24 + Math.sin(now*2.4 + f.pos.x)*.045;
+  }
   g.rotation.x = spring(f, 'pitch', pitch, dt, bodyK, bodyZ);
   g.rotation.z = spring(f, 'roll', roll, dt, bodyK, bodyZ);
   g.position.y = spring(f, 'bob', bob, dt, 320, .35);
@@ -3570,6 +3687,11 @@ function stepFighter(f, dir, dt){
   }
   // piezas animadas: taladro, ruedas, patas de araña
   if (f.r.drill) f.r.drill.rotation.y += dt*(f.punchT >= 0 ? 40 : 4);
+  if (f.r.hover){
+    const on = alive(f,'legs'), k = on ? (moving ? 1.25 : 1) * (f.dashT > 0 ? 1.6 : 1) : .25;
+    f.r.flames.forEach((fl, i) => { fl.scale.set(1, k*(.85 + Math.random()*.3), 1); fl.position.y = (i ? -.95 : -1.1) - (k - 1)*.3; });
+    if (f.r.hoverGlow){ f.r.hoverGlow.material.opacity = .18 + Math.random()*.08; f.r.hoverGlow.position.y = -.98 - f.r.group.position.y; }
+  }
   if (f.r.wheels) for (const w of f.r.wheels) w.rotation.x += dt*(moving ? 14 : 0) + (f.dashT > 0 ? dt*30 : 0);
   if (f.r.spider) f.r.spider.forEach((lg, i) => { lg.rotation.x = moving ? Math.sin(f.walk*1.2 + i*Math.PI/2)*.3 : 0; });
   // parpadeo al recibir daño
@@ -4125,6 +4247,37 @@ function mobHitP(m, dmg, power){
   if (res) impact(P.pos.clone().setY(1.2).lerp(m.pos.clone().setY(1), .3), P, m, res, power, 0xff3030);
   return res;
 }
+// tuercas físicas: salen volando del animal-bot, rebotan y vuelan hacia tu robot
+let nutsFx = [];
+const nutGeo = new THREE.CylinderGeometry(.075,.075,.045,6), nutHole = new THREE.CylinderGeometry(.032,.032,.05,10);
+const nutMat = toon(0xd8b24a), nutDark = new THREE.MeshBasicMaterial({color:0x2a2418});
+function dropNuts(c, total){
+  const n = Math.max(1, Math.min(8, total)), per = total/n;
+  for (let k=0;k<n;k++){
+    const m = new THREE.Mesh(nutGeo, nutMat); m.add(new THREE.Mesh(nutHole, nutDark)); m.position.copy(c); scene.add(m);
+    const a = Math.random()*Math.PI*2, sp = 2 + Math.random()*2.5;
+    nutsFx.push({m, v:new THREE.Vector3(Math.cos(a)*sp, 4 + Math.random()*3, Math.sin(a)*sp), spin:new THREE.Vector3(Math.random()*16-8, Math.random()*16-8, Math.random()*16-8), t:0, wait:.55 + Math.random()*.35, val:per});
+  }
+}
+function payNut(n){ dungeon.nuts += n.val; if (Math.abs(dungeon.nuts - Math.round(dungeon.nuts)) < .01) dungeon.nuts = Math.round(dungeon.nuts); }
+function stepNuts(dt){
+  if (!nutsFx.length) return;
+  const tgt = P && P.r ? P.r.group.position.clone().setY(1.3) : null;
+  for (const n of nutsFx){
+    n.t += dt; const p = n.m.position;
+    n.m.rotation.x += n.spin.x*dt; n.m.rotation.y += n.spin.y*dt; n.m.rotation.z += n.spin.z*dt;
+    if (n.t < n.wait || !tgt){
+      n.v.y -= 16*dt; p.addScaledVector(n.v, dt);
+      if (p.y < .05){ p.y = .05; n.v.y = Math.abs(n.v.y)*.45; n.v.x *= .7; n.v.z *= .7; if (Math.abs(n.v.y) > 1) beep(1500 + Math.random()*500, .03, 'square', .015); }
+    } else {
+      const d = tgt.clone().sub(p), L = d.length(), sp = 6 + (n.t - n.wait)*22;
+      if (L < .35 || n.t > 4){ n.done = true; payNut(n); scene.remove(n.m); beep(1800 + Math.random()*400, .05, 'triangle', .03); updDunHud(); continue; }
+      n.v.lerp(d.multiplyScalar(sp/L), Math.min(1, dt*8)); p.addScaledVector(n.v, dt);
+    }
+  }
+  nutsFx = nutsFx.filter(n => !n.done);
+}
+function flushNuts(){ for (const n of nutsFx){ payNut(n); scene.remove(n.m); } nutsFx = []; }
 function killMob(m){
   m.ko = true; m.deadT = 0; m.state = 'dead';
   const c = m.pos.clone().setY((m.T.fly || .5) + .2), s = m.T.r;
@@ -4132,7 +4285,7 @@ function killMob(m){
   billboard(ringGeo, 0xff5040, c, .35, .3, 2.6*s);
   for (let k=0;k<4;k++){ const sm = new THREE.Sprite(smokeMat.clone()); sm.position.copy(c).add(new THREE.Vector3((Math.random()-.5)*s, Math.random()*.4, (Math.random()-.5)*s)); scene.add(sm); smokes.push({m:sm, t:1}); }
   thud(1 + s*.3); sfx.boom();
-  if (m.T.nuts){ dungeon.nuts += m.T.nuts; dmgNum(c.clone().setY(c.y + .8), `+${m.T.nuts} tuercas`, false, false, false); }
+  if (m.T.nuts) dropNuts(c, m.T.nuts);
   if (m.warn){ scene.remove(m.warn); m.warn = null; }
   if (m.T.boss){ slow = opt.slow ? 1.2 : 0; flashScreen(.6); impactFrame(160); shake = 1.2; speedT = 1; say(`¡${m.T.name} CAE!`, 2); }
   if (E === m){ pickFocus(true); if (lockOn){ if (E && !E.gate) dungeon.lock = E; else lockOn = false; } }
@@ -4145,7 +4298,7 @@ function updDunHud(){
   $('dunHud').hidden = false;
   $('dunHud').textContent = dungeon.gateOpen
     ? `NIVEL ${dungeon.lvl+1} · SALA ${dungeon.room+1}/${n} DESPEJADA · Ve a la puerta del fondo`
-    : `NIVEL ${dungeon.lvl+1} · SALA ${dungeon.room+1}/${n} · ${R.name.toUpperCase()} · Enemigos: ${mobAlive().length} · ${dungeon.nuts} tuercas`;
+    : `NIVEL ${dungeon.lvl+1} · SALA ${dungeon.room+1}/${n} · ${R.name.toUpperCase()} · Enemigos: ${mobAlive().length} · ${Math.round(dungeon.nuts)} tuercas`;
 }
 // IA y animación de cada robot-animal
 function mobStep(m, dt, active){
@@ -4501,6 +4654,7 @@ function dungeonEnd(won){
   const n = DUNGEON.rooms.length, done = won ? n : dungeon.room;
   const reward = [], snap = dungeon.dbg ? JSON.stringify(save) : null;
   const L = dungeon.lvl || 0;
+  flushNuts(); dungeon.nuts = Math.round(dungeon.nuts);
   let nuts = won ? dungeon.nuts + Math.round(150*(1 + .5*L)) : Math.round(dungeon.nuts*.5);
   save.nuts += nuts; reward.push(`+${nuts} tuercas`);
   if (won){
@@ -4618,12 +4772,14 @@ function frame(now){
   const rawDt = (now-last)/1000;
   let dt = Math.min(.05, rawDt); last = now;
   perfCheck(rawDt);
+  tutoTick(dt);
   if (optOpen && mode === 'fight'){ renderer.render(scene, camera); return; }
   if (mode === 'title' && title.built){ stepTitle(dt); renderer.render(titleScene, titleCam); return; }
   if (showcase){
     if ($('dungeonScr').hidden) dunShowcase(false);
     else { const W = innerWidth, H = innerHeight; if (W > 900) camera.setViewOffset(W, H, -W*.2, 0, W, H); else if (camera.view && camera.view.enabled) camera.clearViewOffset(); stepShowcase(dt); renderer.render(scene, camera); return; }
   }
+  if (tuto.scene === 'store' && store3.scene){ if (camera.view && camera.view.enabled) camera.clearViewOffset(); stepStore(dt); return; }
   if (!$('store').hidden && store3.scene){ if (camera.view && camera.view.enabled) camera.clearViewOffset(); stepStore(dt); return; }
   if (mode === 'shop' && P){
     const g = P.r.group;
@@ -4661,7 +4817,7 @@ function frame(now){
   }
   if (slow > 0){ slow -= dt; dt *= .3; }
   if (P && running){
-    P.guard = (held('guard') || touchGuard) && P.sta > 8 && P.stun <= 0 && P.punchT < 0 && !P.ko && P.specT <= 0;
+    { const wasG = P.guard; P.guard = !P.noGuard && (held('guard') || touchGuard) && P.sta > 8 && P.stun <= 0 && P.punchT < 0 && !P.ko && P.specT <= 0; if (P.guard && !wasG) tutoEv('guard'); }
     if (dungeon.on){ P.tgt = 0; dungeonStep(dt, true); stepFighter(P, moveDir(), dt); }
     else {
       if (P.tgt != null && E && !canTgt(E, TGT[P.tgt])) cycleTgt(1);
@@ -4720,7 +4876,7 @@ function frame(now){
     if (s.t<=0){ scene.remove(s.m); s.m.material.dispose(); }
   }
   smokes = smokes.filter(s => s.t>0);
-  stepWaves(dt);
+  stepWaves(dt); stepNuts(dt);
   for (const e of fx){
     e.t += dt; const k = Math.min(1, e.t/e.life);
     if (e.beam){
@@ -4788,6 +4944,7 @@ function frame(now){
 
 function endFight(loser){
   freeLook();
+  if (tuto.fight) return tutoEndFight(loser !== P);
   if (gameMode === 'dungeon' && dungeon.on) return dungeonEnd(loser !== P);
   running = false;
   const won = loser === E;
@@ -4901,11 +5058,11 @@ function itemChips(x){
 }
 const infoOpen = new Set();
 function renderShop(){
-  $('tabs').innerHTML = SLOTS.map(sl => `<button data-tab="${sl.id}" aria-pressed="${sl.id===tab}">${sl.name} (${save.inv.filter(x => x.slot===sl.id).length})</button>`).join('')
+  $('tabs').innerHTML = SLOTS.map(sl => `<button data-tab="${sl.id}" aria-pressed="${sl.id===tab}">${sl.name} (${save.inv.filter(x => x.slot===sl.id && !x.sk).length})</button>`).join('')
     + `<button class="paintTab" data-tab="paint" aria-pressed="${tab==='paint'}">Pintura</button>`;
   if (tab === 'paint') renderPaint(); else {
   const eq = save.equip[tab];
-  const list = save.inv.filter(x => x.slot === tab).sort((a,b) => (b.uid===eq) - (a.uid===eq) || b.rar - a.rar || b.lvl - a.lvl);
+  const list = save.inv.filter(x => x.slot === tab && !x.sk).sort((a,b) => (b.uid===eq) - (a.uid===eq) || b.rar - a.rar || b.lvl - a.lvl);
   $('opts').innerHTML = list.map(x => {
     const pp = getPart(x.slot, x.type), on = eq === x.uid, max = x.lvl >= MAXLVL, cost = upCost(x);
     const op = infoOpen.has(x.uid);
@@ -4928,7 +5085,7 @@ function renderShop(){
     ['Críticos', st.crit*100, 25, Math.round(st.crit*100) + '%'],
   ];
   $('sum').innerHTML = rows.map(([n,v,max,txt]) => `<div class="stat"><div><span>${n}</span><b>${txt}</b></div><div class="bar"><i style="width:${pct(v,max)}%"></i></div></div>`).join('')
-    + `<p class="note">${SLOTS.map(sl => getPart(sl.id, lo[sl.id].type).name + ' ' + RARITY[lo[sl.id].rar].name.toLowerCase()).join(' · ')}</p>`;
+    + `<p class="note">${SLOTS.map(sl => lo[sl.id].type === 'sk' ? 'Chatarra' : getPart(sl.id, lo[sl.id].type).name + ' ' + RARITY[lo[sl.id].rar].name.toLowerCase()).join(' · ')}</p>`;
   updNuts();
 }
 $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b){ tab = b.dataset.tab; renderShop(); } });
@@ -4980,7 +5137,7 @@ $('opts').addEventListener('click', e => {
   const x = itemBy(+b.dataset.uid); if (!x) return;
   initAudio();
   const act = b.dataset.act;
-  if (act === 'equip'){ save.equip[x.slot] = x.uid; beep(440,.06,'square',.05,300); }
+  if (act === 'equip'){ save.equip[x.slot] = x.uid; beep(440,.06,'square',.05,300); tutoEv('equip'); }
   else if (act === 'up'){
     const c = upCost(x); if (save.nuts < c || x.lvl >= MAXLVL) return;
     save.nuts -= c; x.lvl++; beep(660,.08,'square',.05,400); setTimeout(() => beep(990,.12,'square',.05,200), 80);
@@ -5015,7 +5172,7 @@ function renderStore(){
 const storeInfo = new Set();
 const STORE_HI = ['¡Bienvenido a mi chatarrería! Todo funciona... casi siempre.', '¡Hola, piloto! Hoy tengo género del bueno.', 'Mira, mira. Piezas recién sacadas del desguace.', '¿Buscas algo para ese robot tuyo? Pasa, pasa.'];
 const STORE_BUY = ['¡Buena elección! Móntala en el taller.', '¡Vendido! Cuídamela, ¿eh?', '¡Trato hecho! Esa pieza tiene carácter.'];
-function storeSay(t, mood=0){ $('storeMsg').textContent = t; store3.bubbleT = 5; store3.mood = mood; store3.moodT = mood ? 1.6 : 0; if (mood > 0) store3.wave = 1.4; }
+function storeSay(t, mood=0){ if (store3.V) store3.V.talkT = Math.min(3, t.length*.045); $('storeMsg').textContent = t; store3.bubbleT = 5; store3.mood = mood; store3.moodT = mood ? 1.6 : 0; if (mood > 0) store3.wave = 1.4; }
 $('offers').addEventListener('click', e => {
   const ib = e.target.closest('[data-sinfo]');
   if (ib){ const i = +ib.dataset.sinfo; storeInfo.has(i) ? storeInfo.delete(i) : storeInfo.add(i); sfx.click(); renderStore(); return; }
@@ -5039,6 +5196,59 @@ $('rerollBtn').addEventListener('click', () => {
 const store3 = {scene:null, cam:new THREE.PerspectiveCamera(38, 1, .1, 80), items:[], peds:[], V:null, hover:-1, mood:0, moodT:0, wave:0, spin:0, bubbleT:0, t:0, burst:[]};
 const ITEM_X = [-2.6, -.87, .87, 2.6], CTR_Y = 1.06, ITEM_Z = .5;
 function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t; }
+// TUERKO, el vendedor (se usa en la tienda y en el tutorial)
+function makeTuerko(add, flat, T){
+  const V = {g:new THREE.Group()};
+  const must = T(0xe0a030), mdark = T(0x3a3540), chrome = T(0xc7d0de), apron = T(0x7a4a2a);
+  V.body = new THREE.Group(); V.g.add(V.body);
+  add(new THREE.CylinderGeometry(.62,.56,1.05,22), must, 0, 1.55, 0, V.body);
+  add(new THREE.CylinderGeometry(.66,.66,.1,22), mdark, 0, 2.06, 0, V.body);
+  add(new THREE.CylinderGeometry(.6,.6,.08,22), mdark, 0, 1.06, 0, V.body);
+  add(CB(.82,.7,.08), apron, 0, 1.45, .58, V.body);
+  add(CB(.36,.2,.06), T(0x5a3420), 0, 1.3, .63, V.body);
+  add(new THREE.BoxGeometry(.05,.3,.04), chrome, .08, 1.38, .67, V.body);
+  for (const sd of [-1,1]) flat(new THREE.BoxGeometry(.04,.5,.02), apron, .26*sd, 1.95, .5, V.body).rotation.z = .5*sd;
+  const nut = add(new THREE.CylinderGeometry(.15,.15,.07,6), chrome, 0, 1.86, .57, V.body); nut.rotation.x = Math.PI/2;
+  flat(new THREE.CylinderGeometry(.06,.06,.08,12), T(0x1a1a20), 0, 1.86, .6, V.body).rotation.x = Math.PI/2;
+  for (const sd of [-1,1]) for (let k=0;k<3;k++) flat(new THREE.BoxGeometry(.04,.22,.02), mdark, .5*sd, 1.5 + k*.0, .25 + k*.08, V.body).rotation.y = sd*1.1;
+  // cuello y cabeza
+  for (let k=0;k<3;k++) add(new THREE.CylinderGeometry(.16 - k*.015, .17 - k*.015, .07, 14), k%2 ? chrome : mdark, 0, 2.15 + k*.07, 0, V.body, 1.03);
+  V.head = new THREE.Group(); V.head.position.set(0, 2.56, 0); V.body.add(V.head);
+  const dome = add(new THREE.SphereGeometry(.46,22,16), must, 0, 0, 0, V.head); dome.scale.set(1, .84, .95);
+  add(CB(.66,.36,.14), mdark, 0, -.02, .34, V.head);
+  V.eyeMat = new THREE.MeshBasicMaterial({color:0x5ff4ff});
+  add(new THREE.TorusGeometry(.15,.045,10,22), chrome, .13, .02, .43, V.head, 1.03);
+  V.eye = flat(new THREE.CircleGeometry(.12,22), V.eyeMat, .13, .02, .425, V.head);
+  flat(new THREE.CircleGeometry(.05,14), new THREE.MeshBasicMaterial({color:0x0a2030}), .13, .02, .43, V.head);
+  add(new THREE.TorusGeometry(.08,.03,8,16), chrome, -.16, .03, .42, V.head, 1.03);
+  V.eye2 = flat(new THREE.CircleGeometry(.06,16), V.eyeMat, -.16, .03, .418, V.head);
+  for (let k=0;k<4;k++) flat(new THREE.BoxGeometry(.38,.025,.03), T(0x6a6470), 0, -.11 - k*.035, .42, V.head);
+  add(new THREE.CylinderGeometry(.42,.47,.16,22), T(0xc6342a), 0, .32, -.02, V.head);
+  add(CB(.6,.05,.3), T(0xa82a20), 0, .26, .3, V.head);
+  flat(new THREE.CylinderGeometry(.1,.1,.03,6), chrome, 0, .41, .2, V.head).rotation.x = -.3;
+  for (const sd of [-1,1]) add(new THREE.CylinderGeometry(.09,.09,.1,12).rotateZ(Math.PI/2), chrome, .46*sd, 0, 0, V.head);
+  add(new THREE.CylinderGeometry(.015,.015,.45,6), chrome, -.24, .58, -.05, V.head);
+  V.bulb = flat(new THREE.SphereGeometry(.06,10,8), new THREE.MeshBasicMaterial({color:0xff4a3d}), -.24, .82, -.05, V.head);
+  // brazos
+  const arm = sd => {
+    const sh = new THREE.Group(); sh.position.set(.74*sd, 1.93, 0); V.body.add(sh);
+    add(new THREE.SphereGeometry(.19,14,10), mdark, 0, 0, 0, sh);
+    add(CB(.3,.16,.36), must, .06*sd, .12, 0, sh);
+    add(new THREE.CylinderGeometry(.09,.1,.48,12), chrome, 0, -.26, 0, sh);
+    for (let k=0;k<3;k++) flat(new THREE.TorusGeometry(.105,.02,6,14), mdark, 0, -.14 - k*.1, 0, sh).rotation.x = Math.PI/2;
+    const el = new THREE.Group(); el.position.set(0, -.52, 0); sh.add(el);
+    add(new THREE.SphereGeometry(.12,12,9), mdark, 0, 0, 0, el);
+    add(new THREE.CylinderGeometry(.11,.08,.46,12), must, 0, -.24, 0, el);
+    const hand = new THREE.Group(); hand.position.set(0, -.5, 0); el.add(hand);
+    add(CB(.2,.12,.2), mdark, 0, 0, 0, hand);
+    for (let k=0;k<3;k++){ const fgr = add(CB(.05,.16,.05), chrome, -.06 + k*.06, -.12, .04, hand, 1.03); fgr.rotation.x = .3; }
+    add(CB(.05,.13,.05), chrome, 0, -.08, -.09, hand, 1.03).rotation.x = -.5;
+    return {sh, el};
+  };
+  V.L = arm(-1); V.R = arm(1);
+  tuerkoFaceParts(V, add, flat);
+  return V;
+}
 function buildStore(){
   const S = new THREE.Scene(); S.background = new THREE.Color(0x15131c); S.fog = new THREE.Fog(0x15131c, 13, 30);
   S.add(new THREE.HemisphereLight(0xfff0d8, 0x2c2636, .62));
@@ -5136,54 +5346,7 @@ function buildStore(){
     return {g, ring, beam, sold};
   });
   // TUERKO, el vendedor
-  const V = {g:new THREE.Group()}; V.g.position.set(0, 0, -.95); S.add(V.g);
-  const must = T(0xe0a030), mdark = T(0x3a3540), chrome = T(0xc7d0de), apron = T(0x7a4a2a);
-  V.body = new THREE.Group(); V.g.add(V.body);
-  add(new THREE.CylinderGeometry(.62,.56,1.05,22), must, 0, 1.55, 0, V.body);
-  add(new THREE.CylinderGeometry(.66,.66,.1,22), mdark, 0, 2.06, 0, V.body);
-  add(new THREE.CylinderGeometry(.6,.6,.08,22), mdark, 0, 1.06, 0, V.body);
-  add(CB(.82,.7,.08), apron, 0, 1.45, .58, V.body);
-  add(CB(.36,.2,.06), T(0x5a3420), 0, 1.3, .63, V.body);
-  add(new THREE.BoxGeometry(.05,.3,.04), chrome, .08, 1.38, .67, V.body);
-  for (const sd of [-1,1]) flat(new THREE.BoxGeometry(.04,.5,.02), apron, .26*sd, 1.95, .5, V.body).rotation.z = .5*sd;
-  const nut = add(new THREE.CylinderGeometry(.15,.15,.07,6), chrome, 0, 1.86, .57, V.body); nut.rotation.x = Math.PI/2;
-  flat(new THREE.CylinderGeometry(.06,.06,.08,12), T(0x1a1a20), 0, 1.86, .6, V.body).rotation.x = Math.PI/2;
-  for (const sd of [-1,1]) for (let k=0;k<3;k++) flat(new THREE.BoxGeometry(.04,.22,.02), mdark, .5*sd, 1.5 + k*.0, .25 + k*.08, V.body).rotation.y = sd*1.1;
-  // cuello y cabeza
-  for (let k=0;k<3;k++) add(new THREE.CylinderGeometry(.16 - k*.015, .17 - k*.015, .07, 14), k%2 ? chrome : mdark, 0, 2.15 + k*.07, 0, V.body, 1.03);
-  V.head = new THREE.Group(); V.head.position.set(0, 2.56, 0); V.body.add(V.head);
-  const dome = add(new THREE.SphereGeometry(.46,22,16), must, 0, 0, 0, V.head); dome.scale.set(1, .84, .95);
-  add(CB(.66,.36,.14), mdark, 0, -.02, .34, V.head);
-  V.eyeMat = new THREE.MeshBasicMaterial({color:0x5ff4ff});
-  add(new THREE.TorusGeometry(.15,.045,10,22), chrome, .13, .02, .43, V.head, 1.03);
-  V.eye = flat(new THREE.CircleGeometry(.12,22), V.eyeMat, .13, .02, .425, V.head);
-  flat(new THREE.CircleGeometry(.05,14), new THREE.MeshBasicMaterial({color:0x0a2030}), .13, .02, .43, V.head);
-  add(new THREE.TorusGeometry(.08,.03,8,16), chrome, -.16, .03, .42, V.head, 1.03);
-  V.eye2 = flat(new THREE.CircleGeometry(.06,16), V.eyeMat, -.16, .03, .418, V.head);
-  for (let k=0;k<4;k++) flat(new THREE.BoxGeometry(.38,.025,.03), T(0x6a6470), 0, -.11 - k*.035, .42, V.head);
-  add(new THREE.CylinderGeometry(.42,.47,.16,22), T(0xc6342a), 0, .32, -.02, V.head);
-  add(CB(.6,.05,.3), T(0xa82a20), 0, .26, .3, V.head);
-  flat(new THREE.CylinderGeometry(.1,.1,.03,6), chrome, 0, .41, .2, V.head).rotation.x = -.3;
-  for (const sd of [-1,1]) add(new THREE.CylinderGeometry(.09,.09,.1,12).rotateZ(Math.PI/2), chrome, .46*sd, 0, 0, V.head);
-  add(new THREE.CylinderGeometry(.015,.015,.45,6), chrome, -.24, .58, -.05, V.head);
-  V.bulb = flat(new THREE.SphereGeometry(.06,10,8), new THREE.MeshBasicMaterial({color:0xff4a3d}), -.24, .82, -.05, V.head);
-  // brazos
-  const arm = sd => {
-    const sh = new THREE.Group(); sh.position.set(.74*sd, 1.93, 0); V.body.add(sh);
-    add(new THREE.SphereGeometry(.19,14,10), mdark, 0, 0, 0, sh);
-    add(CB(.3,.16,.36), must, .06*sd, .12, 0, sh);
-    add(new THREE.CylinderGeometry(.09,.1,.48,12), chrome, 0, -.26, 0, sh);
-    for (let k=0;k<3;k++) flat(new THREE.TorusGeometry(.105,.02,6,14), mdark, 0, -.14 - k*.1, 0, sh).rotation.x = Math.PI/2;
-    const el = new THREE.Group(); el.position.set(0, -.52, 0); sh.add(el);
-    add(new THREE.SphereGeometry(.12,12,9), mdark, 0, 0, 0, el);
-    add(new THREE.CylinderGeometry(.11,.08,.46,12), must, 0, -.24, 0, el);
-    const hand = new THREE.Group(); hand.position.set(0, -.5, 0); el.add(hand);
-    add(CB(.2,.12,.2), mdark, 0, 0, 0, hand);
-    for (let k=0;k<3;k++){ const fgr = add(CB(.05,.16,.05), chrome, -.06 + k*.06, -.12, .04, hand, 1.03); fgr.rotation.x = .3; }
-    add(CB(.05,.13,.05), chrome, 0, -.08, -.09, hand, 1.03).rotation.x = -.5;
-    return {sh, el};
-  };
-  V.L = arm(-1); V.R = arm(1);
+  const V = makeTuerko(add, flat, T); V.g.position.set(0, 0, -.95); S.add(V.g);
   store3.V = V; store3.scene = S;
 }
 function partModel(x){
@@ -5239,6 +5402,8 @@ function stepStore(dt){
   store3.peds.forEach((p, i) => { p.beam.material.opacity = (store3.hover === i ? .2 : .09) + Math.sin(t*3 + i)*.02; p.ring.material.opacity = .65 + Math.sin(t*4 + i)*.25; });
   store3.spin = Math.max(0, store3.spin - dt*1.2);
   // TUERKO
+  if (tuto.storeAnim){ V.bulb.material.color.setHex(((t*2)|0) % 2 ? 0xff4a3d : 0x5a1a18); tuto.storeAnim(V, t, dt); tuerkoFace(V, V.expr || 'normal', t, dt); }
+  else {
   const hov = store3.hover;
   V.body.position.y = Math.sin(t*2.1)*.025; V.body.rotation.z = Math.sin(t*1.05)*.015;
   let yaw = hov >= 0 ? ITEM_X[hov]*.16 : Math.sin(t*.5)*.18, pitch = hov >= 0 ? .22 : 0;
@@ -5246,9 +5411,7 @@ function stepStore(dt){
   V.head.rotation.y += (yaw - V.head.rotation.y)*Math.min(1, dt*8);
   V.head.rotation.x += (pitch - V.head.rotation.x)*Math.min(1, dt*8);
   V.head.rotation.z = store3.mood > 0 && store3.moodT > 0 ? Math.sin(t*9)*.1 : 0;
-  const blink = (t % 3.4) < .12 ? .12 : 1; V.eye.scale.y = V.eye2.scale.y = blink;
   store3.moodT = Math.max(0, store3.moodT - dt);
-  V.eyeMat.color.setHex(store3.moodT > 0 ? (store3.mood > 0 ? 0x4fe07a : 0xff4a3d) : 0x5ff4ff);
   V.bulb.material.color.setHex(((t*2)|0) % 2 ? 0xff4a3d : 0x5a1a18);
   // brazos: apoyados en el mostrador; saluda al vender o al llegar
   const rest = (A, sd) => { A.sh.rotation.x = -.95 + Math.sin(t*1.3 + sd)*.04; A.sh.rotation.z = .12*sd; A.el.rotation.x = -1.0; A.el.rotation.z = 0; };
@@ -5256,6 +5419,8 @@ function stepStore(dt){
   if (store3.wave > 0){ store3.wave -= dt; V.R.sh.rotation.x = -.2; V.R.sh.rotation.z = 2.5; V.R.el.rotation.z = .5 + Math.sin(t*14)*.55; V.R.el.rotation.x = 0; }
   else rest(V.R, 1);
   if (store3.mood < 0 && store3.moodT > 0){ V.L.sh.rotation.x = -.4; V.L.sh.rotation.z = -1.1; V.L.el.rotation.x = -1.9; }
+  tuerkoFace(V, store3.moodT > 0 ? (store3.mood > 0 ? 'happy' : 'angry') : 'normal', t, dt);
+  }
   store3.sign.material.color.setScalar(Math.random() < .015 ? .55 : 1);
   store3.scr.material.color.setHex(((t*1.5)|0) % 2 ? 0x7dffb0 : 0x4fd08a);
   for (const b of store3.burst){ b.t -= dt; b.v.y -= 14*dt; b.m.position.addScaledVector(b.v, dt); b.m.rotation.x += dt*8; if (b.t <= 0){ S.remove(b.m); b.m.material.dispose(); } }
@@ -5339,6 +5504,7 @@ function sanitizeSave(d){
   const sv = {nuts:Math.max(0, Math.min(1e6, d.nuts|0)), inv:[], equip:{}, beaten:Math.max(0, Math.min(RIVALS.length, d.beaten|0)), champion:!!d.champion, shop:[], uid:1, dungeon:{best:Math.max(0, Math.min(6, d.dungeon?.best|0)), clears:Math.max(0, d.dungeon?.clears|0), unlocked:Math.max(0, Math.min(50, d.dungeon?.unlocked|0))}};
   if (d.dungeon2) sv.dungeon2 = {best:Math.max(0, Math.min(6, d.dungeon2.best|0)), clears:Math.max(0, d.dungeon2.clears|0), unlocked:Math.max(0, Math.min(50, d.dungeon2.unlocked|0))};
   sv.dunSeen = !!d.dunSeen;
+  sv.tuto = d.tuto === 'done' || d.tuto == null ? 'done' : Math.max(0, Math.min(3, d.tuto|0));
   for (const x of d.inv){
     const sl = x && slotOf(x.type);
     if (!sl) continue;
@@ -5385,8 +5551,12 @@ $('saveAct').addEventListener('click', () => {
   save = d; rollShop(); persist(); updNuts(); reset();
   $('saveHelp').textContent = `Partida cargada: ${save.nuts} tuercas, ${save.beaten} rivales vencidos, ${save.inv.length} piezas.`;
 });
-$('freeBtn').addEventListener('click', e => modeGo(e.currentTarget, () => { gameMode = 'free'; debugLo = null; dbgRival = null; openShop(); }));
+$('freeBtn').addEventListener('click', e => modeGo(e.currentTarget, () => { if (tuto.active) return tutoFreeClicked(); gameMode = 'free'; debugLo = null; dbgRival = null; openShop(); }));
 $('menuShopBtn').addEventListener('click', e => modeGo(e.currentTarget, () => { gameMode = 'free'; debugLo = null; dbgRival = null; openShop(); }));
+function setKeysSub(k){ document.querySelectorAll('#oKeysSub button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); document.querySelectorAll('[data-ks]').forEach(d => d.hidden = d.dataset.ks !== k); }
+document.querySelectorAll('#oKeysSub button').forEach(b => b.addEventListener('click', () => { sfx.click(); setKeysSub(b.dataset.k); }));
+setKeysSub(document.body.classList.contains('touch') ? 'mob' : 'pc');
+$('menuStoreBtn').addEventListener('click', e => modeGo(e.currentTarget, () => { gameMode = 'free'; debugLo = null; dbgRival = null; storeFrom = 'modes'; openStore(); }));
 // ---------- Modo debug: ver y probar todas las piezas ----------
 function dbgDefaultLo(){ return Object.fromEntries(SLOTS.map(sl => [sl.id, it(CAT[sl.id][0].id, dbg.rar, dbg.lvl)])); }
 function openDebug(){
@@ -5432,6 +5602,7 @@ function syncOpts(){
   $('oDiff').querySelectorAll('[data-d]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === opt.diff));
   $('optTabs').querySelectorAll('[data-ot]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ot === optTab));
   document.querySelectorAll('#optPanel section').forEach(sec => sec.hidden = sec.dataset.os !== optTab);
+  if (optTab === 'keys' && typeof setKeysSub === 'function' && !openOpts.keysSet){ openOpts.keysSet = true; setKeysSub(document.body.classList.contains('touch') ? 'mob' : 'pc'); }
   $('hint').style.display = opt.hint ? '' : 'none';
 }
 function openOpts(){
@@ -5482,6 +5653,7 @@ $('dbgRar').addEventListener('click', e => { const b = e.target.closest('[data-d
 $('dbgView').addEventListener('click', e => { const b = e.target.closest('[data-dv]'); if (b){ dbg.view = b.dataset.dv; applyDbgView(); renderDebug(); } });
 $('dbgLvl').addEventListener('input', e => { dbg.lvl = +e.target.value; dbgRebuild(); });
 $('dbgResetView').addEventListener('click', resetView);
+$('dbgTuto').addEventListener('click', () => { debugOpen = false; tutoSandboxStart(); });
 $('dbgFight').addEventListener('click', () => { debugLo = dbg.lo; dbgRival = null; gameMode = 'free'; start(); });
 $('dbgAdd').addEventListener('click', () => {
   for (const sl of SLOTS){ const x = dbg.lo[sl.id]; save.inv.push({...it(x.type, x.rar, x.lvl), uid:save.uid++, slot:sl.id}); }
@@ -5505,7 +5677,7 @@ $('nextBtn').addEventListener('click', start);
 $('champShopBtn').addEventListener('click', () => { debugLo = null; openShop(); });
 $('storeBtn').addEventListener('click', () => { storeFrom = 'hub'; openStore(); });
 $('toStoreBtn').addEventListener('click', () => { storeFrom = 'shop'; openStore(); });
-$('storeBackBtn').addEventListener('click', () => storeFrom === 'shop' ? openShop() : storeFrom === 'end' ? backToEnd() : openChamp());
+$('storeBackBtn').addEventListener('click', () => storeFrom === 'shop' ? openShop() : storeFrom === 'end' ? backToEnd() : storeFrom === 'modes' ? openModes() : openChamp());
 $('endStoreBtn').addEventListener('click', () => { storeFrom = 'end'; openStore(); });
 function backToEnd(){ hideScreens(); $('end').hidden = false; $('hud').style.visibility = 'hidden'; $('touch').style.visibility = 'hidden'; }
 $('menuBtn').addEventListener('click', () => { hideScreens(); openModes(); });
@@ -5515,7 +5687,7 @@ $('resetChampBtn').addEventListener('click', () => {
   b.dataset.sure = ''; b.textContent = 'Empezar la historia de cero';
   save = freshSave(); rollShop(); persist(); openChamp();
 });
-$('fightBtn').addEventListener('click', () => gameMode === 'dungeon' ? startDungeon(dunSel) : start());
+$('fightBtn').addEventListener('click', () => document.body.classList.contains('tutoTaller') ? tutoTallerDone() : gameMode === 'dungeon' ? startDungeon(dunSel) : start());
 $('shopBackBtn').addEventListener('click', () => { if (gameMode === 'champ') openChamp(); else openModes(); });
 $('toShopBtn').addEventListener('click', () => (debugLo || dbgRival || (gameMode === 'dungeon' && dbgDunRun)) ? openDebug() : openShop());
 $('againBtn').addEventListener('click', () => { if (gameMode === 'champ') openChamp(); else if (gameMode === 'dungeon') (dbgDunRun ? startDungeon(dbgPlay.lvl, true, dbgPlay.room) : startDungeon(dunSel)); else start(); });
@@ -5741,6 +5913,557 @@ $('playBtn').addEventListener('click', () => { initAudio(); sfx.click(); openMod
 $('exitBtn').addEventListener('click', () => { sfx.click(); slow = 0; speedT = 0; $('speed').style.opacity = 0; openModes(); });
 const STAGE1 = RIVALS.findIndex(r => r.stage === 1);
 const dunMenuOpen = () => save.beaten >= STAGE1 || !!save.dungeon?.best || !!save.dungeon?.clears;
+// ================== TUTORIAL INICIAL ==================
+const TUTO_COMMON = sl => it(CAT[sl][Math.random()*CAT[sl].length|0].id, 0, 0);
+const tutoLo = () => Object.fromEntries(SLOTS.map(sl => [sl.id, TUTO_COMMON(sl.id)]));
+const TUTO_RIVALS = {
+  skinny:{name:'MACHACA', colors:[0x7a8a5a,0x3a3a2a,0xff7a3d], css:'#8a9a5a', stage:0, ai:{punch:2.0, shot:.6, dodge:.1, spec:.5, style:'brawler', range:2, fav:'core', guard:.1, hp:1, dmg:1},
+          lines:{intro:'«¿Esto es un robot? Parece un perchero.»'}},
+  practice:{name:'SACO-BOT', colors:[0xc9b07a,0x5a4a3a,0xffe066], css:'#c9b07a', stage:0, ai:{style:'brawler', range:3, fav:'core', guard:0, hp:1, dmg:0}},
+  real:{name:'RASPA', colors:[0x5a8aa8,0x2a3a4a,0xff5a4a], css:'#5a8aa8', stage:0, ai:{punch:1.8, shot:.5, dodge:.08, spec:.4, style:'brawler', range:2.4, fav:'smart', guard:.12, hp:.75, dmg:.7},
+        lines:{intro:'«Novato, ¿eh? Te voy a dejar sin tornillos.»'}},
+};
+// Robot escuálido: se construye sobre una base y se cambian todas sus piezas por palos y latas
+function skinnify(r, SK){
+  // CHATARRILLA: un viejo robot de mantenimiento (tanque de caldera, tubos de acordeón, llave y pinza)
+  const set = new Set(SK);
+  r.group.traverse(o => { if (o.isMesh && set.has(o.userData.slot) && o.material !== outlineMat) o.visible = false; });
+  const metal = toon(0x8f98a4), rust = toon(0x9a5a34), dark = toon(0x2a2c33), brass = toon(0xb8913f), hose = toon(0x3d3f45), paint = toon(0xd9a62a);
+  const eye = new THREE.MeshBasicMaterial({color:0xffe066}), glass = new THREE.MeshBasicMaterial({color:0xdff6ff, transparent:true, opacity:.55});
+  r.flashMats.push(metal, rust, dark, brass, hose, paint);
+  const tag = (m, sl) => { m.traverse(o => o.userData.slot = sl); return m; };
+  const P = (sl, geo, mat, x, y, z, par, ol=1.05) => tag(part(geo, mat, x, y, z, par, ol), sl);
+  const F = (sl, geo, mat, x, y, z, par) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); par.add(m); return tag(m, sl); };
+  const CYL = (r1, r2, h, n=10) => new THREE.CylinderGeometry(r1, r2, h, n);
+  const rod = (sl, len, rad, par, y0=0, mat=metal) => P(sl, CYL(rad, rad*.9, len, 10), mat, 0, y0 - len/2, 0, par, 1.04);
+  const rings = (sl, par, y0, y1, n, rad, mat=hose) => { for (let k=0;k<n;k++){ const y = y0 + (y1-y0)*k/(n-1); P(sl, new THREE.TorusGeometry(rad, rad*.32, 6, 14).rotateX(Math.PI/2), mat, 0, y, 0, par, 1.03); } };
+  const rivets = (sl, par, y, rad, n) => { for (let k=0;k<n;k++){ const a = k/n*Math.PI*2; F(sl, new THREE.SphereGeometry(.014,5,4), brass, Math.sin(a)*rad, y, Math.cos(a)*rad, par); } };
+  const piston = (sl, par, x, z, y0, len) => { P(sl, CYL(.018,.018,len*.55,6), dark, x, y0 - len*.28, z, par, 1.03); P(sl, CYL(.01,.01,len*.5,6), brass, x, y0 - len*.72, z, par, 1.03); };
+  if (set.has('core')){
+    const c = r.core;
+    rod('core', .8, .05, c, .34, dark);                                        // columna
+    P('core', CYL(.22,.22,.4,18), rust, 0,.04,0, c);                           // tanque de caldera
+    P('core', new THREE.SphereGeometry(.22,18,8,0,Math.PI*2,0,Math.PI/2), rust, 0,.24,0, c, 1.03);
+    for (const y of [-.12, .06, .22]){ P('core', new THREE.TorusGeometry(.222,.016,6,22).rotateX(Math.PI/2), metal, 0,y,0, c, 1.02); rivets('core', c, y, .232, 12); }
+    P('core', CYL(.075,.075,.035,16).rotateX(Math.PI/2), brass, 0,.1,.215, c);   // manómetro
+    F('core', new THREE.CircleGeometry(.06,16), glass, 0,.1,.234, c);
+    F('core', new THREE.BoxGeometry(.008,.05,.004), new THREE.MeshBasicMaterial({color:0xff3d2a}), .012,.112,.238, c).rotation.z = -.6;
+    for (let k=0;k<4;k++) F('core', new THREE.BoxGeometry(.11,.012,.02), dark, 0,-.03 - k*.03,.218, c); // rejilla
+    F('core', new THREE.BoxGeometry(.05,.03,.02), new THREE.MeshBasicMaterial({color:0x7dffb0}), -.12,-.06,.19, c);
+    P('core', CB(.16,.06,.02), paint, .1,-.07,.2, c, 1.02);                     // placa de aviso
+    for (let k=0;k<3;k++) F('core', new THREE.BoxGeometry(.03,.055,.005), dark, .055 + k*.045,-.07,.212, c).rotation.z = .5;
+    P('core', CYL(.035,.035,.34,8), dark, .11,.38,-.15, c);                     // chimenea
+    P('core', CYL(.05,.035,.05,8), metal, .11,.57,-.15, c);
+    P('core', CYL(.03,.03,1.2,8).rotateZ(Math.PI/2), metal, 0,.28,0, c);        // barra de hombros
+    for (const sd of [-1,1]){
+      P('core', CYL(.075,.075,.11,12).rotateZ(Math.PI/2), dark, .58*sd,.28,0, c);
+      P('core', new THREE.TorusGeometry(.14,.018,6,12,Math.PI*.7), hose, .3*sd,.2,-.1, c).rotation.set(0, Math.PI/2, sd > 0 ? 0 : Math.PI);
+    }
+    rings('core', c, -.2, -.3, 3, .1);                                         // cintura de acordeón
+    P('core', CYL(.13,.1,.1,14), dark, 0,-.36,0, c);
+    P('core', CYL(.035,.035,.56,8).rotateZ(Math.PI/2), dark, 0,-.38,0, c);
+  }
+  if (set.has('head')){
+    const h = r.head;
+    rings('head', h, -.1, -.24, 3, .05);
+    P('head', CYL(.155,.165,.1,16), metal, 0,-.02,0, h);
+    P('head', new THREE.SphereGeometry(.155,16,8,0,Math.PI*2,0,Math.PI/2), rust, 0,.03,0, h, 1.03);
+    P('head', new THREE.TorusGeometry(.158,.014,6,20).rotateX(Math.PI/2), brass, 0,.03,0, h, 1.02);
+    P('head', CYL(.075,.085,.09,14).rotateX(Math.PI/2), dark, 0,.04,.15, h);   // objetivo de cámara
+    P('head', new THREE.TorusGeometry(.068,.012,6,14), metal, 0,.04,.195, h, 1.02);
+    F('head', new THREE.CircleGeometry(.05,14), eye, 0,.04,.197, h);
+    F('head', new THREE.CircleGeometry(.018,10), new THREE.MeshBasicMaterial({color:0xffffff}), .015,.055,.199, h);
+    for (let k=0;k<3;k++) F('head', new THREE.BoxGeometry(.09,.008,.01), dark, 0,-.045 - k*.018,.16, h);
+    for (const sd of [-1,1]){ P('head', CYL(.045,.045,.05,10).rotateZ(Math.PI/2), brass, .17*sd,.0,0, h); F('head', CYL(.015,.015,.06,6).rotateZ(Math.PI/2), dark, .2*sd,.0,0, h); }
+    P('head', CYL(.008,.008,.28,4), metal, -.07,.3,-.02, h);
+    F('head', new THREE.SphereGeometry(.025,6,5), new THREE.MeshBasicMaterial({color:0xff4a3d}), -.07,.45,-.02, h);
+    P('head', CB(.05,.04,.05), dark, .08,.17,-.04, h);
+  }
+  const arm = (sl, a, el, claw) => {
+    P(sl, new THREE.SphereGeometry(.075,10,8), dark, 0,0,0, a);
+    rod(sl, .2, .05, a, -.02, metal); rings(sl, a, -.24, -.4, 4, .045); P(sl, CYL(.05,.055,.08,10), metal, 0,-.46,0, a);
+    piston(sl, a, .065, 0, -.05, .42);
+    P(sl, new THREE.SphereGeometry(.062,10,8), brass, 0,0,0, el);
+    rod(sl, .36, .045, el, -.02, rust); rivets(sl, el, -.14, .048, 6);
+    P(sl, new THREE.TorusGeometry(.05,.014,6,12).rotateX(Math.PI/2), dark, 0,-.38,0, el, 1.02);
+    const hnd = new THREE.Group(); hnd.position.y = -.47; el.add(hnd);
+    if (claw){
+      P(sl, CYL(.06,.05,.08,10), dark, 0,.02,0, hnd);
+      for (const sd of [-1,1]){
+        const f = new THREE.Group(); f.position.set(.04*sd,-.02,0); f.rotation.z = .25*sd; hnd.add(f);
+        P(sl, CB(.03,.13,.05), metal, 0,-.06,0, f); P(sl, CB(.03,.06,.05), metal, -.02*sd,-.14,0, f).rotation.z = -.6*sd;
+      }
+    } else {
+      P(sl, CB(.12,.1,.1), rust, 0,-.02,0, hnd);
+      for (let k=0;k<3;k++) P(sl, CB(.032,.06,.04), metal, -.036 + k*.036,-.09,.02, hnd);
+      P(sl, CB(.035,.06,.04), metal, -.075,-.03,.03, hnd).rotation.z = .4;
+      F(sl, new THREE.SphereGeometry(.014,5,4), brass, .04,-.0,.052, hnd);
+    }
+  };
+  if (set.has('armR') && r.armR) arm('armR', r.armR, r.elbowR, false);
+  if (set.has('armL') && r.armL) arm('armL', r.armL, r.elbowL, true);
+  if (set.has('legs') && r.legL && r.kneeL){
+    P('legs', CYL(.045,.045,.5,8).rotateZ(Math.PI/2), dark, 0,.98,0, r.legs);
+    for (const [hip, knee] of [[r.legL, r.kneeL], [r.legR, r.kneeR]]){
+      P('legs', new THREE.SphereGeometry(.07,10,8), dark, 0,0,0, hip);
+      rod('legs', .46, .052, hip, -.02, metal); piston('legs', hip, 0, .07, -.06, .4);
+      P('legs', CB(.1,.12,.03), paint, 0,-.2,.055, hip, 1.02);
+      P('legs', new THREE.SphereGeometry(.062,10,8), brass, 0,0,0, knee);
+      P('legs', CB(.09,.08,.05), rust, 0,.0,.06, knee);
+      rod('legs', .14, .045, knee, -.03, dark); rings('legs', knee, -.2, -.36, 5, .042, metal); rod('legs', .05, .045, knee, -.38, dark);
+      P('legs', CB(.15,.06,.3), rust, 0,-.46,.05, knee);
+      P('legs', CB(.15,.03,.08), dark, 0,-.47,.22, knee);
+      for (const sd of [-1,1]) F('legs', new THREE.SphereGeometry(.014,5,4), brass, .06*sd,-.425,.15, knee);
+    }
+  }
+}
+function skinnyStats(f){
+  f.st.hp = {core:40, head:14, armR:18, armL:18, legs:22}; f.st.punch.dmg = 1; f.st.speed = Math.min(f.st.speed, 5.6);
+  f.noShot = f.noGuard = f.noSpecial = true; f.fixDmg = 1; f.skinny = true;
+}
+// ---- cara expresiva de TUERKO: cejas, boca, ojos de alegría, enfado, tristeza... ----
+function tuerkoFaceParts(V, add, flat){
+  const browM = new THREE.MeshBasicMaterial({color:0x1a1820});
+  V.browR = flat(new THREE.BoxGeometry(.26,.05,.03), browM, .13,.2,.45, V.head);
+  V.browL = flat(new THREE.BoxGeometry(.15,.045,.03), browM, -.16,.14,.44, V.head);
+  V.mouth = flat(new THREE.BoxGeometry(.24,.05,.02), new THREE.MeshBasicMaterial({color:0x0a0c12}), 0,-.17,.45, V.head);
+  V.mouthLit = flat(new THREE.BoxGeometry(.2,.014,.01), V.eyeMat, 0,0,.012, V.mouth);
+  const arc = (x, y, r) => { const m = flat(new THREE.TorusGeometry(r, r*.28, 6, 16, Math.PI), V.eyeMat, x, y, .43, V.head); m.visible = false; return m; };
+  V.happyR = arc(.13,-.02,.1); V.happyL = arc(-.16,0,.055);
+  const xm = (x, y, s) => { const g = new THREE.Group(); g.position.set(x, y, .435); V.head.add(g); for (const a of [.785, -.785]){ const b = flat(new THREE.BoxGeometry(s*2.2,.035,.01), V.eyeMat, 0,0,0, g); b.rotation.z = a; } g.visible = false; return g; };
+  V.xR = xm(.13,.02,.1); V.xL = xm(-.16,.03,.05);
+  V.expr = 'normal'; V.talkT = 0; V.blinkT = 2;
+}
+const TUERKO_COLS = {normal:0x5ff4ff, happy:0x7dffb0, angry:0xff4a3d, sad:0x6aa0ff, surprised:0xffe066, dizzy:0xc890ff, smug:0xffb020};
+function tuerkoFace(V, ex, t, dt){
+  if (!V.browR) return;
+  V.eyeMat.color.setHex(TUERKO_COLS[ex] ?? TUERKO_COLS.normal);
+  const happy = ex === 'happy', dizzy = ex === 'dizzy';
+  V.happyR.visible = V.happyL.visible = happy; V.xR.visible = V.xL.visible = dizzy;
+  V.eye.visible = V.eye2.visible = !happy && !dizzy;
+  if (dizzy){ V.xR.rotation.z += dt*6; V.xL.rotation.z -= dt*7; }
+  V.blinkT -= dt; if (V.blinkT < -.12) V.blinkT = 2 + Math.random()*2.5;
+  const blink = V.blinkT < 0 ? .12 : 1;
+  const ey = {angry:.55, sad:.75, surprised:1.35, smug:.5}[ex] ?? 1;
+  V.eye.scale.set(ex === 'surprised' ? 1.2 : 1, ey*blink, 1); V.eye2.scale.set(ex === 'surprised' ? 1.25 : 1, ey*blink, 1);
+  const B = {normal:[.2,0,.14,0], happy:[.27,-.15,.2,.15], angry:[.15,.5,.09,-.5], sad:[.22,-.45,.16,.45], surprised:[.3,0,.22,0], dizzy:[.24,.3,.18,.3], smug:[.17,.25,.18,-.1]}[ex] || [.2,0,.14,0];
+  const k = Math.min(1, dt*12);
+  V.browR.position.y += (B[0] - V.browR.position.y)*k; V.browR.rotation.z += (B[1] - V.browR.rotation.z)*k;
+  V.browL.position.y += (B[2] - V.browL.position.y)*k; V.browL.rotation.z += (B[3] - V.browL.rotation.z)*k;
+  V.talkT = Math.max(0, V.talkT - dt);
+  const open = V.talkT > 0 ? .8 + Math.abs(Math.sin(t*17))*2.4 : ({happy:1.8, surprised:2.6, sad:.6, angry:1.2}[ex] ?? 1);
+  V.mouth.scale.y += (open - V.mouth.scale.y)*Math.min(1, dt*18);
+  V.mouth.scale.x = happy ? 1.25 : ex === 'sad' ? .7 : 1;
+  V.mouth.rotation.z = ex === 'smug' ? .18 : ex === 'angry' ? Math.sin(t*30)*.05 : 0;
+}
+// ---- TUERKO pequeño en una esquina (menú, taller): tiene su propio lienzo encima de todo ----
+const tutoOv = {r:null, scene:null, cam:null, V:null, show:false, x:-1};
+function tutoOvInit(){
+  if (tutoOv.r) return;
+  const cv = $('tutoCv');
+  tutoOv.r = new THREE.WebGLRenderer({canvas:cv, alpha:true, antialias:true});
+  tutoOv.r.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  const S = new THREE.Scene(); tutoOv.scene = S;
+  S.add(new THREE.HemisphereLight(0xfff0d8, 0x2c2636, .75));
+  const key = new THREE.DirectionalLight(0xfff2dc, .7); key.position.set(3, 6, 8); S.add(key);
+  const rim = new THREE.PointLight(0x5ff4ff, .6, 12); rim.position.set(-3, 4, 2); S.add(rim);
+  const add = (geo, mat, x, y, z, par, ol=1.05) => part(geo, mat, x, y, z, par, ol);
+  const flat = (geo, mat, x, y, z, par) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); par.add(m); return m; };
+  tutoOv.V = makeTuerko(add, flat, toon); S.add(tutoOv.V.g);
+  tutoOv.cam = new THREE.PerspectiveCamera(30, 1, .1, 50); tutoOv.cam.position.set(0, 2.25, 6.2); tutoOv.cam.lookAt(0, 1.95, 0);
+}
+function stepTutoOv(dt){
+  const cv = $('tutoCv'); const want = tutoOv.show && tuto.active;
+  cv.classList.toggle('on', want);
+  if (!want && tutoOv.x <= -1) return;
+  tutoOvInit();
+  const V = tutoOv.V, t = performance.now()/1000;
+  tutoOv.x += ((want ? 0 : -1) - tutoOv.x)*Math.min(1, dt*6); if (!want && tutoOv.x < -.98) tutoOv.x = -1;
+  cv.style.transform = `translateX(${tutoOv.x*110}%)`;
+  const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+  if (cv.width !== Math.round(w*tutoOv.r.getPixelRatio())) tutoOv.r.setSize(w, h, false);
+  tutoOv.cam.aspect = w/h; tutoOv.cam.updateProjectionMatrix();
+  tuerkoIdle(V, t, dt, V.expr);
+  tuerkoFace(V, V.expr, t, dt);
+  tutoOv.r.render(tutoOv.scene, tutoOv.cam);
+}
+// gestos de TUERKO según su humor
+function tuerkoIdle(V, t, dt, ex){
+  const rest = (A, sd) => { A.sh.rotation.set(-.95 + Math.sin(t*1.3 + sd)*.04, 0, .12*sd); A.el.rotation.set(-1.0, 0, 0); };
+  V.g.position.y = ex === 'happy' ? Math.abs(Math.sin(t*7))*.12 : 0;
+  V.body.position.y = Math.sin(t*2.1)*.025; V.body.rotation.z = Math.sin(t*1.05)*.015;
+  V.head.rotation.y += ((ex === 'angry' ? Math.sin(t*14)*.18 : Math.sin(t*.6)*.15) - V.head.rotation.y)*Math.min(1, dt*8);
+  V.head.rotation.x += ((ex === 'sad' ? .3 : ex === 'surprised' ? -.18 : 0) - V.head.rotation.x)*Math.min(1, dt*6);
+  V.head.rotation.z = ex === 'happy' ? Math.sin(t*9)*.1 : ex === 'smug' ? .12 : 0;
+  rest(V.L, -1); rest(V.R, 1);
+  if (ex === 'happy'){ V.R.sh.rotation.set(-.2, 0, 2.5); V.R.el.rotation.set(0, 0, .5 + Math.sin(t*14)*.55); }
+  if (ex === 'angry'){ for (const [A, sd] of [[V.L,-1],[V.R,1]]){ A.sh.rotation.set(-.3, 0, -.6*sd); A.el.rotation.set(-1.9, 0, 0); } }
+  if (ex === 'surprised'){ for (const [A, sd] of [[V.L,-1],[V.R,1]]){ A.sh.rotation.set(-2.4, 0, .5*sd); A.el.rotation.set(-.6 + Math.sin(t*20)*.08, 0, 0); } }
+  if (ex === 'sad'){ V.body.rotation.x = .12; } else V.body.rotation.x = 0;
+}
+// ---- diálogo: texto que se escribe solo; clic/Espacio para seguir ----
+function keyTxt(a){
+  const touch = document.body.classList.contains('touch');
+  const T = {punch:'el botón GOLPE', shot:'el botón DISPARO', guard:'el botón GUARDIA', special:'el botón ESPECIAL', dash:'el botón IMPULSO', lock:'el botón FIJAR', prev:'el botón ◀', next:'el botón ▶'};
+  if (touch && T[a]) return T[a];
+  return '<kbd>' + keyName(opt.keys[a]) + '</kbd>';
+}
+function tutoUI(on, pass, pos){
+  const el = $('tuto'); el.classList.toggle('on', on); el.classList.toggle('pass', !!pass); el.dataset.pos = pos || 'bottom';
+  tuto.block = on && !pass;
+  document.body.classList.toggle('tutoLock', tuto.active);
+}
+function tutoSay(lines, done, o={}){
+  tuto.lines = lines; tuto.i = -1; tuto.done = done; tuto.o = o;
+  tutoUI(true, !!o.pass, o.pos); tutoNext();
+}
+function tutoShowLine(L){
+  const V = tuto.scene === 'store' ? store3.V : tutoOv.V;
+  tuto.full = L.t; tuto.typed = 0; tuto.shownN = -1; $('tutoTxt').innerHTML = ''; $('tutoOpts').innerHTML = ''; $('tutoNext').hidden = true;
+  $('tutoBox').hidden = false; $('tutoBox').classList.remove('pop'); void $('tutoBox').offsetWidth; $('tutoBox').classList.add('pop');
+  if (V){ V.expr = L.e || 'normal'; V.talkT = Math.min(3.2, L.t.replace(/<[^>]+>/g,'').length*.045); }
+  if (L.a && tuto.anim) tuto.anim(L.a);
+  if (L.sfx) L.sfx();
+  beep(L.e === 'angry' ? 160 : 420 + Math.random()*120, .05, 'square', .03, L.e === 'angry' ? -40 : 120);
+}
+function tutoNext(){
+  const L = tuto.lines;
+  if (!L) return;
+  tuto.i++;
+  if (tuto.i >= L.length){ const d = tuto.done; tuto.lines = null; if (!tuto.o?.keep) tutoUI(false); d && d(); return; }
+  const line = L[tuto.i];
+  if (line.pre) line.pre();
+  if (line.delay){ $('tutoBox').hidden = true; tuto.wait = true; tuto.block = !tuto.o?.pass; const L0 = tuto.lines, i0 = tuto.i; setTimeout(() => { if (tuto.lines !== L0 || tuto.i !== i0) return; tuto.wait = false; tutoShowLine(line); }, line.delay); }
+  else tutoShowLine(line);
+}
+function tutoAdvance(){
+  if (!tuto.lines || tuto.wait) return;
+  const line = tuto.lines[tuto.i]; if (!line) return;
+  if (tuto.typed < tuto.full.length){ tuto.typed = tuto.full.length; return; }
+  if (line.opts || line.hold) return;
+  sfx.click(); tutoNext();
+}
+function tutoTick(dt){
+  stepTutoOv(dt);
+  if (!tuto.active) return;
+  if (tuto.lines && !tuto.wait && tuto.shownN !== tuto.full.length){
+    if (tuto.typed < tuto.full.length) tuto.typed = Math.min(tuto.full.length, tuto.typed + dt*55);
+    let n = Math.floor(tuto.typed); const f = tuto.full;
+    const lt = f.lastIndexOf('<', n - 1); if (lt >= 0 && f.indexOf('>', lt) >= n){ n = f.indexOf('>', lt) + 1; tuto.typed = Math.max(tuto.typed, n); }
+    if (n !== tuto.shownN){ tuto.shownN = n; $('tutoTxt').innerHTML = f.slice(0, n); }
+    if (n >= f.length){
+      const line = tuto.lines[tuto.i];
+      if (line.opts){ $('tutoOpts').innerHTML = line.opts.map((o, k) => `<button class="go${k ? ' alt' : ''}" data-to="${k}">${o.label}</button>`).join(''); }
+      else if (!line.hold) $('tutoNext').hidden = false;
+    }
+  }
+  // tareas del combate de práctica
+  if (tuto.task?.k === 'move' && running && P && moveDir().lengthSq() > .01){ tuto.moveT = (tuto.moveT || 0) + dt; if (tuto.moveT >= 1){ tuto.moveT = 0; tutoOnEv('move'); } }
+  if (tuto.fight === 'practice' && E){ for (const id in E.parts){ const q = E.parts[id]; if (q.hp > 0 && q.hp < q.max*.35 && !(tuto.task?.k === 'break' && id !== 'core')) q.hp = q.max; } if (tuto.task?.k === 'special' && P.chg < 100 && P.specT <= 0) P.chg = Math.min(100, P.chg + dt*60); }
+  if (tuto.fight === 'skinny' && E && E.parts.core.hp < 30) E.parts.core.hp = 30;
+}
+$('tuto').addEventListener('click', e => {
+  const b = e.target.closest('[data-to]');
+  if (b){ const line = tuto.lines?.[tuto.i]; const o = line?.opts?.[+b.dataset.to]; if (!o) return; sfx.click(); $('tutoOpts').innerHTML = '';
+    if (o.then){ tuto.lines.splice(tuto.i + 1, 0, ...o.then); } tutoNext(); return; }
+  if (tuto.block) tutoAdvance();
+});
+// ---- 1. Menú: TUERKO te recibe ----
+function tutoBegin(){
+  tuto.active = true; document.body.classList.add('tutoLock');
+  if (save.tuto === 3) return tutoFinish();
+  if (save.tuto === 1) return tutoPractice();
+  if (save.tuto === 2) return tutoReal();
+  tutoOv.show = true; tuto.scene = null;
+  setTimeout(() => tutoSay([
+    {t:'¡Eh, eh, EH! ¡Tú! Sí, tú, el de la cara de recién llegado.', e:'surprised'},
+    {t:'¿Eres nuevo por aquí? ¡Claro que sí, se te nota a la legua!', e:'happy'},
+    {t:'Me llamo <b>TUERKO</b>. Vendo chatarra... digo, ¡piezas de primerísima calidad!', e:'smug'},
+    {t:'Dime una cosa... ¿quieres ser un <b>luchador de robots</b>?', e:'normal', opts:[
+      {label:'¡Sí, quiero!', then:[{t:'¡ESO ES! ¡Así me gusta! ¡Fuego en los circuitos!', e:'happy'}]},
+      {label:'Solo estaba mirando...', then:[{t:'¿«Solo mirando»? ¡En mi barrio nadie SOLO MIRA! Desde ahora eres luchador.', e:'angry'}, {t:'...y no se hable más.', e:'smug'}]},
+    ]},
+    {t:'Veamos de qué pasta estás hecho. Entra en un <b>COMBATE LIBRE</b> y prueba tus habilidades.', e:'happy'},
+  ], () => {
+    document.body.classList.add('tutoForce');
+    tutoSay([{t:'Venga, pulsa <b>COMBATE LIBRE</b>. ¡No muerdo! ...casi nunca.', e:'happy', hold:true}], null, {pass:true, keep:true});
+    setTimeout(() => $('freeBtn').focus(), 60);
+  }), 450);
+}
+function tutoFreeClicked(){
+  document.body.classList.remove('tutoForce'); tutoOv.show = false; tutoUI(false);
+  tutoFight('skinny');
+}
+// ---- combates del tutorial ----
+function tutoFight(kind){
+  tuto.fight = kind; tuto.scene = null; tuto.storeAnim = null;
+  const R = {...TUTO_RIVALS[kind], lo:tutoLo()};
+  dbgRival = R; debugLo = kind === 'skinny' ? SK_LO : null; gameMode = 'free';
+  start();
+  $('pl').querySelector('h2').textContent = kind === 'skinny' ? 'CHATARRILLA' : 'VOLTA';
+  if (kind === 'skinny') tutoUI(false);
+  if (kind === 'practice'){ E.dummy = true; E.fixDmg = 0; setTimeout(() => tutoTasks(), 2000); }
+  if (kind === 'real') setTimeout(() => { tutoSay([{t:'¡Ahora va en serio! Rómpele las piezas y luego ve a por su <b>núcleo</b>.', e:'angry', hold:true}], null, {pass:true, pos:'top', keep:true}); setTimeout(() => { if (tuto.fight === 'real') tutoUI(false); }, 5000); }, 3400);
+}
+function dummyAI(dt){
+  const a = E.ai; a.think -= dt; E.guard = false;
+  if (a.think <= 0){ a.think = 1.2 + Math.random()*1.5; a.dir = new THREE.Vector3(Math.random()-.5, 0, Math.random()-.5).normalize().multiplyScalar(Math.random() < .4 ? 0 : .5); }
+  E.face = Math.atan2(P.pos.x - E.pos.x, P.pos.z - E.pos.z);
+  return a.dir || new THREE.Vector3();
+}
+function tutoEndFight(won){
+  running = false; freeLook();
+  stopMusic();
+  if (tuto.fight === 'skinny'){
+    say('¡KO!', 1.6); thud(2); flashScreen(.4); shake = 1; tutoUI(false);
+    setTimeout(() => tutoToStore('beaten'), 1700);
+  } else if (tuto.fight === 'real'){
+    if (won){
+      say('¡VICTORIA!', 1.8); sfx.cheer(); setTimeout(() => jingle(true), 600);
+      save.nuts += 80; save.tuto = 3; persist();
+      setTimeout(() => tutoToStore('win'), 2600);
+    } else {
+      say('¡KO!', 1.4);
+      tutoSay([{t:'¡Casi! No pasa nada, hasta yo perdí una vez... o doce. ¡Otra vez!', e:'sad', hold:true}], null, {pass:true, pos:'top', keep:true});
+      setTimeout(() => { tutoUI(false); tutoFight('real'); }, 3000);
+    }
+  }
+}
+// ---- 2. La tienda: puñetazo, cabeza colgando y soldadura ----
+function tutoToStore(kind){
+  const fd = $('fade'); fd.style.zIndex = 30; fd.style.opacity = 1;
+  setTimeout(() => {
+    if (!store3.scene) buildStore();
+    hideScreens(); mode = 'menu'; running = false; debugLo = null; dbgRival = null; tuto.fight = null;
+    $('hud').style.visibility = 'hidden'; $('touch').style.visibility = 'hidden';
+    tuto.scene = 'store'; tutoStoreSetup();
+    playMusic?.('menu');
+    setTimeout(() => { fd.style.opacity = 0; setTimeout(() => { fd.style.zIndex = ''; }, 500); }, 250);
+    if (kind === 'beaten') tutoStoreTalk(); else tutoWinTalk();
+  }, 650);
+}
+function tutoStoreSetup(){
+  const S = store3.scene, cam = store3.cam, V = store3.V;
+  if (!cam.parent) S.add(cam);
+  if (!tuto.fist){
+    const g = new THREE.Group(), m = toon(0x8f98a4), ru = toon(0x9a5a34), dk = toon(0x2a2c33), br = toon(0xb8913f), hs = toon(0x3d3f45);
+    // el antebrazo sale hacia la cámara (+z local) y el puño mira al frente (-z local)
+    part(new THREE.CylinderGeometry(.075,.08,1.3,10).rotateX(Math.PI/2), ru, 0,0,.85, g, 1.04);
+    part(new THREE.SphereGeometry(.13,12,9), dk, 0,0,1.55, g);                     // codo
+    part(new THREE.CylinderGeometry(.09,.09,.2,12).rotateZ(Math.PI/2), br, 0,0,1.55, g, 1.03);
+    { const u = new THREE.Group(), um = new THREE.Group(); u.add(um);                  // brazo superior: del codo al hombro, fuera de pantalla
+      part(new THREE.CylinderGeometry(.1,.11,1,10).rotateX(Math.PI/2), m, 0,0,.5, um, 1.04);
+      for (let k=0;k<4;k++) part(new THREE.TorusGeometry(.11,.022,6,14), hs, 0,0,.12 + k*.06, u, 1.03);
+      part(new THREE.CylinderGeometry(.018,.018,1,6).rotateX(Math.PI/2), br, .12,.04,.5, um, 1.03);
+      u.visible = false; cam.add(u); tuto.upper = u; tuto.upperM = um; }
+    for (let k=0;k<5;k++) part(new THREE.TorusGeometry(.085,.022,6,14), hs, 0,0,.32 + k*.07, g, 1.03);
+    part(new THREE.CylinderGeometry(.1,.1,.08,12).rotateX(Math.PI/2), dk, 0,0,.2, g);
+    part(new THREE.CylinderGeometry(.02,.02,.9,6).rotateX(Math.PI/2), br, .1,.06,.85, g, 1.03);
+    part(CB(.26,.2,.24), ru, 0,0,0, g);                                        // puño (dorso arriba)
+    part(CB(.27,.06,.2), m, 0,.11,.01, g, 1.03);                                // placa del dorso
+    for (let k=0;k<4;k++){ part(CB(.055,.07,.06), m, -.09 + k*.06,.05,-.14, g, 1.03); part(CB(.055,.06,.08), dk, -.09 + k*.06,-.05,-.12, g, 1.03); }
+    part(CB(.06,.07,.14), m, -.16,-.04,-.05, g, 1.03).rotation.y = -.3;         // pulgar por dentro (lado izquierdo de la mano derecha)
+    for (const x of [-.08, 0, .08]) part(new THREE.SphereGeometry(.016,5,4), br, x,.145,.04, g);
+    g.children.filter(c => c.position.z < .1).forEach(c => { c.position.multiplyScalar(1.5); c.scale.multiplyScalar(1.5); });
+    g.visible = false; cam.add(g); tuto.fist = g;
+    tuto.weldLight = new THREE.PointLight(0x9fd8ff, 0, 4); S.add(tuto.weldLight);
+  }
+  V.head.position.set(0, 2.56, 0); V.head.rotation.set(0,0,0); V.g.position.y = 0;
+  tuto.sa = {st:'laugh', t:0}; tuto.shake = 0;
+  tuto.anim = st => { tuto.sa = {st, t:0, hit:false}; };
+  tuto.storeAnim = tutoStoreAnim;
+}
+function tutoStoreAnim(V, t, dt){
+  const sa = tuto.sa; sa.t += dt;
+  const cam = store3.cam, fist = tuto.fist;
+  const rest = (A, sd) => { A.sh.rotation.set(-.95 + Math.sin(t*1.3 + sd)*.04, 0, .12*sd); A.el.rotation.set(-1.0, 0, 0); };
+  const head = V.head, hp0 = new THREE.Vector3(0, 2.56, 0);
+  rest(V.L, -1); rest(V.R, 1);
+  V.body.position.y = Math.sin(t*2.1)*.025; V.body.rotation.set(0, 0, Math.sin(t*1.05)*.015); V.g.position.y = 0;
+  let hangK = 0; fist.visible = false; if (tuto.upper) tuto.upper.visible = false;
+  const fistAt = (k, shakeA=0) => { // k: 0 = escondido abajo, 1 = en la cara de TUERKO
+    cam.updateMatrixWorld(true);
+    const tgt = cam.worldToLocal(head.getWorldPosition(new THREE.Vector3())); tgt.z *= .93;
+    const from = new THREE.Vector3(.55, -1.25, -1.3);
+    fist.position.lerpVectors(from, tgt, k); fist.position.x += Math.sin(t*40)*shakeA; fist.position.y += Math.cos(t*33)*shakeA;
+    fist.lookAt(cam.localToWorld(new THREE.Vector3(.55, -1.35, .2))); fist.visible = k > .02;   // el antebrazo baja hacia el codo
+    if (tuto.upper){
+      fist.updateMatrixWorld(true);
+      const elW = fist.localToWorld(new THREE.Vector3(0, 0, 1.55)), shW = cam.localToWorld(new THREE.Vector3(1.5, -2.3, .7));
+      tuto.upper.position.copy(cam.worldToLocal(elW.clone())); tuto.upper.lookAt(shW);
+      tuto.upperM.scale.z = elW.distanceTo(shW) + .3; tuto.upper.visible = fist.visible;
+    }
+  };
+  if (sa.st === 'laugh'){
+    V.body.rotation.x = -.12 + Math.sin(t*16)*.03; V.body.position.y += Math.abs(Math.sin(t*14))*.05;
+    for (const [A, sd] of [[V.L,-1],[V.R,1]]){ A.sh.rotation.set(-.5, 0, .35*sd); A.el.rotation.set(-1.7, 0, 0); }
+    head.rotation.set(-.3 + Math.sin(t*14)*.05, 0, 0);
+  } else if (sa.st === 'punch'){
+    const p = sa.t;
+    const k = p < .14 ? (p/.14)**2 : p < .4 ? 1 : Math.max(0, 1 - (p - .4)/.35);
+    fistAt(k);
+    if (p >= .14 && !sa.hit){
+      sa.hit = true; thud(2.2); noise(.25, 1800, 300, .09); flashScreen(.3); tuto.shake = .5;
+      const w = head.getWorldPosition(new THREE.Vector3()); storeBurst(w, '#ffd23f'); storeBurst(w, '#c7d0de');
+      V.expr = 'dizzy';
+    }
+    hangK = sa.hit ? Math.min(1, (p - .14)*4) : 0;
+  } else if (sa.st === 'hang'){ hangK = 1; V.L.sh.rotation.set(-.2, 0, -.5); V.R.sh.rotation.set(-.2, 0, .5); }
+  else if (sa.st === 'weld'){
+    const fixK = Math.min(1, sa.t/5.5); hangK = 1 - fixK*fixK;
+    // una mano sujeta la cabeza, la otra suelda el cuello
+    V.L.sh.rotation.set(-2.1, 0, -.35); V.L.el.rotation.set(-.6, 0, .4);
+    V.R.sh.rotation.set(-1.7, 0, .7 + Math.sin(t*9)*.08); V.R.el.rotation.set(-1.2, 0, -.5);
+    if (fixK < 1){
+      const neck = V.body.localToWorld(new THREE.Vector3(.12, 2.2, .22));
+      tuto.weldLight.position.copy(neck); tuto.weldLight.intensity = 1.4 + Math.random()*1.8;
+      if (Math.random() < dt*40) tutoSpark(neck);
+      if (Math.random() < dt*10) noise(.05, 5000, 3000, .02, 'highpass');
+    } else tuto.weldLight.intensity = 0;
+  } else if (sa.st === 'threat'){
+    fistAt(.55 + Math.sin(sa.t*3)*.03, .02);
+    for (const [A, sd] of [[V.L,-1],[V.R,1]]){ A.sh.rotation.set(-2.4, 0, .5*sd); A.el.rotation.set(-.6 + Math.sin(t*20)*.1, 0, 0); }
+    V.body.rotation.x = .1;
+  } else if (sa.st === 'party'){
+    V.g.position.y = Math.abs(Math.sin(t*6))*.25;
+    for (const [A, sd] of [[V.L,-1],[V.R,1]]){ A.sh.rotation.set(-.2, 0, 2.5*sd); A.el.rotation.set(0, 0, (.5 + Math.sin(t*14 + sd)*.55)*sd); }
+    head.rotation.z = Math.sin(t*9)*.15;
+  } else if (sa.st === 'idle'){ tuerkoIdle(V, t, dt, V.expr); }
+  if (sa.st !== 'weld') tuto.weldLight.intensity = 0;
+  if (sa.st !== 'party' && sa.st !== 'idle' && sa.st !== 'laugh') head.rotation.set(0, 0, 0);
+  // cabeza descolgada hacia un lado, colgando de un cable
+  if (hangK > 0){ head.position.set(hp0.x + .42*hangK, hp0.y - .38*hangK + Math.sin(t*3)*.02*hangK, hp0.z + .05*hangK); head.rotation.z = -1.25*hangK + Math.sin(t*2.5)*.06*hangK; }
+  else head.position.copy(hp0);
+  // chispas de soldadura
+  for (const s of tuto.sparks){ s.t -= dt; s.v.y -= 9*dt; s.m.position.addScaledVector(s.v, dt); s.m.lookAt(s.m.position.clone().add(s.v)); s.m.material.color.setHex(s.t > .25 ? 0xffffff : s.t > .12 ? 0xffd23f : 0xff6a2a); if (s.t <= 0){ store3.scene.remove(s.m); } }
+  tuto.sparks = tuto.sparks.filter(s => s.t > 0);
+  if (tuto.shake > 0){ tuto.shake -= dt; const a = tuto.shake*.25; cam.position.x += (Math.random()-.5)*a; cam.position.y += (Math.random()-.5)*a; }
+}
+const tutoSparkGeo = new THREE.BoxGeometry(.012,.012,.14);
+function tutoSpark(at){
+  const m = new THREE.Mesh(tutoSparkGeo, new THREE.MeshBasicMaterial({color:0xffffff, blending:THREE.AdditiveBlending, transparent:true, depthWrite:false}));
+  m.position.copy(at); store3.scene.add(m);
+  tuto.sparks.push({m, t:.35 + Math.random()*.25, v:new THREE.Vector3((Math.random()-.5)*3, 1 + Math.random()*2.5, (Math.random())*2.5)});
+}
+function tutoStoreTalk(){
+  tutoSay([
+    {t:'¡JAJAJAJA! ¡Menuda paliza! ¡Eres un <b>paquete</b>! ¡Un PAQUETE con patas!', e:'happy', delay:900},
+    {t:'¡¡PUMBA!!', e:'dizzy', pre:() => tuto.anim('punch'), delay:900},
+    {t:'¡Ay, ay, AY! Mi cabeza... vale, vale... me lo he ganado.', e:'dizzy', a:'hang'},
+    {t:'Perdona, chaval. Te mandé a pelear sin enseñarte nada de nada.', e:'sad', a:'weld'},
+    {t:'(un momento... que me suelde esto... ¡ya casi está!)', e:'sad'},
+    {t:'¡Como nuevo! Y ahora... te tengo una OFERTA que no podrás rechazar.', e:'smug', a:'idle'},
+    {t:'Yo te ayudo a montar un robot de verdad, y a cambio me quedo con el <b>60%</b> de tus ganancias. ¿Trato?', e:'smug'},
+    {t:'...', e:'surprised', a:'threat'},
+    {t:'¡Vale, vale, VALE! ¡Nada de estafas! ¡Baja eso!', e:'surprised'},
+    {t:'Te daré lo que necesitas para empezar...', e:'normal', a:'idle'},
+    {t:'...¡pero no pienso hacerte descuento en NADA! ¿Me oyes? ¡En NADA!', e:'angry'},
+    {t:'Vamos al taller. Tengo una pieza común de cada tipo para ti. Elige las que quieras... y el resto me lo quedo yo.', e:'happy'},
+  ], () => tutoToTaller());
+}
+// ---- 3. Taller: elige tus primeras piezas ----
+function tutoToTaller(){
+  const fd = $('fade'); fd.style.zIndex = 30; fd.style.opacity = 1;
+  setTimeout(() => {
+    tuto.scene = null; tuto.storeAnim = null; if (tuto.fist) tuto.fist.visible = false; if (tuto.upper) tuto.upper.visible = false;
+    save.inv = save.inv.filter(x => !x.sk);
+    const keep = [];
+    for (const sl of SLOTS){
+      const sk = {type:'sk', rar:0, lvl:0, slot:sl.id, uid:save.uid++, sk:true}; keep.push(sk); save.equip[sl.id] = sk.uid;
+      for (const p of CAT[sl.id]) keep.push({...it(p.id, 0, 0), slot:sl.id, uid:save.uid++});
+    }
+    save.inv = keep; tab = 'head';
+    document.body.classList.add('tutoTaller'); gameMode = 'free';
+    openShop(); tutoTallerUpd();
+    setTimeout(() => { fd.style.opacity = 0; setTimeout(() => { fd.style.zIndex = ''; }, 500); }, 200);
+    tutoSay([{t:'Este es tu cacharro: CHATARRILLA. Vamos a cambiarle <b>todo</b>, que da pena verlo.', e:'normal', hold:true}], null, {pass:true, pos:'mid', keep:true});
+    setTimeout(() => tutoSay([{t:'Arriba tienes las pestañas: <b>Cabeza, Núcleo, Brazo D, Brazo I y Piernas</b>. En cada una, pulsa <b>Montar</b> en la pieza que te guste. Con la <b>i</b> ves qué hace.', e:'happy', hold:true}], null, {pass:true, pos:'mid', keep:true}), 4200);
+  }, 600);
+}
+function tutoTallerUpd(){
+  const n = SLOTS.filter(sl => !itemBy(save.equip[sl.id])?.sk).length;
+  const b = $('fightBtn'); b.textContent = n >= 5 ? '¡LISTO!' : `Piezas montadas: ${n}/5`; b.disabled = n < 5;
+  return n;
+}
+function tutoTallerDone(){
+  save.inv = save.inv.filter(x => !x.sk && save.equip[x.slot] === x.uid);
+  document.body.classList.remove('tutoTaller'); $('fightBtn').textContent = '¡A PELEAR!'; $('fightBtn').disabled = false;
+  save.tuto = 1; rollShop(); persist(); reset(); renderShop();
+  tutoSay([{t:'¡Me llevo el resto! Ji, ji, ji. Negocios son negocios.', e:'smug'}, {t:'Ahora te enseño a manejarlo. Te he traído un saco de boxeo: no pega, tranquilo.', e:'happy'}], () => tutoPractice(), {pos:'mid'});
+}
+// ---- 4. Práctica: cada acción 3 veces ----
+const TUTO_TASKS = [
+  {k:'move', t:() => document.body.classList.contains('touch') ? 'Muévete con el joystick.' : `Muévete con ${['up','left','down','right'].map(keyTxt).join(' ')}.`},
+  {k:'punch', t:() => `Golpea con ${keyTxt('punch')}. Tu barra naranja de la espalda marca cuándo puedes volver a golpear.`},
+  {k:'shot', t:() => `Dispara con ${keyTxt('shot')}. La barra azul de la espalda es la recarga del disparo.`},
+  {k:'dash', t:() => `Haz un impulso con ${keyTxt('dash')}. Mientras dura, ¡no te pueden dar!`},
+  {k:'guard', t:() => `Cúbrete con ${keyTxt('guard')}. La guardia para casi todo, pero gasta energía.`},
+  {k:'target', t:() => `Elige a qué pieza apuntas con ${keyTxt('prev')} y ${keyTxt('next')}. La pieza elegida sale marcada en el panel del rival.`},
+  {k:'break', need:1, e:'surprised', t:() => `¡OJO, esto es importante! El <b>NÚCLEO 🔒 está blindado</b>: no le harás ni un rasguño hasta que rompas otra pieza (cabeza, brazos o piernas). ¡Apunta a una pieza de SACO-BOT y rómpela!`},
+  {k:'coreHit', need:3, e:'happy', t:() => `¡Blindaje fuera! Ahora apunta al <b>NÚCLEO</b> y dale. Si el núcleo de tu rival llega a cero, ¡ganas el combate!`},
+  {k:'lock', t:() => `Fija o suelta al rival con ${keyTxt('lock')}.`},
+  {k:'special', t:() => `¡Tu sobrecarga está llena y brillas en dorado! Lanza el ataque especial con ${keyTxt('special')}.`},
+];
+function tutoPractice(){
+  tuto.active = true; document.body.classList.add('tutoLock'); tutoOv.show = false;
+  tutoFight('practice');
+}
+function tutoTasks(){ tuto.ti = -1; tutoNextTask(); }
+function tutoNextTask(){
+  tuto.ti++;
+  if (tuto.ti >= TUTO_TASKS.length){
+    tuto.task = null;
+    tutoSay([{t:'¡PERFECTO! Ya sabes lo básico. Ahora... ¡un combate DE VERDAD!', e:'happy', hold:true}], null, {pass:true, pos:'top', keep:true});
+    save.tuto = 2; persist();
+    setTimeout(() => { if (tuto.fight !== 'practice') return; tutoUI(false); running = false; tutoFight('real'); }, 3200);
+    return;
+  }
+  const T = TUTO_TASKS[tuto.ti]; tuto.task = {k:T.k, n:0, need:T.need || 3}; tuto.moveT = 0;
+  if (T.k === 'break' && E) for (const id in E.parts) if (id !== 'core' && E.parts[id].hp > 0) E.parts[id].hp = Math.ceil(E.parts[id].max*.4);
+  if (T.k === 'special' && P) P.chg = 100;
+  tutoSay([{t:T.t() + ` <span class="tCnt">0/${T.need || 3}</span>`, e:T.e || 'normal', hold:true}], null, {pass:true, pos:'top', keep:true});
+}
+function tutoOnEv(kind){
+  if (kind === 'equip' && document.body.classList.contains('tutoTaller')){
+    setTimeout(() => { const n = tutoTallerUpd();
+      const msg = n >= 5 ? '¡Mira qué maravilla! Cuando lo tengas claro, pulsa <b>¡LISTO!</b> (puedes cambiar de idea antes).' : ['¡Buena elección!', '¡Eso ya parece un robot!', 'Hmm, interesante...', '¡Uy, esa me encanta!', '¡Ole!'][Math.random()*5|0] + ` Llevas ${n} de 5.`;
+      tutoSay([{t:msg, e:n >= 5 ? 'happy' : ['happy','smug','surprised'][Math.random()*3|0], hold:true}], null, {pass:true, pos:'mid', keep:true}); }, 30);
+    return;
+  }
+  const T = tuto.task; if (!T || T.k !== kind || T.n >= T.need) return;
+  T.n++; const c = document.querySelector('#tutoTxt .tCnt'); if (c) c.textContent = `${T.n}/${T.need}`;
+  tuto.full = tuto.full.replace(/<span class="tCnt">\d+\/\d+<\/span>/, `<span class="tCnt">${T.n}/${T.need}</span>`);
+  beep(660 + T.n*120, .07, 'square', .04);
+  if (T.k === 'special') setTimeout(() => { if (P && tuto.task === T && T.n < T.need) P.chg = 100; }, 1800);
+  if (T.n >= T.need){ beep(1320,.15,'square',.05); setTimeout(() => { if (tuto.task === T) tutoNextTask(); }, 900); }
+}
+// ---- 5. Victoria: TUERKO está encantado ----
+function tutoReal(){ tuto.active = true; document.body.classList.add('tutoLock'); tutoOv.show = false; tutoFight('real'); }
+function tutoWinTalk(){
+  tuto.anim('party');
+  tutoSay([
+    {t:'¡LO SABÍA! ¡LO SABÍA! ¡Sabía que tenías potencial, chaval!', e:'happy', a:'party', delay:500},
+    {t:'¿Lo ves? Tú ganas combates, yo vendo piezas... ¡nos ayudamos mutuamente!', e:'happy', a:'idle'},
+    {t:'Y escucha bien: cada vez que derrotes a un <b>jefe del campeonato</b>, conseguiré piezas de una <b>rareza nueva</b> para mi tienda.', e:'normal'},
+    {t:'De momento solo vendo piezas comunes... así que ¡a ganar!', e:'smug'},
+    {t:'Te has llevado 80 tuercas. ¡Ve a por ellos, campeón!', e:'happy', a:'party'},
+  ], () => tutoFinish());
+}
+function tutoFinish(){
+  $('pl').querySelector('h2').textContent = 'VOLTA';
+  tuto.active = false; tuto.scene = null; tuto.storeAnim = null; tuto.fight = null; tuto.task = null;
+  document.body.classList.remove('tutoLock', 'tutoForce', 'tutoTaller'); tutoUI(false); tutoOv.show = false;
+  debugLo = null; dbgRival = null;
+  if (tutoSandbox){ save = JSON.parse(tutoSandbox); tutoSandbox = null; }
+  else { save.tuto = 'done'; persist(); }
+  if (store3.V){ store3.V.head.position.set(0, 2.56, 0); store3.V.head.rotation.set(0,0,0); store3.V.g.position.y = 0; }
+  const fd = $('fade'); fd.style.zIndex = 30; fd.style.opacity = 1;
+  setTimeout(() => { updNuts(); openModes(); fd.style.opacity = 0; setTimeout(() => { fd.style.zIndex = ''; }, 500); }, 550);
+}
+function tutoSandboxStart(){
+  tutoSandbox = JSON.stringify(save); save = freshSave(); rollShop();
+  debugLo = null; dbgRival = null; hideScreens(); openModes();
+}
 function openModes(){
   hideScreens(); freeLook?.();
   mode = 'title'; running = false; title.menu = true;
@@ -5756,15 +6479,17 @@ function openModes(){
   const cards = [...$('mCards').querySelectorAll('.mCard:not([hidden])')];
   cards.forEach((c, i) => { c.style.setProperty('--i', i); c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); });
   $('mCards').dataset.n = cards.length;
-  { const t = $('menuShopBtn'); t.classList.remove('in'); void t.offsetWidth; t.classList.add('in'); t.style.setProperty('--tw', (cards.length*240 + (cards.length-1)*18) + 'px'); }
+  for (const id of ['menuShopBtn','menuStoreBtn']){ const t = $(id); t.classList.remove('in'); void t.offsetWidth; t.classList.add('in'); }
+  $('mTabs').style.setProperty('--tw', (cards.length*240 + (cards.length-1)*18) + 'px');
   $('start').hidden = false; playMusic?.('menu');
   setTimeout(() => cards[0]?.focus(), 50);
+  if (save.tuto !== 'done' && !tuto.active) tutoBegin();
 }
 // tarjetas: se inclinan siguiendo al ratón y hacen un golpe al pulsarlas
 $('mCards').addEventListener('pointermove', e => { const c = e.target.closest('.mCard'); if (!c || e.pointerType !== 'mouse') return; const b = c.getBoundingClientRect(); const x = (e.clientX - b.left)/b.width - .5, y = (e.clientY - b.top)/b.height - .5; c.style.setProperty('--rx', (-y*14) + 'deg'); c.style.setProperty('--ry', (x*16) + 'deg'); c.style.setProperty('--mx', (x*100 + 50) + '%'); });
 $('mCards').addEventListener('pointerout', e => { const c = e.target.closest('.mCard'); if (c && !c.contains(e.relatedTarget)){ c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); } });
 $('mCards').addEventListener('pointerover', e => { const c = e.target.closest('.mCard'); if (c && !c.contains(e.relatedTarget)) beep(520 + [...c.parentNode.children].indexOf(c)*90, .05, 'square', .025); });
-function modeGo(btn, fn){ initAudio(); btn.classList.add('hit'); beep(330,.08,'square',.05); setTimeout(() => beep(660,.12,'square',.05), 70); thud?.(.6); setTimeout(() => { btn.classList.remove('hit'); fn(); }, 260); }
+function modeGo(btn, fn){ if (tuto.block || (document.body.classList.contains('tutoForce') && btn.id !== 'freeBtn')) return; initAudio(); btn.classList.add('hit'); beep(330,.08,'square',.05); setTimeout(() => beep(660,.12,'square',.05), 70); thud?.(.6); setTimeout(() => { btn.classList.remove('hit'); fn(); }, 260); }
 $('titleOptBtn').addEventListener('click', () => { initAudio(); optTab = 'sound'; openOpts(); });
 $('titleKeysBtn').addEventListener('click', () => { initAudio(); optTab = 'keys'; openOpts(); });
 $('toTitleBtn').addEventListener('click', () => { sfx.click(); openTitle(); });
