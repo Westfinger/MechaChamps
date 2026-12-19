@@ -666,8 +666,8 @@ body.tEdit #hud,body.tEdit #optBtn,body.tEdit #backBtn{visibility:hidden!importa
 #tutoOpts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 #tutoOpts:empty{display:none}
 #tutoOpts .go{font-size:16px;padding:10px 18px}
-#tuto[data-pos="top"] #tutoBox{top:clamp(56px,7vh,74px);bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:min(520px,calc(100vw - 2*min(300px,44vw) - 110px));box-sizing:border-box;font-size:clamp(12.5px,1.25vw,15px)}
-@media (max-width:1060px) and (min-height:521px){ #tuto[data-pos="top"] #tutoBox{top:240px;width:min(520px,70vw)} }
+#tuto[data-pos="top"] #tutoBox{top:clamp(56px,7vh,74px);bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:max(220px,min(400px,calc(100vw - 2*min(300px,44vw) - 200px)));box-sizing:border-box;font-size:clamp(12px,1.15vw,14px)}
+@media (max-width:860px) and (min-height:521px){ #tuto[data-pos="top"] #tutoBox{top:242px;width:min(400px,80vw)} }
 #tuto[data-pos="mid"] #tutoBox{top:clamp(64px,10vh,96px);bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:min(420px,32vw);font-size:clamp(12.5px,1.4vw,16px)}
 @keyframes tutoPop{from{opacity:0;transform:translateY(10px) scale(.97)}}
 #tuto[data-pos="top"] #tutoBox.pop,#tuto[data-pos="mid"] #tutoBox.pop{animation:none}
@@ -683,10 +683,17 @@ body.tutoTaller #fightBtn{display:block}
 @media (max-height:520px){
   #tutoCv{width:150px;height:170px}
   #tutoBox{left:140px;padding:8px 14px 14px;font-size:14px}
-  #tuto[data-pos="top"] #tutoBox{top:44px;width:min(440px,calc(100vw - 2*min(230px,30vw) - 150px));font-size:12px}
+  #tuto[data-pos="top"] #tutoBox{top:44px;width:min(400px,calc(100vw - 2*min(230px,30vw) - 230px));font-size:12px}
   #tuto[data-pos="mid"] #tutoBox{top:56px;width:min(340px,36vw);font-size:12px}
 }
 @media (max-width:600px){ #tutoBox{left:12px;right:12px;bottom:clamp(150px,26vh,240px)} #tutoCv{width:130px;height:150px} #tuto[data-pos="top"] #tutoBox{width:90vw} #tuto[data-pos="mid"] #tutoBox{width:90vw} }
+
+/* puntero del ratón con estilo robótico (oculto solo mientras peleas) */
+html,body{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23e8eef8'/><stop offset='1' stop-color='%236b7488'/></linearGradient></defs><path d='M3 2 L3 25 L9 19.5 L13.2 29 L17.6 27 L13.6 17.8 L22 17.6 Z' fill='%230a0d16' transform='translate(1.4 1.4)' opacity='.55'/><path d='M3 2 L3 25 L9 19.5 L13.2 29 L17.6 27 L13.6 17.8 L22 17.6 Z' fill='url(%23g)' stroke='%230a0d16' stroke-width='2' stroke-linejoin='round'/><path d='M5.2 6.5 L5.2 20 L8.6 16.6 L15.8 16.4 Z' fill='none' stroke='%235ff4ff' stroke-width='1.3' stroke-linejoin='round'/><circle cx='7' cy='13' r='1.4' fill='%230a0d16'/><circle cx='7' cy='13' r='.6' fill='%235ff4ff'/></svg>") 3 2,auto}
+button,a,summary,label,.opt,.mCard,.mTab,.linkbtn,.sw,.dbgItem,.keyBtn,.optChk,[data-pv],[data-to],select,input[type=range]{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ffe27a'/><stop offset='1' stop-color='%23c98a1a'/></linearGradient></defs><path d='M3 2 L3 25 L9 19.5 L13.2 29 L17.6 27 L13.6 17.8 L22 17.6 Z' fill='%230a0d16' transform='translate(1.4 1.4)' opacity='.55'/><path d='M3 2 L3 25 L9 19.5 L13.2 29 L17.6 27 L13.6 17.8 L22 17.6 Z' fill='url(%23g)' stroke='%230a0d16' stroke-width='2' stroke-linejoin='round'/><path d='M5.2 6.5 L5.2 20 L8.6 16.6 L15.8 16.4 Z' fill='none' stroke='%23ffffff' stroke-width='1.3' stroke-linejoin='round'/><circle cx='7' cy='13' r='1.4' fill='%230a0d16'/><circle cx='7' cy='13' r='.6' fill='%23ffffff'/></svg>") 3 2,pointer!important}
+button:disabled,.opt.locked,.dunPick button:disabled{cursor:not-allowed!important}
+body.noCursor,body.noCursor *{cursor:none!important}
+#hint{display:none!important}   /* Rodri: sin la línea de controles abajo */
 </style>
 </head>
 <body>
@@ -3821,9 +3828,18 @@ function animate(f, other, dir, sp, dt){
   if (f.ko){
     pitch = -1.35; roll = .15; bob = -.38; kL = kR = 1.3; legL = legR = -.4; hp = .5; twist = .3;
     aRx = .25; eR = -.1; aLx = .2; eL = -.2; bodyK = 45; bodyZ = .32; armK = 40; armZ = .25;
+    // apoyado en el suelo: mide el punto más bajo del robot tumbado y lo sube para que nada atraviese el suelo
+    f.koMeasT = (f.koMeasT || 0) - dt;
+    if (f.koMeasT <= 0 && g.rotation.x < -.6){
+      f.koMeasT = .2; g.updateMatrixWorld(true);
+      const bx = new THREE.Box3(), tmp = new THREE.Box3(); let minY = Infinity;
+      g.traverse(o => { if (o.isMesh && o.visible && !(o.material && o.material.blending === THREE.AdditiveBlending)){ if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); tmp.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); minY = Math.min(minY, tmp.min.y); } });
+      if (minY < Infinity) f.koLift = Math.max(0, Math.min(1.6, (f.koLift || 0) + (.03 - minY)*.8));
+    }
+    bob += f.koLift || 0;
   }
   // ---- aplicar con muelles ----
-  if (r.hover && legsOk){   // reactor: flota y se inclina hacia donde lo empuja
+  if (r.hover && legsOk && !f.ko){   // reactor: flota y se inclina hacia donde lo empuja
     pitch = vf*.32 + (f.dashT > 0 ? .25 : 0); roll = vs*.3;
     bob = .24 + Math.sin(now*2.4 + f.pos.x)*.045;
   }
@@ -5050,6 +5066,7 @@ function openDungeonScr(){
 function frame(now){
   requestAnimationFrame(frame);
   if ((mode === 'fight') !== document.body.classList.contains('fighting')) document.body.classList.toggle('fighting', mode === 'fight');
+  { const nc = mode === 'fight' && running && !optOpen && !matchMedia('(pointer:coarse)').matches; if (nc !== document.body.classList.contains('noCursor')) document.body.classList.toggle('noCursor', nc); }
   const rawDt = (now-last)/1000;
   let dt = Math.min(.05, rawDt); last = now;
   perfCheck(rawDt);
@@ -6408,7 +6425,7 @@ function tuerkoIdle(V, t, dt, ex){
   V.body.position.y = Math.sin(t*2.1)*.025; V.body.rotation.z = Math.sin(t*1.05)*.015;
   V.head.rotation.y += ((ex === 'angry' ? Math.sin(t*14)*.18 : Math.sin(t*.6)*.15) - V.head.rotation.y)*Math.min(1, dt*8);
   V.head.rotation.x += ((ex === 'sad' ? .3 : ex === 'surprised' ? -.18 : 0) - V.head.rotation.x)*Math.min(1, dt*6);
-  V.head.rotation.z = ex === 'happy' ? Math.sin(t*9)*.1 : ex === 'smug' ? .12 : 0;
+  if (!(tuto.storeAnim && tuto.hangK > 0)) V.head.rotation.z = ex === 'happy' ? Math.sin(t*9)*.1 : ex === 'smug' ? .12 : 0;
   rest(V.L, -1); rest(V.R, 1);
   if (ex === 'happy'){ V.R.sh.rotation.set(-.2, 0, 2.5); V.R.el.rotation.set(0, 0, .5 + Math.sin(t*14)*.55); }
   if (ex === 'angry'){ for (const [A, sd] of [[V.L,-1],[V.R,1]]){ A.sh.rotation.set(-.3, 0, -.6*sd); A.el.rotation.set(-1.9, 0, 0); } }
@@ -6431,12 +6448,23 @@ function tutoSay(lines, done, o={}){
   tuto.lines = lines; tuto.i = -1; tuto.done = done; tuto.o = o;
   tutoUI(true, !!o.pass, o.pos); tutoNext();
 }
+// en combate, el bocadillo ocupa justo el hueco entre los dos paneles de vida, con el mismo margen a cada lado
+function fitTutoBox(){
+  const box = $('tutoBox'), top = $('tuto').dataset.pos === 'top' && mode === 'fight';
+  if (!top || innerWidth <= 860){ box.style.left = box.style.width = box.style.transform = ''; return; }
+  const a = $('pl').getBoundingClientRect(), b = $('en').getBoundingClientRect();
+  if (!a.width || !b.width) return;
+  const gap = 14, w = Math.max(220, b.left - a.right - gap*2);
+  box.style.left = (a.right + gap) + 'px'; box.style.width = w + 'px'; box.style.transform = 'none';
+}
+addEventListener('resize', () => { if (tuto.lines) fitTutoBox(); });
 function tutoShowLine(L){
   const V = tuto.scene === 'store' ? store3.V : tutoOv.V;
   tuto.full = L.t; tuto.typed = 0; tuto.shownN = -1; $('tutoTxt').innerHTML = ''; $('tutoOpts').innerHTML = ''; $('tutoNext').hidden = true;
   $('tutoBox').hidden = false; $('tutoBox').classList.remove('pop'); void $('tutoBox').offsetWidth; $('tutoBox').classList.add('pop');
   if (V){ V.expr = L.e || 'normal'; V.talkT = Math.min(3.2, L.t.replace(/<[^>]+>/g,'').length*.045); }
   if (L.a && tuto.anim) tuto.anim(L.a);
+  fitTutoBox();
   if (L.sfx) L.sfx();
   beep(L.e === 'angry' ? 160 : 420 + Math.random()*120, .05, 'square', .03, L.e === 'angry' ? -40 : 120);
 }
@@ -6586,10 +6614,30 @@ function tutoStoreSetup(){
   if (tuto.neckCables && tuto.neckCables[0].parent !== V.body) tuto.neckCables = null;
   V.head.position.set(0, 2.56, 0); V.head.rotation.set(0,0,0); V.g.position.y = 0;
   tuto.sa = {st:'laugh', t:0}; tuto.shake = 0;
-  tuto.anim = st => { tuto.sa = {st, t:0, hit:false}; };
+  tuto.anim = st => { if (tuto.sa?.st === 'weld' && tuto.sa.t < 6.1 && st !== 'weld'){ tuto.sa.next = st; return; } tuto.sa = {st, t:0, hit:false}; };   // la soldadura no se corta a medias
   tuto.storeAnim = tutoStoreAnim;
 }
+// brazo de TUERKO que alcanza un punto (en coordenadas del cuerpo): hombro → codo → mano
+function tkIK(A, T, pole){
+  const L1 = .52, L2 = .5, S = A.sh.position, v = T.clone().sub(S); let d = v.length();
+  d = Math.min(L1 + L2 - .01, Math.max(.25, d)); const u = v.normalize();
+  const a = Math.acos(Math.min(1, Math.max(-1, (L1*L1 + d*d - L2*L2)/(2*L1*d))));
+  const pp = pole.clone().sub(u.clone().multiplyScalar(pole.dot(u))).normalize();
+  const El = S.clone().add(u.clone().multiplyScalar(L1*Math.cos(a))).add(pp.multiplyScalar(L1*Math.sin(a)));
+  A.sh.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0), El.clone().sub(S).normalize());
+  A.sh.updateMatrix(); const inv = A.sh.matrix.clone().invert();
+  const Tl = S.clone().add(u.clone().multiplyScalar(d)).applyMatrix4(inv).sub(A.el.position);
+  A.el.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0), Tl.normalize());
+}
 function tutoStoreAnim(V, t, dt){
+  if (!V.torch){   // soplete en la mano izquierda
+    const tg = new THREE.Group(); tg.position.set(0, -.55, .05); V.L.el.add(tg); V.torch = tg; tg.visible = false;
+    const tm = new THREE.MeshLambertMaterial({color:0x3a3a44}), tb = new THREE.MeshLambertMaterial({color:0xd8a030});
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.26,10), tb); body.rotation.x = Math.PI/2; tg.add(body);
+    const nz = new THREE.Mesh(new THREE.CylinderGeometry(.02,.035,.16,8), tm); nz.rotation.x = Math.PI/2; nz.position.z = .2; tg.add(nz);
+    const fl = new THREE.Mesh(new THREE.ConeGeometry(.035,.14,8), new THREE.MeshBasicMaterial({color:0x8fe8ff, transparent:true, opacity:.9, blending:THREE.AdditiveBlending, depthWrite:false}));
+    fl.rotation.x = Math.PI/2; fl.position.z = .34; tg.add(fl);
+  }
   const sa = tuto.sa; sa.t += dt;
   const cam = store3.cam, fist = tuto.fist;
   const rest = (A, sd) => { A.sh.rotation.set(-.95 + Math.sin(t*1.3 + sd)*.04, 0, .12*sd); A.el.rotation.set(-1.0, 0, 0); };
@@ -6626,12 +6674,22 @@ function tutoStoreAnim(V, t, dt){
     hangK = sa.hit ? Math.min(1, (p - .14)*4) : 0;
   } else if (sa.st === 'hang'){ hangK = 1; V.L.sh.rotation.set(-.2, 0, -.5); V.R.sh.rotation.set(-.2, 0, .5); }
   else if (sa.st === 'weld'){
-    const fixK = Math.min(1, sa.t/5.5); hangK = 1 - fixK*fixK;
-    // una mano sujeta la cabeza, la otra suelda el cuello
-    V.L.sh.rotation.set(-2.1, 0, -.35); V.L.el.rotation.set(-.6, 0, .4);
-    V.R.sh.rotation.set(-1.7, 0, .7 + Math.sin(t*9)*.08); V.R.el.rotation.set(-1.2, 0, -.5);
-    if (fixK < 1){
-      const neck = V.body.localToWorld(new THREE.Vector3(.12, 2.2, .22));
+    // 1) la mano derecha agarra la cabeza  2) la devuelve a su sitio  3) la izquierda suelda el cuello
+    const p = sa.t, back = Math.min(1, Math.max(0, (p - .9)/1.3)), ease = back*back*(3 - 2*back);
+    hangK = 1 - ease;
+    const hx = hp0.x + .55*hangK, hy = hp0.y + .12*hangK, hz = hp0.z + .06*hangK;
+    const grab = Math.min(1, p/.9);
+    const holdT = new THREE.Vector3(hx + .42, hy - .05, hz + .12), restR = new THREE.Vector3(.95, 1.1, .35);
+    tkIK(V.R, restR.clone().lerp(holdT, grab*grab*(3 - 2*grab)), new THREE.Vector3(1, -.6, -.3));
+    const weldOn = p > 2.2 && p < 5.6;
+    const neckB = new THREE.Vector3(-.16 + Math.sin(p*2.2)*.16, 2.2, .3);
+    const restL = new THREE.Vector3(-.95, 1.2, .35), wk = Math.min(1, Math.max(0, (p - 1.7)/.5)) * (p > 5.6 ? Math.max(0, 1 - (p - 5.6)/.5) : 1);
+    tkIK(V.L, restL.clone().lerp(neckB.clone().add(new THREE.Vector3(-.12, 0, .14)), wk), new THREE.Vector3(-1, -.6, -.3));
+    if (p > 5.6) tkIK(V.R, restR.clone().lerp(holdT, Math.max(0, 1 - (p - 5.6)/.5)), new THREE.Vector3(1, -.6, -.3));
+    if (V.torch) V.torch.visible = wk > .05;
+    if (p > 6.1 && sa.next){ tuto.sa = {st:sa.next, t:0, hit:false}; }
+    if (weldOn){
+      const neck = V.body.localToWorld(neckB.clone());
       tuto.weldLight.position.copy(neck); tuto.weldLight.intensity = 1.4 + Math.random()*1.8;
       if (Math.random() < dt*40) tutoSpark(neck);
       if (Math.random() < dt*10) noise(.05, 5000, 3000, .02, 'highpass');
@@ -6645,7 +6703,8 @@ function tutoStoreAnim(V, t, dt){
     for (const [A, sd] of [[V.L,-1],[V.R,1]]){ A.sh.rotation.set(-.2, 0, 2.5*sd); A.el.rotation.set(0, 0, (.5 + Math.sin(t*14 + sd)*.55)*sd); }
     head.rotation.z = Math.sin(t*9)*.15;
   } else if (sa.st === 'idle'){ tuerkoIdle(V, t, dt, V.expr); }
-  if (sa.st !== 'weld') tuto.weldLight.intensity = 0;
+  if (sa.st !== 'weld'){ tuto.weldLight.intensity = 0; if (V.torch) V.torch.visible = false; }
+  tuto.hangK = hangK;
   if (sa.st !== 'party' && sa.st !== 'idle' && sa.st !== 'laugh') head.rotation.set(0, 0, 0);
   // cabeza descolgada hacia un lado, colgando de un cable
   if (hangK > 0){ head.position.set(hp0.x + .55*hangK, hp0.y + .12*hangK + Math.sin(t*3)*.02*hangK, hp0.z + .08*hangK); head.rotation.z = -1.05*hangK + Math.sin(t*2.5)*.06*hangK; }
@@ -6654,7 +6713,9 @@ function tutoStoreAnim(V, t, dt){
   if (!tuto.neckCables){
     tuto.neckCables = [0x1a1a1a, 0xd8342c, 0x2a7ad8, 0xf2c230].map((c, i) => {
       const m = new THREE.Mesh(new THREE.CylinderGeometry(.032,.032,1,6), new THREE.MeshLambertMaterial({color:c}));
-      m.userData.o = [(i-1.5)*.07, (i%2 ? .05 : -.04)]; V.body.add(m); return m; });
+      m.userData.o = [(i-1.5)*.07, (i%2 ? .05 : -.04)]; V.body.add(m);
+      if (i === 1){ m.userData.broken = true; const m2 = new THREE.Mesh(m.geometry, m.material); m2.visible = false; V.body.add(m2); m.userData.m2 = m2; }
+      return m; });
   }
   for (const m of tuto.neckCables){
     m.visible = hangK > .05; if (!m.visible) continue;
@@ -6662,18 +6723,26 @@ function tutoStoreAnim(V, t, dt){
     const a = new THREE.Vector3(ox*.8, hp0.y - .24, oz);
     head.updateMatrixWorld(true); V.body.updateMatrixWorld(true);
     const b = V.body.worldToLocal(head.localToWorld(new THREE.Vector3(ox, -.22, oz)));
+    if (m.userData.broken){   // cable partido: dos trozos que chisporrotean
+      const a2 = a.clone().lerp(b, .36).add(new THREE.Vector3(.05, -.05, .04)), b2 = b.clone().lerp(a, .34).add(new THREE.Vector3(.04, -.08, .02));
+      const seg = (mm, p1, p2) => { mm.position.copy(p1).add(p2).multiplyScalar(.5); mm.scale.y = p1.distanceTo(p2) + .02; mm.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), p2.clone().sub(p1).normalize()); };
+      seg(m, a, a2); seg(m.userData.m2, b, b2); m.userData.m2.visible = true;
+      if (Math.random() < dt*7) tutoSpark(V.body.localToWorld(Math.random() < .5 ? a2.clone() : b2.clone()), .45);
+      continue;
+    }
     m.position.copy(a).add(b).multiplyScalar(.5); m.scale.y = a.distanceTo(b) + .02;
     m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), b.clone().sub(a).normalize());
   }
+  if (tuto.neckCables) for (const m of tuto.neckCables) if (m.userData.m2 && !m.visible) m.userData.m2.visible = false;
   // chispas de soldadura
   for (const s of tuto.sparks){ s.t -= dt; s.v.y -= 9*dt; s.m.position.addScaledVector(s.v, dt); s.m.lookAt(s.m.position.clone().add(s.v)); s.m.material.color.setHex(s.t > .25 ? 0xffffff : s.t > .12 ? 0xffd23f : 0xff6a2a); if (s.t <= 0){ store3.scene.remove(s.m); } }
   tuto.sparks = tuto.sparks.filter(s => s.t > 0);
   if (tuto.shake > 0){ tuto.shake -= dt; const a = tuto.shake*.25; cam.position.x += (Math.random()-.5)*a; cam.position.y += (Math.random()-.5)*a; }
 }
 const tutoSparkGeo = new THREE.BoxGeometry(.012,.012,.14);
-function tutoSpark(at){
+function tutoSpark(at, sc=1){
   const m = new THREE.Mesh(tutoSparkGeo, new THREE.MeshBasicMaterial({color:0xffffff, blending:THREE.AdditiveBlending, transparent:true, depthWrite:false}));
-  m.position.copy(at); store3.scene.add(m);
+  m.position.copy(at); m.scale.setScalar(sc); store3.scene.add(m);
   tuto.sparks.push({m, t:.35 + Math.random()*.25, v:new THREE.Vector3((Math.random()-.5)*3, 1 + Math.random()*2.5, (Math.random())*2.5)});
 }
 function tutoStoreTalk(){
@@ -6729,10 +6798,10 @@ const TUTO_TASKS = [
   {k:'shot', t:() => `Dispara con ${keyTxt('shot')}. La tira <b>azul</b> de la espalda (izquierda) es la del disparo: se vacía al disparar y se rellena sola. ¡Si está llena, ya puedes volver a disparar!`},
   {k:'dash', t:() => `Haz un impulso con ${keyTxt('dash')}. Mientras dura, ¡no te pueden dar!`},
   {k:'guard', t:() => `Cúbrete con ${keyTxt('guard')}. La guardia para casi todo, pero gasta energía.`},
+  {k:'lock', t:() => `Fija al rival con ${keyTxt('lock')}: la cámara le seguirá siempre. Púlsalo otra vez para soltarlo.`},
   {k:'target', t:() => `Elige a qué pieza apuntas con ${keyTxt('prev')} y ${keyTxt('next')}. La pieza elegida sale marcada en el panel del rival.`},
   {k:'break', need:1, e:'surprised', t:() => `¡OJO, esto es importante! El <b>NÚCLEO 🔒 está blindado</b>: no le harás ni un rasguño hasta que rompas otra pieza (cabeza, brazos o piernas). ¡Apunta a una pieza de SACO-BOT y rómpela!`},
   {k:'coreHit', need:3, e:'happy', t:() => `¡Blindaje fuera! Ahora apunta al <b>NÚCLEO</b> y dale. Si el núcleo de tu rival llega a cero, ¡ganas el combate!`},
-  {k:'lock', t:() => `Fija o suelta al rival con ${keyTxt('lock')}.`},
   {k:'special', t:() => `¡Tu sobrecarga está llena y brillas en dorado! Lanza el ataque especial con ${keyTxt('special')}.`},
 ];
 function tutoPractice(){
