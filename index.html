@@ -71,6 +71,9 @@ canvas{display:block}
 .stat div{display:flex;justify-content:space-between}
 .stat .bar{height:12px;margin-top:3px}
 .stat .bar i{background:var(--gold)}
+.pvBar{position:relative}.pvBar em{position:absolute;top:0;bottom:0}.pvBar em.up{background:#46e070;box-shadow:0 0 8px #46e070}.pvBar em.dn{background:repeating-linear-gradient(135deg,#ff4a3d 0 5px,#a8261d 5px 10px)}
+.stat span.up{color:#5cff8a}.stat span.dn{color:#ff6a5a}.pvHead{margin:0 0 8px;font-size:13px;color:#9fb0cc}.pvHead b{color:#fff}
+.inv.pv{box-shadow:inset 0 0 0 2px #5ff4ff,0 0 14px rgba(95,244,255,.35)}
 .sp .go{width:100%;margin-top:8px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 button.go.alt{background:#fff;box-shadow:0 6px 0 #8aa}
@@ -663,7 +666,8 @@ body.tEdit #hud,body.tEdit #optBtn,body.tEdit #backBtn{visibility:hidden!importa
 #tutoOpts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 #tutoOpts:empty{display:none}
 #tutoOpts .go{font-size:16px;padding:10px 18px}
-#tuto[data-pos="top"] #tutoBox{top:clamp(56px,7vh,74px);bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:min(520px,44vw);font-size:clamp(12.5px,1.35vw,16px)}
+#tuto[data-pos="top"] #tutoBox{top:clamp(56px,7vh,74px);bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:min(520px,calc(100vw - 2*min(300px,44vw) - 110px));box-sizing:border-box;font-size:clamp(12.5px,1.25vw,15px)}
+@media (max-width:1060px) and (min-height:521px){ #tuto[data-pos="top"] #tutoBox{top:240px;width:min(520px,70vw)} }
 #tuto[data-pos="mid"] #tutoBox{top:clamp(64px,10vh,96px);bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:min(420px,32vw);font-size:clamp(12.5px,1.4vw,16px)}
 @keyframes tutoPop{from{opacity:0;transform:translateY(10px) scale(.97)}}
 #tuto[data-pos="top"] #tutoBox.pop,#tuto[data-pos="mid"] #tutoBox.pop{animation:none}
@@ -674,10 +678,12 @@ body.tutoForce #start #freeBtn .mIco{animation:tutoPulse .9s ease-in-out infinit
 @keyframes tutoPulse{50%{transform:scale(1.06)}}
 body.tutoTaller #toStoreBtn,body.tutoTaller #shopBackBtn,body.tutoTaller .paintTab,body.tutoTaller #opts .acts .sec{display:none!important}
 body.tutoTaller #fightBtn:disabled{filter:grayscale(.8) brightness(.7);cursor:not-allowed}
+#fightBtn{display:none}
+body.tutoTaller #fightBtn{display:block}
 @media (max-height:520px){
   #tutoCv{width:150px;height:170px}
   #tutoBox{left:140px;padding:8px 14px 14px;font-size:14px}
-  #tuto[data-pos="top"] #tutoBox{top:44px;width:min(440px,50vw);font-size:12px}
+  #tuto[data-pos="top"] #tutoBox{top:44px;width:min(440px,calc(100vw - 2*min(230px,30vw) - 150px));font-size:12px}
   #tuto[data-pos="mid"] #tutoBox{top:56px;width:min(340px,36vw);font-size:12px}
 }
 @media (max-width:600px){ #tutoBox{left:12px;right:12px;bottom:clamp(150px,26vh,240px)} #tutoCv{width:130px;height:150px} #tuto[data-pos="top"] #tutoBox{width:90vw} #tuto[data-pos="mid"] #tutoBox{width:90vw} }
@@ -916,6 +922,9 @@ const CAT = {
     {id:'antenna', name:'Antena', desc:'Táctica. Disparas un 25% más rápido y apuntas mejor. Especial: bombardeo de misiles.', shotCdMul:.75, aim:.2, special:'missiles', sname:'BOMBARDEO'},
     {id:'skull', name:'Calavera', desc:'Vampírica. Tus golpes reparan tu pieza más dañada. Especial: grito sónico que aturde.', lifesteal:.06, special:'scream', sname:'GRITO SÓNICO'},
     {id:'dome', name:'Cúpula', desc:'Defensiva. Tu guardia gasta un 40% menos. Especial: escudo total de 4 segundos.', guardMul:.6, special:'shield', sname:'ESCUDO TOTAL'},
+    {id:'oracle', name:'Oráculo', desc:'Un ojo que lo ve todo. 10% de críticos, apuntas mejor y disparas un 10% más rápido. Especial: marca el suelo bajo el rival y un rayo láser cae del cielo.', crit:.1, aim:.15, shotCdMul:.9, special:'skybeam', sname:'RAYO PROFÉTICO'},
+    {id:'warlord', name:'Yelmo Caudillo', desc:'Casco de general. Golpes +15%, 6% de críticos y más vida. Especial: RABIA, golpeas el doble de rápido durante 5 segundos.', meleeMul:1.15, crit:.06, hp:62, special:'rage', sname:'¡RABIA!'},
+    {id:'siren', name:'Sirena', desc:'Altavoces de guerra. Tus golpes reparan un poco y tu guardia gasta un 20% menos. Especial: canto que hipnotiza al rival 3 segundos; camina hacia ti sin poder atacar y recibe +30% de daño.', lifesteal:.04, guardMul:.8, special:'charm', sname:'CANTO DE SIRENA'},
   ],
   core:[
     {id:'std', name:'Estándar', desc:'Ni pesado ni ligero.', hp:120},
@@ -923,6 +932,9 @@ const CAT = {
     {id:'light', name:'Ligero', desc:'Poca vida, más rápido y con impulso frecuente.', hp:95, spdMul:1.12, dashCdMul:.7},
     {id:'reactor', name:'Reactor', desc:'La sobrecarga se llena un 50% más rápido.', hp:110, chargeMul:1.5},
     {id:'spiked', name:'Espinoso', desc:'Devuelve el 25% del daño cuerpo a cuerpo que recibe. Algo lento.', hp:135, spdMul:.93, reflect:.25},
+    {id:'fusion', name:'Fusión', desc:'Una pequeña estrella encerrada en anillos. Buena vida y la sobrecarga se llena un 30% más rápido.', hp:135, chargeMul:1.3},
+    {id:'bastion', name:'Bastión', desc:'Fortaleza andante: muchísima vida y devuelve un 10% del daño cuerpo a cuerpo. Algo lento.', hp:178, spdMul:.9, reflect:.1},
+    {id:'nano', name:'Nanorreparador', desc:'Enjambres de nanobots que reparan tu pieza más dañada sin parar (1 punto por segundo).', hp:128, regen:1.2},
   ],
   armR:[
     {id:'fist', name:'Puño', desc:'Golpe rápido y fiable.', hp:60, dmg:16, cd:.55, range:2.4, windup:.12},
@@ -930,6 +942,9 @@ const CAT = {
     {id:'blade', name:'Cuchilla', desc:'Cortes muy rápidos de poco daño y más alcance.', hp:50, dmg:10, cd:.32, range:2.8, windup:.07, push:.6},
     {id:'drill', name:'Taladro', desc:'Atraviesa la guardia del rival.', hp:64, dmg:20, cd:.8, range:2.5, windup:.16, pierce:true},
     {id:'claw', name:'Pinza', desc:'Agarra al rival: lo atrae y lo deja aturdido más tiempo.', hp:62, dmg:13, cd:.6, range:2.7, windup:.1, grab:true, push:-.4},
+    {id:'saw', name:'Sierra', desc:'Disco dentado que gira sin parar: cortes rapidísimos con buen alcance.', hp:56, dmg:12, cd:.34, range:2.85, windup:.07, push:.6},
+    {id:'piston', name:'Martinete', desc:'Ariete hidráulico: golpe brutal que atraviesa la guardia y lanza lejos.', hp:74, dmg:30, cd:.98, range:2.7, windup:.22, push:1.6, pierce:true},
+    {id:'shock', name:'Puño Voltio', desc:'Puño con bobinas: cada golpe da una descarga que aturde más tiempo.', hp:64, dmg:17, cd:.52, range:2.5, windup:.11, shock:true},
   ],
   armL:[
     {id:'cannon', name:'Cañón', desc:'Disparo medio, buena recarga.', hp:60, dmg:9, cd:1.1, speed:20, size:.2},
@@ -937,6 +952,9 @@ const CAT = {
     {id:'bazooka', name:'Bazuca', desc:'Proyectil lento y enorme que golpea fuerte.', hp:68, dmg:20, cd:2.1, speed:13, size:.34},
     {id:'laser', name:'Láser', desc:'Rayo casi instantáneo de largo alcance.', hp:55, dmg:12, cd:1.5, speed:70, size:.12, beam:true},
     {id:'shotgun', name:'Escopeta', desc:'Tres perdigones de corto alcance.', hp:62, dmg:6, cd:1.2, speed:24, size:.14, pellets:3, life:.45},
+    {id:'rail', name:'Cañón de Riel', desc:'Dos raíles magnéticos lanzan un rayo instantáneo y potente.', hp:58, dmg:15, cd:1.4, speed:85, size:.1, beam:true},
+    {id:'gatling', name:'Gatling', desc:'Seis cañones giratorios: lluvia de disparos sin descanso.', hp:56, dmg:5, cd:.34, speed:30, size:.12},
+    {id:'plasma', name:'Plasma', desc:'Esferas de plasma grandes y rápidas que hacen mucho daño.', hp:62, dmg:13, cd:1.0, speed:22, size:.26},
   ],
   legs:[
     {id:'biped', name:'Bípedo', desc:'Movilidad equilibrada.', hp:70, speed:5.2},
@@ -944,6 +962,9 @@ const CAT = {
     {id:'jets', name:'Propulsores', desc:'Muy rápidas y con impulso frecuente, pero frágiles.', hp:52, speed:6.6, dashCdMul:.75},
     {id:'spider', name:'Arácnidas', desc:'Cuatro patas: estables y con impulso frecuente.', hp:85, speed:5, kbMul:.6, dashCdMul:.8},
     {id:'wheels', name:'Ruedas', desc:'Las más rápidas, pero frágiles y fáciles de empujar.', hp:58, speed:7.3, kbMul:1.3},
+    {id:'raptor', name:'Raptor', desc:'Patas de ave con rodilla invertida: rápidas, ágiles y con impulso frecuente.', hp:74, speed:5.9, dashCdMul:.85},
+    {id:'crawler', name:'Orugas Acorazadas', desc:'Cadenas de tanque con faldones blindados: muy resistentes y casi imposibles de empujar.', hp:112, speed:4.6, kbMul:.4, dashCdMul:.9},
+    {id:'gyro', name:'Giroscopio', desc:'Una sola rueda gigante estabilizada: velocidad punta y más aguante que las ruedas.', hp:66, speed:7.6, kbMul:1.1},
   ],
 };
 const getPart = (slot, id) => CAT[slot].find(p => p.id===id) || CAT[slot][0];
@@ -973,10 +994,15 @@ function stats(lo){
     crit:+((h.crit||0)*ph).toFixed(3), kbMul:G.kbMul||1,
     aim:.7 + (h.aim||0), special:h.special, sname:h.sname, spow:ph, lifesteal:(h.lifesteal||0)*ph, guardMul:h.guardMul||1,
     chargeMul:c.chargeMul||1, reflect:c.reflect||0, pierce:!!R.pierce, grab:!!R.grab,
-    beam:!!L.beam, pellets:L.pellets||1, life:L.life||1.8,
+    beam:!!L.beam, pellets:L.pellets||1, life:L.life||1.8, shock:!!R.shock, regen:c.regen||0,
   };
 }
-const it = (type, rar=0, lvl=0) => ({type, rar, lvl});
+// piezas que no existen en rango común (empiezan como mínimo en rara)
+const NO_COMMON = new Set(['skull','dome','spiked','reactor','drill','claw','laser','bazooka','jets','spider','oracle','warlord','siren','fusion','bastion','nano','saw','piston','shock','rail','gatling','plasma','raptor','crawler','gyro']);
+const EPIC_ONLY = new Set(['oracle','warlord','siren','fusion','bastion','nano','saw','piston','shock','rail','gatling','plasma','raptor','crawler','gyro']);
+const minRar = (type, rar) => EPIC_ONLY.has(type) ? Math.max(rar, 2) : rar === 0 && NO_COMMON.has(type) ? 1 : rar;
+const it = (type, rar=0, lvl=0) => ({type, rar:minRar(type, rar), lvl});
+const pickType = (sl, rar) => { const L = CAT[sl].filter(p => (rar > 0 || !NO_COMMON.has(p.id)) && (rar >= 2 || !EPIC_ONLY.has(p.id))); return L[Math.random()*L.length|0]; };
 // ---------- Tutorial: estado y datos (se usan desde el resto del juego) ----------
 const SK_BASE = {head:'visor', core:'std', armR:'fist', armL:'cannon', legs:'biped'};
 const SK_LO = Object.fromEntries(['head','core','armR','armL','legs'].map(s => [s, {type:'sk', rar:0, lvl:0}]));
@@ -1063,6 +1089,9 @@ function freshSave(){
 }
 let save = freshSave();
 try { const l = JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); if (l && l.inv && l.equip){ save = l; if (save.tuto == null) save.tuto = 'done'; } } catch(e){}
+// partidas antiguas: las piezas que ya no existen en común pasan a raras
+for (const x of save.inv) if (x.type !== 'sk') x.rar = minRar(x.type, x.rar);
+if ((save.shop || []).some(o => o.rar === 0 && NO_COMMON.has(o.type))) save.shop = [];
 let tutoSandbox = null;
 const persist = () => { if (tutoSandbox) return; try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} };
 const itemBy = uid => save.inv.find(x => x.uid === uid);
@@ -1075,12 +1104,12 @@ function rollShop(){
   let w = STAGES[curStage()].weights.map((v, i) => i <= maxR ? v : 0); if (!w.some(v => v > 0)) w = [1,0,0,0];
   const sum = w.reduce((a, b) => a + b, 0); w = w.map(v => v/sum);
   save.shop = Array.from({length:4}, () => {
-    const sl = SLOTS[Math.random()*SLOTS.length|0].id, pp = CAT[sl][Math.random()*CAT[sl].length|0], rar = rollRarity(w);
+    const sl = SLOTS[Math.random()*SLOTS.length|0].id, rar = rollRarity(w), pp = pickType(sl, rar);
     return {slot:sl, type:pp.id, rar, lvl:0, price:Math.round(RARITY[rar].price*(.85+Math.random()*.3)/5)*5, sold:false};
   });
 }
 if (!save.shop || !save.shop.length) rollShop();
-const randEnemyLo = stage => Object.fromEntries(SLOTS.map(sl => [sl.id, it(CAT[sl.id][Math.random()*CAT[sl.id].length|0].id, rollRarity(STAGES[stage].weights), Math.random()*3|0)]));
+const randEnemyLo = stage => Object.fromEntries(SLOTS.map(sl => { const rar = rollRarity(STAGES[stage].weights); return [sl.id, it(pickType(sl.id, rar).id, rar, Math.random()*3|0)]; }));
 let enemyLo = RIVALS[0].lo;
 let gameMode = 'champ', rival = RIVALS[0], lastWon = false, storeFrom = 'hub';
 let mode = 'menu';
@@ -1804,7 +1833,11 @@ const chromeEnv = (() => {
   const t = new THREE.CubeTexture([side, side, face('#ffffff','#ffffff','#e8f0ff','#ffffff'), face('#3a4150','#2a303c','#1a1e26','#2a303c'), side, side]);
   t.needsUpdate = true; return t;
 })();
-const chromeMat = (c, k=.6) => new THREE.MeshPhongMaterial({color:new THREE.Color(c).lerp(new THREE.Color(0xffffff), k), specular:0xffffff, shininess:140, envMap:chromeEnv, combine:THREE.MixOperation, reflectivity:.82});
+// metal pulido CON color: el color manda y el reflejo y el brillo le dan el acabado metalizado
+const chromeMat = (c, k=.6) => { const col = new THREE.Color(c); const hsl = {}; col.getHSL(hsl);
+  const base = new THREE.Color().setHSL(hsl.h, Math.min(1, hsl.s*1.15), Math.min(.62, Math.max(k < .12 ? .1 : .3, hsl.l)));
+  if (k >= .8) base.lerp(new THREE.Color(0xffffff), .35);
+  return new THREE.MeshPhongMaterial({color:base, specular:base.clone().lerp(new THREE.Color(0xffffff), .55), shininess:110, emissive:base.clone().multiplyScalar(.14), envMap:chromeEnv, combine:THREE.MixOperation, reflectivity: k >= .8 ? .55 : .3}); };
 function wearMats(main, accent, item, ownAccent){
   if (item.rar >= 3){   // legendaria: cromada
     return {M:chromeMat(main), A:chromeMat(ownAccent ? accent : 0xffc93f, .15), D:chromeMat(0x6a7488, .3), S:chromeMat(0xe4ebf8, .8), K:chromeMat(0x1c1f2e, .1)};
@@ -2254,22 +2287,64 @@ function buildRobot(main, accent, visor, lo){
   use('legs');
   r.legs = grp(g,0,0,0);
   const hipY = .98;
-  if (T.legs === 'spider'){
+  if (T.legs === 'crawler'){
+    // orugas de tanque: dos cadenas con ruedas, faldones blindados y escape
+    r.noSwing = true; r.wheels = []; r.treads = [];
+    part(CB(.74,.26,.56), mD, 0,1.0,0, r.legs);
+    part(CB(.5,.34,.4), mM, 0,.74,0, r.legs);
+    det(C(.17,.22,.18,10), mS, 0,.86,0, r.legs);
+    axle(1.12,.07, 0,.42,0, r.legs);
+    const PR = .22, PL = .62, path = [];   // recorrido de la cadena: forma de estadio
+    for (const sd of [1,-1]){
+      const tx = .5*sd, tg = grp(r.legs, tx, .25, 0);
+      for (const z of [-.42,-.14,.14,.42]){ const w = grp(tg, 0, z === -.42 || z === .42 ? 0 : -.06, z); r.wheels.push(w);
+        part(C(.17,.17,.2,14), mK, 0,0,0, w).rotation.z = Math.PI/2; det(C(.1,.1,.22,10), mS, 0,0,0, w).rotation.z = Math.PI/2;
+        for (let i=0;i<3;i++){ const sp = flat(B(.22,.05,.26), mA, 0,0,0, w); sp.rotation.x = i*Math.PI/3; } }
+      // eslabones de la cadena
+      const pads = [], N = 22, per = 2*PL + 2*Math.PI*PR;
+      for (let i=0;i<N;i++){ const pd = part(CB(.28,.06,.12,.015), mK, 0,0,0, tg); det(B(.3,.02,.03), mS, 0,.035,0, pd); pads.push(pd); }
+      r.treads.push({pads, per, PR, PL, off:0});
+      // faldón blindado con remaches y luz
+      const sk = part(CB(.08,.32,1.24,.03), mA, .17*sd,.12,0, tg);
+      for (const z of [-.45,-.15,.15,.45]) bolt(.05*sd, .08, z, sk);
+      flat(B(.02,.05,.3), mV, .05*sd, -.06, .3, sk);
+      det(CB(.22,.1,.16), mD, 0,.3,.56, tg); det(CB(.22,.1,.16), mD, 0,.3,-.56, tg);
+    }
+    const ex = det(C(.06,.07,.36,8), mS, -.22,1.2,-.3, r.legs); ex.rotation.x = -.3;
+    det(C(.08,.08,.06,8), mD, -.22,1.37,-.36, r.legs);
+  } else if (T.legs === 'spider'){
+    const cr = false;
     r.noSwing = true; r.spider = [];
     part(CB(.7,.3,.6), mD, 0,.92,0, r.legs);
+    if (cr){ part(CB(.86,.2,.74), mA, 0,1.02,0, r.legs); for (const sx2 of [1,-1]) for (const sz2 of [1,-1]) bolt(.4*sx2,1.02,.34*sz2, r.legs); }
     det(C(.2,.26,.2,10), mS, 0,.74,0, r.legs);
     for (const [sxx, szz] of [[1,1],[-1,1],[1,-1],[-1,-1]]){
       const root = grp(r.legs, .3*sxx, .86, .22*szz);
       root.rotation.y = Math.atan2(sxx, szz);
       const lg = grp(root, 0,0,0); r.spider.push(lg);
       det(S(.1), mS, 0,0,0, lg);
-      const up = part(CB(.12,.12,.6), mM, 0,.12,.26, lg); up.rotation.x = -.5;
+      const up = part(CB(cr ? .2 : .12, cr ? .18 : .12, .6), mM, 0,.12,.26, lg); up.rotation.x = -.5;
+      if (cr) det(CB(.24,.06,.4), mA, 0,.1,0, up);
       const kn = grp(lg, 0,.26,.52);
-      det(S(.09), mS, 0,0,0, kn);
-      const low = part(CB(.1,1.0,.12), mM, 0,-.5,.08, kn); low.rotation.x = -.22;
-      det(CB(.14,.14,.15), mA, 0,.32,.02, low);
-      det(new THREE.ConeGeometry(.07,.22,6), mD, 0,-.58,0, low).rotation.x = Math.PI;
+      det(S(cr ? .13 : .09), mS, 0,0,0, kn);
+      const low = part(CB(cr ? .18 : .1, 1.0, cr ? .2 : .12), mM, 0,-.5,.08, kn); low.rotation.x = -.22;
+      det(CB(cr ? .24 : .14, cr ? .3 : .14, cr ? .26 : .15), mA, 0,.32,.02, low);
+      if (cr){ flat(C(.025,.025,.6,6), mS, .12,-.1,0, low); det(CB(.3,.08,.3), mD, 0,-.52,0, low); }
+      else det(new THREE.ConeGeometry(.07,.22,6), mD, 0,-.58,0, low).rotation.x = Math.PI;
     }
+  } else if (T.legs === 'gyro'){
+    // una sola rueda gigante con estabilizadores
+    r.noSwing = true; r.wheels = [];
+    part(CB(.62,.26,.46), mD, 0,1.0,0, r.legs);
+    for (const sd of [1,-1]){ part(CB(.1,.66,.16), mM, .2*sd,.66,0, r.legs); det(CB(.14,.14,.22), mA, .2*sd,.9,0, r.legs); }
+    axle(.56,.09, 0,.5,0, r.legs);
+    const w = grp(r.legs, 0,.5,0); r.wheels.push(w);
+    part(C(.5,.5,.24,24), mK, 0,0,0, w).rotation.z = Math.PI/2;
+    det(C(.36,.36,.26,20), mS, 0,0,0, w).rotation.z = Math.PI/2;
+    for (let i=0;i<6;i++){ const sp = flat(B(.28,.07,.66), mA, 0,0,0, w); sp.rotation.x = i*Math.PI/6; }
+    det(new THREE.TorusGeometry(.5,.03,6,24).rotateY(Math.PI/2), mA, 0,0,0, w);
+    for (const sd of [1,-1]){ const st2 = part(CB(.08,.08,.5), mD, .26*sd,.32,-.12, r.legs); st2.rotation.x = .6; det(S(.06), mS, .26*sd,.14,-.3, r.legs); }
+    det(CB(.3,.12,.14), mA, 0,.98,.28, r.legs); flat(B(.2,.04,.02), mV, 0,.98,.36, r.legs);
   } else if (T.legs === 'wheels'){
     r.noSwing = true; r.wheels = [];
     part(CB(.62,.26,.46), mD, 0,.98,0, r.legs);
@@ -2303,7 +2378,7 @@ function buildRobot(main, accent, visor, lo){
   } else if (T.legs === 'jets'){
     // un solo reactor: el robot levita y se inclina al moverse
     r.noSwing = true; r.hover = true;
-    const u = grp(r.legs, 0, hipY, 0); r.reactor = u; r.legL = r.legR = u;
+    const u = grp(r.legs, 0, hipY, 0); u.scale.y = .8; r.reactor = u; r.legL = r.legR = u;
     det(CB(.62,.22,.4), mD, 0,0,0, u); axle(.7,.07, 0,0,0, u);
     part(C(.24,.3,.12,18), mD, 0,-.16,0, u);
     part(C(.3,.26,.26,18), mM, 0,-.34,0, u);                                   // carcasa
@@ -2316,31 +2391,35 @@ function buildRobot(main, accent, visor, lo){
     flat(C(.19,.19,.02,18), new THREE.MeshBasicMaterial({color:0xfff2c0}), 0,-.5,0, u);
     const fA = new THREE.MeshBasicMaterial({color:0xff9a3a, transparent:true, opacity:.75, blending:THREE.AdditiveBlending, depthWrite:false});
     const fB = new THREE.MeshBasicMaterial({color:0xbfe8ff, transparent:true, opacity:.9, blending:THREE.AdditiveBlending, depthWrite:false});
-    const fl = new THREE.Mesh(new THREE.ConeGeometry(.27,.8,14,1,true), fA); fl.position.y = -1.1; fl.rotation.x = Math.PI; u.add(fl);
-    const fi = new THREE.Mesh(new THREE.ConeGeometry(.13,.5,12,1,true), fB); fi.position.y = -.95; fi.rotation.x = Math.PI; u.add(fi);
+    const fl = new THREE.Mesh(new THREE.ConeGeometry(.27,.42,14,1,true), fA); fl.position.y = -.94; fl.rotation.x = Math.PI; u.add(fl);
+    const fi = new THREE.Mesh(new THREE.ConeGeometry(.13,.28,12,1,true), fB); fi.position.y = -.87; fi.rotation.x = Math.PI; u.add(fi);
     r.flames.push(fl, fi);
     const gl = new THREE.Mesh(new THREE.CircleGeometry(.55,20), new THREE.MeshBasicMaterial({color:0xff8a3a, transparent:true, opacity:.25, blending:THREE.AdditiveBlending, depthWrite:false}));
     gl.rotation.x = -Math.PI/2; gl.position.y = -hipY + .02; u.add(gl); r.hoverGlow = gl;
   } else {
     det(CB(.62,.22,.4), mD, 0,hipY,0, r.legs);
     axle(.7,.07, 0,hipY,0, r.legs);
-    const jets = false;
+    const jets = T.legs === 'raptor'; if (jets) r.birdLegs = true;
     for (const s of [1,-1]){
       const hip = grp(r.legs, .24*s, hipY, 0);
       det(S(.13), mS, 0,0,0, hip);
       let knee;
       if (jets){
-        const th = part(CB(.2,.46,.24), mM, 0,-.24,.06, hip); th.rotation.x = -.35;
-        det(CB(.22,.16,.08), mA, 0,.02,.13, th);
-        knee = grp(hip, 0,-.46,.14);
-        axle(.26,.08, 0,0,0, knee);
-        const sh = part(CB(.18,.48,.2), mM, 0,-.24,-.08, knee); sh.rotation.x = .4;
-        flat(C(.03,.03,.36,6), mS, 0,-.2,.1, knee);
-        const pack = det(C(.09,.12,.3,10), mA, 0,-.16,-.24, knee); pack.rotation.x = .4;
-        const fl = flat(new THREE.ConeGeometry(.07,.3,8), mV, 0,-.36,-.33, knee); fl.rotation.x = Math.PI + .4; r.flames.push(fl);
-        const foot = grp(knee, 0,-.44,-.12);
-        for (const fx of [-.08,0,.08]){ const toe = det(new THREE.ConeGeometry(.05,.3,4), mD, fx,-.02,.16, foot); toe.rotation.x = Math.PI/2; }
-        det(CB(.22,.08,.16), mD, 0,0,-.06, foot);
+        // pata de ave: el muslo baja hacia ATRÁS y la caña vuelve hacia delante (rodilla invertida)
+        const th = part(CB(.22,.48,.26), mM, 0,-.22,-.09, hip); th.rotation.x = .42;
+        det(CB(.24,.16,.08), mA, 0,.02,-.14, th);
+        knee = grp(hip, 0,-.44,-.2);
+        axle(.28,.09, 0,0,0, knee);
+        det(new THREE.ConeGeometry(.07,.2,5), mD, 0,.02,-.14, knee).rotation.x = -Math.PI/2;   // espolón de la rodilla
+        const sh = part(CB(.17,.5,.19), mM, 0,-.22,.1, knee); sh.rotation.x = -.45;
+        flat(C(.03,.03,.38,6), mS, 0,-.2,-.06, knee);
+        const pack = det(C(.08,.11,.28,10), mA, 0,-.18,.2, knee); pack.rotation.x = -.45;
+        det(CB(.1,.14,.1), mD, 0,-.08,.12, knee); flat(C(.02,.02,.32,6), mS, 0,-.24,.17, knee);  // tendón hidráulico
+        const foot = grp(knee, 0,-.44,.2);
+        axle(.18,.06, 0,0,0, foot);
+        for (const fx of [-.09,0,.09]){ const toe = det(new THREE.ConeGeometry(.05,.32,4), mD, fx,-.03,.17, foot); toe.rotation.x = Math.PI/2; }
+        const heel = det(new THREE.ConeGeometry(.045,.22,4), mD, 0,-.03,-.13, foot); heel.rotation.x = -Math.PI/2;
+        det(CB(.24,.08,.14), mD, 0,-.02,.02, foot);
       } else {
         part(CB(.28,.44,.34), mM, 0,-.25,0, hip);
         det(CB(.3,.2,.08), mA, 0,-.2,.18, hip);
@@ -2369,6 +2448,30 @@ function buildRobot(main, accent, visor, lo){
     for (const sd of [1,-1]){ det(CB(.12,.5,.4), mA, .5*sd,0,0, r.core); slats(4,.02,.03,.3, .57*sd,.15,0,.09, r.core); }
     part(CB(.6,.24,.44), mD, 0,-.44,0, r.core);
     for (let i=0;i<4;i++) det(CB(.04,.4,.3), mS, -.18+i*.12,.08,-.42, r.core);
+  } else if (T.core === 'fusion'){
+    part(CB(.9,.62,.56), mM, 0,0,0, r.core);
+    const sph = new THREE.Mesh(new THREE.SphereGeometry(.26,18,12), new THREE.MeshBasicMaterial({color:visor, transparent:true, opacity:.85})); sph.position.set(0,.02,.34); r.core.add(sph);
+    r.fusionRings = [0,1].map(i => { const rg = grp(r.core, 0,.02,.34); det(new THREE.TorusGeometry(.33 + i*.06,.025,6,24), i ? mA : mS, 0,0,0, rg); return rg; });
+    for (const sd of [1,-1]){ det(CB(.14,.5,.42), mA, .48*sd,0,0, r.core); det(C(.06,.06,.5,8), mS, .5*sd,.05,-.24, r.core); }
+    part(CB(.62,.24,.46), mD, 0,-.44,0, r.core);
+    part(CB(.6,.5,.28), mD, 0,.04,-.42, r.core);
+    for (let i=0;i<3;i++) det(C(.05,.05,.3,8), mS, -.16+i*.16,.2,-.58, r.core).rotation.x = Math.PI/2;
+  } else if (T.core === 'bastion'){
+    sx = .84; topY = .42;
+    part(CB(1.18,.84,.76), mM, 0,0,0, r.core);
+    for (let i=0;i<3;i++) det(CB(.9 - i*.18,.14,.08), mA, 0,.24 - i*.17,.4 + i*.02, r.core);
+    for (const s2 of [1,-1]){ const pl = part(CB(.26,.7,.66), mA, .62*s2,0,0, r.core); pl.rotation.z = .12*s2; for (const yy of [.2,-.2]) bolt(.76*s2,yy,.2, r.core,'x'); det(CB(.08,.5,.08), mD, .7*s2,0,-.3, r.core); }
+    part(CB(.88,.28,.6), mD, 0,-.52,0, r.core);
+    part(CB(.86,.62,.32), mD, 0,.05,-.52, r.core);
+    for (let i=0;i<4;i++) det(CB(.14,.14,.14), mS, -.3+i*.2,.46,-.3, r.core);
+  } else if (T.core === 'nano'){
+    part(CB(.92,.64,.58), mM, 0,0,0, r.core);
+    const hexG = C(.085,.085,.05,6);
+    for (const [x,y] of [[-.18,.14],[0,.14],[.18,.14],[-.09,-.02],[.09,-.02],[-.18,-.18],[.18,-.18]]){ det(hexG, mD, x,y,.3, r.core).rotation.x = Math.PI/2; flat(C(.06,.06,.06,6), new THREE.MeshBasicMaterial({color:0x6aff9a}), x,y,.31, r.core).rotation.x = Math.PI/2; }
+    for (const sd of [1,-1]){ det(C(.08,.08,.42,10), mS, .52*sd,.02,.05, r.core); flat(C(.06,.06,.36,10), new THREE.MeshBasicMaterial({color:0x6aff9a, transparent:true, opacity:.7}), .52*sd,.02,.05, r.core); for (const yy of [.22,-.18]) det(C(.1,.1,.04,10), mA, .52*sd,yy,.05, r.core); }
+    part(CB(.66,.24,.46), mD, 0,-.44,0, r.core);
+    part(CB(.6,.5,.28), mD, 0,.04,-.42, r.core);
+    det(CB(.3,.3,.14), mA, 0,.1,-.6, r.core);
   } else if (T.core === 'spiked'){
     sx = .72; topY = .38;
     part(CB(1.02,.72,.66), mM, 0,0,0, r.core);
@@ -2405,7 +2508,7 @@ function buildRobot(main, accent, visor, lo){
     for (const s of [1,-1]) det(C(.07,.09,.3,10), mS, .2*s,.32,-.46, r.core);
   }
   // reactor del pecho
-  const gz = T.core==='armor' ? .46 : T.core==='light' ? .36 : .38;
+  const gz = T.core==='armor' ? .46 : T.core==='bastion' ? .5 : T.core==='light' ? .36 : T.core==='fusion' ? .62 : T.core==='nano' ? .02 : .38;
   det(C(.15,.15,.06,16), mS, 0,-.02,gz-.02, r.core).rotation.x = Math.PI/2;
   r.gem = part(new THREE.OctahedronGeometry(.11), mV, 0,-.02,gz+.03, r.core, 1.2);
   det(C(.12,.15,.16,10), mS, 0,topY+.06,0, r.core);
@@ -2431,6 +2534,35 @@ function buildRobot(main, accent, visor, lo){
     det(new THREE.ConeGeometry(.05,.1,4), mK, 0,-.06,.24, r.head).rotation.x = Math.PI;
     for (const sd of [1,-1]) axle(.06,.07, .26*sd,0,0, r.head);
     det(CB(.08,.12,.42), mA, 0,.25,-.02, r.head);
+  } else if (T.head === 'oracle'){
+    part(C(.24,.27,.4,16), mM, 0,0,0, r.head);
+    det(C(.17,.17,.12,18), mK, 0,.02,.22, r.head).rotation.x = Math.PI/2;
+    det(new THREE.TorusGeometry(.17,.03,8,20), mA, 0,.02,.28, r.head);
+    flat(S(.12,14), mV, 0,.02,.25, r.head);
+    flat(S(.045,8), new THREE.MeshBasicMaterial({color:0xffffff}), .04,.06,.36, r.head);
+    r.halo = grp(r.head, 0,.38,0); r.halo.rotation.x = Math.PI/2;
+    det(new THREE.TorusGeometry(.26,.025,6,28), mA, 0,0,0, r.halo);
+    for (let i=0;i<4;i++){ const a = i*Math.PI/2; det(CB(.06,.06,.06), mS, Math.cos(a)*.26, Math.sin(a)*.26, 0, r.halo); }
+    for (const sd of [1,-1]) det(CB(.06,.22,.2), mA, .26*sd,0,-.02, r.head);
+  } else if (T.head === 'warlord'){
+    part(CB(.5,.42,.5,.1), mM, 0,0,0, r.head);
+    det(CB(.46,.08,.08), mK, 0,.04,.25, r.head); flat(B(.38,.03,.02), mV, 0,.04,.29, r.head);   // rendija del visor
+    for (const sd of [1,-1]){ const ch = det(CB(.16,.26,.1), mA, .2*sd,-.14,.2, r.head); ch.rotation.y = -.3*sd; }
+    det(CB(.08,.36,.6), mA, 0,.32,-.04, r.head);                                                  // cresta
+    for (let i=0;i<4;i++) det(new THREE.ConeGeometry(.05,.22,4), mS, 0,.52,-.26+i*.16, r.head).rotation.x = -.3;
+    for (const sd of [1,-1]){ axle(.08,.09, .28*sd,0,0, r.head); const w = det(CB(.04,.34,.16), mA, .32*sd,.18,-.06, r.head); w.rotation.z = -.5*sd; }
+  } else if (T.head === 'siren'){
+    part(CB(.44,.38,.44,.12), mM, 0,0,0, r.head);
+    det(CB(.36,.12,.06), mK, 0,.05,.22, r.head);
+    for (const sd of [1,-1]) flat(B(.12,.04,.02), mV, .09*sd,.05,.255, r.head);
+    for (const sd of [1,-1]){                                                                      // altavoces de bocina
+      const hn = grp(r.head, .26*sd,.02,0); hn.rotation.z = -Math.PI/2*sd;
+      det(C(.09,.2,.26,14), mA, 0,.13,0, hn);
+      flat(C(.17,.17,.02,14), mK, 0,.27,0, hn);
+      det(new THREE.TorusGeometry(.2,.02,6,16).rotateX(Math.PI/2), mS, 0,.26,0, hn);
+    }
+    for (let i=0;i<4;i++) flat(B(.24,.02,.02), mD, 0,-.08-i*.04,.23, r.head);
+    det(C(.03,.03,.24,6), mS, 0,.3,-.06, r.head); det(S(.04,8), mV, 0,.43,-.06, r.head);
   } else if (T.head === 'dome'){
     part(C(.27,.3,.16,16), mM, 0,-.1,0, r.head);
     const glass = new THREE.Mesh(new THREE.SphereGeometry(.27,16,10,0,Math.PI*2,0,Math.PI/2), new THREE.MeshBasicMaterial({color:0x9fe8ff, transparent:true, opacity:.4, depthWrite:false}));
@@ -2491,10 +2623,36 @@ function buildRobot(main, accent, visor, lo){
       part(CB(.07,.3,.08), mA, 0,-.14,0, fg);
       const tip = part(CB(.06,.2,.07), mA, 0,-.32,0, fg); tip.rotation.z = -rz*1.8; tip.rotation.x = -rx*1.8;
     }
+  } else if (T.armR === 'saw'){
+    part(CB(.3,.38,.32), mM, 0,-.2,0, eR);
+    det(CB(.34,.12,.34), mA, 0,-.42,0, eR);
+    det(C(.06,.06,.36,8), mS, 0,-.6,0, eR);
+    const hub = grp(eR, 0,-.86,0); hub.rotation.y = Math.PI/2;
+    r.fist = hub; r.saw = grp(hub, 0,0,0);
+    const sw = new THREE.MeshBasicMaterial({color:0xdfe8f2});
+    part(C(.34,.34,.03,28), sw, 0,0,0, r.saw, 1.06).rotation.x = Math.PI/2;
+    for (let i=0;i<12;i++){ const a = i/12*Math.PI*2, t = flat(new THREE.ConeGeometry(.04,.1,3), sw, Math.cos(a)*.37, Math.sin(a)*.37, 0, r.saw); t.rotation.z = a - Math.PI/2; }
+    det(C(.09,.09,.08,10), mA, 0,0,0, r.saw).rotation.x = Math.PI/2;
+    det(CB(.1,.36,.2), mD, 0,.2,-.06, hub);   // guarda
+  } else if (T.armR === 'piston'){
+    part(CB(.32,.36,.34), mM, 0,-.2,0, eR);
+    det(C(.2,.2,.42,14), mD, 0,-.56,0, eR);
+    for (const sd of [1,-1]) det(C(.035,.035,.5,8), mS, .2*sd,-.5,0, eR);
+    det(C(.1,.1,.3,10), mS, 0,-.88,0, eR);
+    r.fist = part(C(.24,.24,.2,14), mA, 0,-1.06,0, eR);
+    det(C(.26,.26,.05,14), mD, 0,-.1,0, r.fist);
+    for (let i=0;i<6;i++){ const a = i/6*Math.PI*2; bolt(Math.cos(a)*.18,-.1,Math.sin(a)*.18, r.fist); }
+  } else if (T.armR === 'shock'){
+    part(CB(.3,.36,.32), mM, 0,-.2,0, eR);
+    for (let k=0;k<3;k++){ det(new THREE.TorusGeometry(.17,.03,6,14).rotateX(Math.PI/2), mS, 0,-.12-k*.1,0, eR); }
+    flat(C(.12,.12,.26,10), mV, 0,-.22,0, eR);
+    r.fist = part(CB(.38,.32,.38), mA, 0,-.56,.02, eR);
+    for (let i=0;i<4;i++){ det(CB(.07,.07,.06,.015), mD, -.12+i*.08,.08,.2, r.fist); flat(S(.025,6), mV, -.12+i*.08,.08,.24, r.fist); }
+    for (const sd of [1,-1]) det(new THREE.ConeGeometry(.04,.16,4), mS, .2*sd,.1,0, r.fist).rotation.z = -Math.PI/2*sd;
   } else if (T.armR === 'hammer'){
     part(CB(.3,.34,.32), mM, 0,-.2,0, eR);
     det(C(.05,.05,.36,8), mS, 0,-.5,0, eR);
-    r.fist = part(C(.22,.22,.6,12), mA, 0,-.8,0, eR); r.fist.rotation.z = Math.PI/2;
+    r.fist = part(C(.22,.22,.6,12), mA, 0,-.8,0, eR); r.fist.rotation.x = Math.PI/2;
     for (const yy of [-.2,0,.2]) det(C(.24,.24,.04,12), mD, 0,yy,0, r.fist);
     for (const s2 of [1,-1]) det(C(.16,.16,.08,12), mS, 0,.32*s2,0, r.fist);
   } else if (T.armR === 'blade'){
@@ -2529,6 +2687,33 @@ function buildRobot(main, accent, visor, lo){
     flat(S(.06,10), mV, 0,-1.33,0, eL);
     for (const sd of [1,-1]) det(CB(.03,.3,.16,.01), mD, .15*sd,-.38,0, eL); // aletas de refrigeración
     r.muzzle.position.set(0,-1.36,0);
+  } else if (T.armL === 'rail'){
+    // cañón de riel: dos raíles largos con bobinas brillantes entre ellos
+    part(CB(.3,.48,.3), mM, 0,-.3,0, eL);
+    for (const sd of [1,-1]){ det(CB(.06,.9,.1), mS, .1*sd,-.86,0, eL); det(CB(.08,.12,.14), mA, .1*sd,-1.28,0, eL); }
+    for (let k=0;k<4;k++) flat(B(.14,.04,.04), mV, 0,-.56-k*.2,0, eL);
+    det(CB(.3,.14,.24), mD, 0,-.5,0, eL);
+    det(C(.08,.08,.3,10), mA, 0,-.28,.2, eL);
+    r.muzzle.position.set(0,-1.36,0);
+  } else if (T.armL === 'gatling'){
+    // ametralladora rotativa de seis cañones
+    part(CB(.34,.44,.34), mM, 0,-.28,0, eL);
+    det(C(.16,.16,.12,12), mD, 0,-.56,0, eL);
+    r.gatling = grp(eL, 0,-.84,0);
+    for (let k=0;k<6;k++){ const a = k/6*Math.PI*2; det(C(.035,.035,.56,8), mS, Math.cos(a)*.09,0,Math.sin(a)*.09, r.gatling); }
+    for (const y of [-.12,.18]) det(C(.14,.14,.04,12), mA, 0,y,0, r.gatling);
+    det(C(.13,.13,.14,12), mD, .22,-.3,0, eL).rotation.z = Math.PI/2;   // caja de munición
+    for (let k=0;k<5;k++) flat(B(.03,.05,.08), mA, .14,-.18-k*.05,.12, eL);
+    r.muzzle.position.set(0,-1.14,0);
+  } else if (T.armL === 'plasma'){
+    // proyector de plasma: cámara esférica transparente con núcleo brillante
+    part(CB(.32,.44,.32), mM, 0,-.28,0, eL);
+    const ch = new THREE.Mesh(new THREE.SphereGeometry(.2,14,10), new THREE.MeshBasicMaterial({color:0x9fe8ff, transparent:true, opacity:.35, depthWrite:false})); ch.position.set(0,-.68,0); eL.add(ch);
+    flat(S(.1,10), mV, 0,-.68,0, eL);
+    for (const sd of [1,-1]) det(new THREE.TorusGeometry(.21,.025,6,18), mA, 0,-.68,0, eL).rotation.y = sd > 0 ? 0 : Math.PI/2;
+    det(C(.1,.16,.22,12), mD, 0,-.96,0, eL);
+    det(C(.17,.17,.05,12), mA, 0,-1.08,0, eL);
+    r.muzzle.position.set(0,-1.12,0);
   } else if (T.armL === 'shotgun'){
     // escopeta de dos cañones con corredera y cartuchos en el lateral
     part(CB(.34,.48,.34), mM, 0,-.3,0, eL);
@@ -2682,7 +2867,7 @@ function reset(){
   sparks.forEach(s => scene.remove(s.m)); sparks = [];
   smokes.forEach(s => scene.remove(s.m)); smokes = [];
   fx.forEach(e => scene.remove(e.m)); fx = []; flushNuts();
-  waves.forEach(w => scene.remove(w.g)); waves = [];
+  waves.forEach(w => scene.remove(w.g)); waves = []; skyMarks.forEach(m => scene.remove(m.g)); skyMarks = [];
   nums.forEach(n => n.el.remove()); nums = [];
   P = makeFighter('VOLTA', PLAYER_COLS, -5, true, paintedLo(debugLo || equippedLo()));
   E = makeFighter(rival.name, rival.colors, 5, false, enemyLo);
@@ -2738,6 +2923,7 @@ function coreSealed(t){ return !!t && !t.mob && t.parts && PARTS.every(p => p.id
 function damage(t, dmg, from, o={}){
   if (from && from.fixDmg != null){ if (!from.fixDmg) return null; dmg = from.fixDmg; }
   if (t === P) dmg *= [.7, 1, 1.3][opt.diff] ?? 1;   // dificultad elegida en opciones
+  if (t.charmT > 0) dmg *= 1.3;   // hipnotizado por la Sirena
   if (t === P && from === E && E?.ai?.d?.dmg) dmg *= E.ai.d.dmg;   // ajuste de daño de cada rival
   if (t.dashT > 0 || t.ko) return null;
   if (t.shieldT > 0){ return {part:PARTS[0], dmg:0, blocked:true, shield:true}; }
@@ -2939,6 +3125,7 @@ function groundWave(center, color, maxR, dur, targets=[], onHit=null, minR=0){
   waves.push({g, fill, front, front2, edge, inner, color, maxR, minR, dur, t:0, targets, onHit, done:new Set(), sparkT:0, c:center.clone().setY(0)});
 }
 function stepWaves(dt){
+  stepSkyMarks(dt);
   for (const w of waves){
     w.t += dt; const k = Math.min(1, w.t/w.dur), e = 1 - Math.pow(1-k, 2.2), r = Math.max(.05, w.maxR*e), fade = w.t > w.dur ? Math.max(0, 1 - (w.t-w.dur)/.35) : 1;
     w.front.scale.setScalar(r); w.front2.scale.setScalar(Math.max(.05, r*.985));
@@ -3002,7 +3189,7 @@ function impact(pos, victim, attacker, res, power, color=0xffe14a){
   fovKick = Math.max(fovKick, 7*k);
   const dir = victim.pos.clone().sub(attacker.pos).setY(0).normalize();
   victim.kb.copy(dir).multiplyScalar(10*k*victim.st.kbMul*(power>.8 ? attacker.st.punch.push : 1));
-  victim.stun = Math.max(victim.stun, .3*k*(attacker.st.grab && power > .8 ? 2.2 : 1)*(victim.T?.stunMul ?? 1));
+  victim.stun = Math.max(victim.stun, .3*k*(attacker.st.grab && power > .8 ? 2.2 : attacker.st.shock && power > .8 ? 1.9 : 1)*(victim.T?.stunMul ?? 1));
   if (victim.punchT >= 0 && power > .8) victim.punchT = -1;   // le cortas el golpe
   hitReact(victim, attacker, res, power);
   dmgNum(pos, res.dmg, res.broke && !victim.mob, victim.isPlayer, res.crit || res.weak > 0);
@@ -3012,9 +3199,9 @@ function impact(pos, victim, attacker, res, power, color=0xffe14a){
 }
 
 function tryPunch(f){
-  if (f.ko || f.stun>0 || f.punchCd>0 || f.guard || f.specT>0 || !alive(f,'armR')) return;
+  if (f.ko || f.stun>0 || f.punchCd>0 || f.guard || f.specT>0 || f.charmT>0 || !alive(f,'armR')) return;
   if (f.isPlayer) tutoEv('punch');
-  f.punchCd = f.st.punch.cd; f.punchT = 0; f.punchHit = false;
+  f.punchCd = f.st.punch.cd * (f.rageT > 0 ? .45 : 1); f.punchT = 0; f.punchHit = false;
   sfx.swing();
 }
 // ---------- Proyectiles láser ----------
@@ -3031,6 +3218,9 @@ const glowMat = (color, opacity=1) => new THREE.SpriteMaterial({map:glowTex, col
 // forma del disparo de cada arma
 const BOLT = {
   cannon:  {len:1.5, w:.075, glow:1.3, trail:.5},
+  rail:    {len:3.6, w:.055, glow:1.0, trail:.3},
+  gatling: {len:.75, w:.04,  glow:.6,  trail:.28},
+  plasma:  {len:.7,  w:.17,  glow:2.2, trail:.7, orb:true},
   blaster: {len:.85, w:.045, glow:.7,  trail:.3},
   bazooka: {len:.9,  w:.2,   glow:2.6, trail:1,  orb:true},
   laser:   {len:3.2, w:.04,  glow:.7,  trail:.2},
@@ -3063,7 +3253,7 @@ function shotMesh(color, sz, kind='cannon'){
 function aimBolt(m, vel){ m.lookAt(m.position.clone().add(vel)); }
 function disposeBolt(m){ scene.remove(m); m.traverse(o => o.material && o.material !== outlineMat && o.material.dispose()); }
 function tryShot(f){
-  if (f.ko || f.stun>0 || f.shotCd>0 || f.guard || f.specT>0 || !alive(f,'armL') || f.noShot) return;
+  if (f.ko || f.stun>0 || f.shotCd>0 || f.guard || f.specT>0 || f.charmT>0 || !alive(f,'armL') || f.noShot) return;
   if (f.isPlayer) tutoEv('shot');
   const S = f.st.shot, sz = S.size, color = f.isPlayer ? 0x5ff4ff : 0xff4a2a, kind = f.lo?.armL?.type || 'cannon';
   f.shotCd = S.cd; f.recoil = 1;
@@ -3105,7 +3295,7 @@ function beamFx(a, b, color, life, w){
   fx.push({m:g, t:0, life, s0:1, s1:1, rot:0, spin:0, beam:true});
 }
 function tryDash(f, dir){
-  if (f.ko || f.stun>0 || f.dashCd>0 || f.specT>0 || f.noDash) return;
+  if (f.ko || f.stun>0 || f.dashCd>0 || f.specT>0 || f.charmT>0 || f.noDash) return;
   if (f.isPlayer) tutoEv('dash');
   const legsOk = alive(f,'legs');
   f.guard = false;
@@ -3117,7 +3307,7 @@ function tryDash(f, dir){
 }
 // ---------- Ataques especiales (según la cabeza) ----------
 function trySpecial(f){
-  if (f.ko || f.stun>0 || f.chg < 100 || f.specT>0 || !headOk(f) || f.noSpecial) return;
+  if (f.ko || f.stun>0 || f.chg < 100 || f.specT>0 || f.charmT>0 || !headOk(f) || f.noSpecial) return;
   if (f.isPlayer) tutoEv('special');
   const other = f===P ? E : P, k = f.st.spow, kind = f.st.special;
   f.chg = 0; f.guard = false;
@@ -3157,7 +3347,70 @@ function trySpecial(f){
     repair(f, 8*k);
   } else if (kind === 'shield'){
     f.shieldT = 4; f.sta = 100;
+  } else if (kind === 'skybeam'){
+    f.specT = .35;
+    const tg = dungeon.on && f === P ? dungeon.mobs.filter(m => !m.ko) : [other];
+    if (!tg.includes(other) && other && !other.ko) tg.push(other);
+    const c = (dungeon.on && f === P && dungeon.lock && !dungeon.lock.ko ? dungeon.lock : other).pos.clone().setY(0);
+    skyMark(c, f.isPlayer ? 0x5ff4ff : 0xff3a3a, 1.9, .7, () => {
+      if (f.ko) return;
+      const top = c.clone().setY(22), bot = c.clone().setY(0);
+      beamFx(top, bot, 0xffffff, .45, .5); beamFx(top, bot, f.isPlayer ? 0x5ff4ff : 0xff5a3a, .55, .9);
+      shake = .7; thud(1.8); groundWave(c, f.isPlayer ? 0x5ff4ff : 0xff5a3a, 2.2, .25);
+      for (const t of tg){ if (!t || t.ko) continue; if (Math.hypot(t.pos.x - c.x, t.pos.z - c.z) > 1.9) continue;
+        const res = damage(t, Math.round(38*k), f, {pierce:true, special:true});
+        if (res) impact(t.pos.clone().setY(t === other && !t.T ? 1.4 : 1), t, f, res, 1.5, 0x5ff4ff); }
+    });
+  } else if (kind === 'rage'){
+    f.specT = .3; f.rageT = 5; shake = .4; thud(1.2);
+    groundWave(f.pos, 0xff3a2a, 2.4, .3);
+  } else if (kind === 'charm'){
+    f.specT = .4; shake = .3;
+    const tg = dungeon.on && f === P ? dungeon.mobs.filter(m => !m.ko) : [other];
+    if (!tg.includes(other)) tg.push(other);
+    groundWave(f.pos, 0xff8ad8, 6.5, .6, tg, (t) => {
+      if (f.ko) return;
+      if (t.T || t.mob){ t.stun = Math.max(t.stun || 0, 2.2); return; }   // los animal-bots quedan atontados
+      t.charmT = 3; t.charmBy = f; t.guard = false;
+    });
   }
+}
+// auras de estado: rabia (rojo) e hipnosis (rosa)
+function stepStatusFx(f, dt){
+  const r = f.r; if (!r || !r.group) return;
+  if (!r.rageFx){
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, color:0xff2a1a, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false}));
+    sp.scale.set(3.4, 4.2, 1); sp.position.y = 1.4; r.group.add(sp); r.rageFx = sp;
+    const ch = new THREE.Group(); ch.position.y = 3.05; r.group.add(ch); r.charmFx = ch; ch.visible = false;
+    const cm = new THREE.MeshBasicMaterial({color:0xff8ad8, transparent:true, opacity:.9, blending:THREE.AdditiveBlending, depthWrite:false});
+    for (let i=0;i<3;i++){ const t = new THREE.Mesh(new THREE.TorusGeometry(.22 + i*.12, .025, 6, 24), cm); t.rotation.x = Math.PI/2; t.userData.i = i; ch.add(t); }
+  }
+  const rage = f.rageT > 0 && !f.ko;
+  r.rageFx.material.opacity = rage ? .45 + .25*Math.sin(performance.now()*.02) : 0;
+  if (rage && Math.random() < dt*25) spark(f.pos.clone().add(new THREE.Vector3((Math.random()-.5)*1.2, .4 + Math.random()*2, (Math.random()-.5)*1.2)), 1, 0xff3a1a);
+  r.charmFx.visible = f.charmT > 0 && !f.ko;
+  if (r.charmFx.visible){ r.charmFx.rotation.y += dt*4; r.charmFx.children.forEach(t => { t.position.y = Math.sin(performance.now()*.006 + t.userData.i*1.3)*.12; }); }
+}
+// marca en el suelo que avisa de un golpe desde el cielo
+let skyMarks = [];
+function skyMark(c, color, r, delay, cb){
+  const g = new THREE.Group(); g.position.set(c.x, .07, c.z);
+  const mat = (op) => new THREE.MeshBasicMaterial({color, transparent:true, opacity:op, side:THREE.DoubleSide, depthWrite:false, blending:THREE.AdditiveBlending});
+  const ring = new THREE.Mesh(new THREE.RingGeometry(r*.9, r, 40), mat(.9)); ring.rotation.x = -Math.PI/2; g.add(ring);
+  const fill = new THREE.Mesh(new THREE.CircleGeometry(r, 40), mat(.15)); fill.rotation.x = -Math.PI/2; g.add(fill);
+  const inner = new THREE.Mesh(new THREE.RingGeometry(r*.82, r*.9, 40), mat(.8)); inner.rotation.x = -Math.PI/2; g.add(inner);
+  for (let i=0;i<4;i++){ const b = new THREE.Mesh(new THREE.PlaneGeometry(r*.5, .06), mat(.9)); b.rotation.x = -Math.PI/2; b.rotation.z = i*Math.PI/2; b.position.set(Math.cos(i*Math.PI/2)*r*.55, .01, -Math.sin(i*Math.PI/2)*r*.55); g.add(b); }
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,22,8,1,true), mat(.25)); col.position.y = 11; g.add(col);
+  scene.add(g); skyMarks.push({g, inner, fill, col, t:0, delay, cb}); beep(1400,.08,'square',.04);
+}
+function stepSkyMarks(dt){
+  for (const m of skyMarks){
+    m.t += dt; const k = Math.min(1, m.t/m.delay);
+    m.inner.scale.setScalar(Math.max(.02, 1 - k)); m.fill.material.opacity = .12 + .25*k + .15*Math.abs(Math.sin(m.t*30));
+    m.col.material.opacity = .15 + .4*k; m.g.rotation.y += dt*3;
+    if (!m.fired && k >= 1){ m.fired = true; m.cb(); }
+  }
+  skyMarks = skyMarks.filter(m => { if (m.t > m.delay + .15){ scene.remove(m.g); return false; } return true; });
 }
 // ---------- Entrada ----------
 const keys = {};
@@ -3403,6 +3656,8 @@ function aiUpdate(dt){
     const ok = sp==='beam' || sp==='missiles' ? dist > 3
       : sp==='charge' ? dist > 3 && dist < 10
       : sp==='scream' ? dist < 4.5
+      : sp==='charm' ? dist < 6
+      : sp==='rage' ? dist < 4
       : sp==='shield' ? low || threat : true;
     if (ok) trySpecial(E);
   }
@@ -3550,7 +3805,9 @@ function animate(f, other, dir, sp, dt){
   if (f.specT > 0){
     const sp2 = f.st.special;
     if (sp2 === 'charge'){ pitch = .38; aRx = .6; aLx = .4; hp = .2; }
-    else if (sp2 === 'scream'){ aRz = -1.2; aLz = 1.2; aRx = -.4; aLx = -.4; hp = -.35; pitch = -.12; }
+    else if (sp2 === 'scream' || sp2 === 'charm'){ aRz = -1.2; aLz = 1.2; aRx = -.4; aLx = -.4; hp = -.35; pitch = -.12; }
+    else if (sp2 === 'skybeam'){ aRz = -2.6; aRx = -.3; hp = -.45; pitch = -.15; }
+    else if (sp2 === 'rage'){ aRz = -1.4; aLz = 1.4; aRx = .5; aLx = .5; hp = .25; pitch = .22; }
     else if (sp2 === 'beam'){ hp = -.05; pitch = -.06; tpitch = -.08; }
     else if (sp2 === 'missiles'){ hp = -.3; pitch = -.1; }
   }
@@ -3592,7 +3849,7 @@ function animate(f, other, dir, sp, dt){
   if (!r.noSwing){
     r.legL.rotation.x = spring(f, 'legL', legL, dt, 300, .6);
     r.legR.rotation.x = spring(f, 'legR', legR, dt, 300, .6);
-    if (r.kneeL){ r.kneeL.rotation.x = spring(f, 'kneeL', kL, dt, 300, .55); r.kneeR.rotation.x = spring(f, 'kneeR', kR, dt, 300, .55); }
+    if (r.kneeL){ const ks = r.birdLegs ? -.6 : 1; r.kneeL.rotation.x = spring(f, 'kneeL', kL*ks, dt, 300, .55); r.kneeR.rotation.x = spring(f, 'kneeR', kR*ks, dt, 300, .55); }
   } else if (moving && f.dashT <= 0 && !r.spider){
     g.position.y += (Math.random()-.5)*.012;   // vibración del motor de orugas o ruedas
   }
@@ -3625,6 +3882,14 @@ function specReady(f, dt){
 }
 function stepFighter(f, dir, dt){
   stepLeds(f, dt);
+  if (f.rageT > 0) f.rageT -= dt;
+  if (f.charmT > 0){
+    f.charmT -= dt; f.guard = false;
+    const by = f.charmBy;
+    if (by && !by.ko){ dir = by.pos.clone().sub(f.pos).setY(0); dir = dir.length() > 1.6 ? dir.normalize().multiplyScalar(.45) : new THREE.Vector3(); }
+  }
+  stepStatusFx(f, dt);
+  if (f.st.regen && !f.ko && running){ f.regAcc = (f.regAcc || 0) + dt*f.st.regen; if (f.regAcc >= 1){ f.regAcc -= 1; repair(f, 1); } }
   const other = f===P ? E : P;
   specReady(f, dt); if (f.sealMsgT > 0) f.sealMsgT -= dt;
   f.punchCd = Math.max(0, f.punchCd-dt); f.shotCd = Math.max(0,f.shotCd-dt); f.dashCd = Math.max(0,f.dashCd-dt);
@@ -3668,7 +3933,7 @@ function stepFighter(f, dir, dt){
   const moving = dir.lengthSq() > .01 && !f.ko, g = f.r.group;
   // golpe (lógica de juego; la pose la pone animate)
   if (f.punchT >= 0){
-    f.punchT += dt;
+    f.punchT += dt * (f.rageT > 0 ? 1.6 : 1);
     const t = f.punchT;
     if (!f.punchHit && t >= W){
       f.punchHit = true;
@@ -3687,12 +3952,28 @@ function stepFighter(f, dir, dt){
   }
   // piezas animadas: taladro, ruedas, patas de araña
   if (f.r.drill) f.r.drill.rotation.y += dt*(f.punchT >= 0 ? 40 : 4);
+  if (f.r.saw) f.r.saw.rotation.z += dt*(f.punchT >= 0 ? 45 : 14);
+  if (f.r.gatling){ f.gatSpin = Math.max(f.gatSpin || 0, f.shotCd > f.st.shot.cd*.5 ? 1 : 0) - dt*.8; f.r.gatling.rotation.y += dt*(3 + Math.max(0, f.gatSpin)*30); }
+  if (f.r.fusionRings) f.r.fusionRings.forEach((rg, i) => { rg.rotation.x += dt*(1.2 + i*.7); rg.rotation.y += dt*(i ? -.9 : .6); });
+  if (f.r.halo) f.r.halo.rotation.z += dt*1.5;
   if (f.r.hover){
-    const on = alive(f,'legs'), k = on ? (moving ? 1.25 : 1) * (f.dashT > 0 ? 1.6 : 1) : .25;
-    f.r.flames.forEach((fl, i) => { fl.scale.set(1, k*(.85 + Math.random()*.3), 1); fl.position.y = (i ? -.95 : -1.1) - (k - 1)*.3; });
-    if (f.r.hoverGlow){ f.r.hoverGlow.material.opacity = .18 + Math.random()*.08; f.r.hoverGlow.position.y = -.98 - f.r.group.position.y; }
+    const on = alive(f,'legs'), k = on ? (f.dashT > 0 ? 1.4 : moving ? 1.15 : 1) : .25;
+    f.r.flames.forEach((fl, i) => { const sy = k*(.85 + Math.random()*.25); fl.scale.set(1, sy, 1); fl.position.y = -.73 - (i ? .14 : .21)*sy; });
+    if (f.r.hoverGlow){ f.r.hoverGlow.material.opacity = .18 + Math.random()*.08; f.r.hoverGlow.position.y = (-.98 - f.r.group.position.y)/.8; }
   }
   if (f.r.wheels) for (const w of f.r.wheels) w.rotation.x += dt*(moving ? 14 : 0) + (f.dashT > 0 ? dt*30 : 0);
+  if (f.r.treads) for (const tr of f.r.treads){
+    tr.off = (tr.off + dt*((moving ? 2.4 : 0) + (f.dashT > 0 ? 5 : 0))) % tr.per;
+    const {PR, PL, per} = tr, N = tr.pads.length;
+    tr.pads.forEach((pd, i) => {
+      let u = ((i/N)*per + tr.off) % per, y, z, a;
+      if (u < PL*2){ z = PL - u; y = -PR; a = 0; }                                   // abajo, hacia atrás
+      else if ((u -= PL*2) < Math.PI*PR){ a = u/PR; z = -PL - Math.sin(a)*PR; y = -Math.cos(a)*PR; }  // curva trasera
+      else if ((u -= Math.PI*PR) < PL*2){ z = -PL + u; y = PR; a = Math.PI; }        // arriba, hacia delante
+      else { u -= PL*2; a = Math.PI + u/PR; z = PL - Math.sin(a)*PR; y = -Math.cos(a)*PR; }            // curva delantera
+      pd.position.set(0, y + .02, z*.72); pd.rotation.x = -a;
+    });
+  }
   if (f.r.spider) f.r.spider.forEach((lg, i) => { lg.rotation.x = moving ? Math.sin(f.walk*1.2 + i*Math.PI/2)*.3 : 0; });
   // parpadeo al recibir daño
   for (const m of f.r.flashMats){
@@ -4249,7 +4530,7 @@ function mobHitP(m, dmg, power){
 }
 // tuercas físicas: salen volando del animal-bot, rebotan y vuelan hacia tu robot
 let nutsFx = [];
-const nutGeo = new THREE.CylinderGeometry(.075,.075,.045,6), nutHole = new THREE.CylinderGeometry(.032,.032,.05,10);
+const nutGeo = new THREE.CylinderGeometry(.11,.11,.065,6), nutHole = new THREE.CylinderGeometry(.046,.046,.07,10);
 const nutMat = toon(0xd8b24a), nutDark = new THREE.MeshBasicMaterial({color:0x2a2418});
 function dropNuts(c, total){
   const n = Math.max(1, Math.min(8, total)), per = total/n;
@@ -4268,7 +4549,7 @@ function stepNuts(dt){
     n.m.rotation.x += n.spin.x*dt; n.m.rotation.y += n.spin.y*dt; n.m.rotation.z += n.spin.z*dt;
     if (n.t < n.wait || !tgt){
       n.v.y -= 16*dt; p.addScaledVector(n.v, dt);
-      if (p.y < .05){ p.y = .05; n.v.y = Math.abs(n.v.y)*.45; n.v.x *= .7; n.v.z *= .7; if (Math.abs(n.v.y) > 1) beep(1500 + Math.random()*500, .03, 'square', .015); }
+      if (p.y < .07){ p.y = .07; n.v.y = Math.abs(n.v.y)*.45; n.v.x *= .7; n.v.z *= .7; if (Math.abs(n.v.y) > 1) beep(1500 + Math.random()*500, .03, 'square', .015); }
     } else {
       const d = tgt.clone().sub(p), L = d.length(), sp = 6 + (n.t - n.wait)*22;
       if (L < .35 || n.t > 4){ n.done = true; payNut(n); scene.remove(n.m); beep(1800 + Math.random()*400, .05, 'triangle', .03); updDunHud(); continue; }
@@ -5066,7 +5347,7 @@ function renderShop(){
   $('opts').innerHTML = list.map(x => {
     const pp = getPart(x.slot, x.type), on = eq === x.uid, max = x.lvl >= MAXLVL, cost = upCost(x);
     const op = infoOpen.has(x.uid);
-    return `<div class="inv hasTh${on ? ' on' : ''}" style="--rc:${RARITY[x.rar].css}">${thImg(x.uid, pp.name)}<div><b>${pp.name}</b>${rarTag(x)} <span class="stars" aria-label="Nivel ${x.lvl} de ${MAXLVL}">${starsTxt(x)}</span>
+    return `<div class="inv hasTh${on ? ' on' : ''}${pvUid === x.uid ? ' pv' : ''}" data-pv="${x.uid}" style="--rc:${RARITY[x.rar].css}">${thImg(x.uid, pp.name)}<div><b>${pp.name}</b>${rarTag(x)} <span class="stars" aria-label="Nivel ${x.lvl} de ${MAXLVL}">${starsTxt(x)}</span>
       <button class="infoBtn" data-act="info" data-uid="${x.uid}" aria-expanded="${op}" aria-label="Información de ${pp.name}">i</button>
       <div class="invInfo"${op ? '' : ' hidden'}><small>${pp.desc}</small><small>Estado: ${condName(x)}</small><div class="wear"><i style="width:${Math.max(4,(1-rustOf(x))*100)}%"></i></div>
       <div class="ch">${itemChips(x)}</div></div>
@@ -5076,19 +5357,39 @@ function renderShop(){
   }).join('');
   fillThumbs($('opts'), k => itemBy(+k));
   }
-  const lo = equippedLo(), st = stats(lo), tot = st.hp.core+st.hp.head+st.hp.armR+st.hp.armL+st.hp.legs;
-  const rows = [
-    ['Vida total', tot, 650, tot],
-    ['Golpe (daño por segundo)', +(st.punch.dmg/st.punch.cd).toFixed(1), 70, (st.punch.dmg/st.punch.cd).toFixed(1)],
-    ['Disparo (daño por segundo)', +(st.shot.dmg/st.shot.cd).toFixed(1), 25, (st.shot.dmg/st.shot.cd).toFixed(1)],
-    ['Velocidad', st.speed, 8.5, st.speed],
-    ['Críticos', st.crit*100, 25, Math.round(st.crit*100) + '%'],
-  ];
-  $('sum').innerHTML = rows.map(([n,v,max,txt]) => `<div class="stat"><div><span>${n}</span><b>${txt}</b></div><div class="bar"><i style="width:${pct(v,max)}%"></i></div></div>`).join('')
-    + `<p class="note">${SLOTS.map(sl => lo[sl.id].type === 'sk' ? 'Chatarra' : getPart(sl.id, lo[sl.id].type).name + ' ' + RARITY[lo[sl.id].rar].name.toLowerCase()).join(' · ')}</p>`;
+  renderSum();
   updNuts();
 }
-$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b){ tab = b.dataset.tab; renderShop(); } });
+// barras de "Tu robot": con una pieza señalada, muestran en verde lo que gana y en rojo lo que pierde
+let pvUid = null;
+function sumRows(lo){
+  const st = stats(lo), tot = st.hp.core+st.hp.head+st.hp.armR+st.hp.armL+st.hp.legs;
+  return [
+    ['Vida total', tot, 650, v => Math.round(v)],
+    ['Golpe (daño por segundo)', +(st.punch.dmg/st.punch.cd).toFixed(1), 70, v => v.toFixed(1)],
+    ['Disparo (daño por segundo)', +(st.shot.dmg/st.shot.cd).toFixed(1), 25, v => v.toFixed(1)],
+    ['Velocidad', +st.speed.toFixed(1), 8.5, v => +v.toFixed(1)],
+    ['Críticos', st.crit*100, 25, v => Math.round(v) + '%'],
+  ];
+}
+function renderSum(){
+  if (!$('sum')) return;
+  const lo = equippedLo(), rows = sumRows(lo);
+  const it2 = pvUid != null ? itemBy(pvUid) : null;
+  const prv = it2 && save.equip[it2.slot] !== it2.uid ? sumRows({...lo, [it2.slot]:it2}) : null;
+  $('sum').innerHTML = (prv ? `<p class="pvHead">Si montas: <b>${getPart(it2.slot, it2.type).name}</b></p>` : '') + rows.map(([n,v,max,fmt], i) => {
+    const v1 = prv ? prv[i][1] : v, a = pct(Math.min(v, v1), max), b = pct(Math.max(v, v1), max), d = v1 - v;
+    const seg = Math.abs(d) < .05 ? '' : `<em class="${d > 0 ? 'up' : 'dn'}" style="left:${a}%;width:${b - a}%"></em>`;
+    const txt = Math.abs(d) < .05 ? fmt(v) : `${fmt(v)} <span class="${d > 0 ? 'up' : 'dn'}">→ ${fmt(v1)}</span>`;
+    return `<div class="stat"><div><span>${n}</span><b>${txt}</b></div><div class="bar pvBar"><i style="width:${a}%"></i>${seg}</div></div>`;
+  }).join('')
+    + `<p class="note">${SLOTS.map(sl => lo[sl.id].type === 'sk' ? 'Chatarra' : getPart(sl.id, lo[sl.id].type).name + ' ' + RARITY[lo[sl.id].rar].name.toLowerCase()).join(' · ')}</p>`;
+}
+function setPv(uid){ if (pvUid === uid) return; pvUid = uid; document.querySelectorAll('#opts .inv').forEach(c => c.classList.toggle('pv', +c.dataset.pv === uid)); renderSum(); }
+$('opts').addEventListener('mouseover', e => { if (document.body.classList.contains('touch')) return; const c = e.target.closest('[data-pv]'); if (c) setPv(+c.dataset.pv); });
+$('opts').addEventListener('mouseleave', () => { if (!document.body.classList.contains('touch')) setPv(null); });
+$('opts').addEventListener('click', e => { if (e.target.closest('button')) return; const c = e.target.closest('[data-pv]'); if (c) setPv(pvUid === +c.dataset.pv ? null : +c.dataset.pv); });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b){ tab = b.dataset.tab; pvUid = null; renderShop(); } });
 // Pestaña de pintura: color principal y de detalles para todo el robot o para cada pieza
 function renderPaint(){
   const tgts = [{id:'all', name:'Todo el robot'}, ...SLOTS];
@@ -5205,6 +5506,19 @@ function makeTuerko(add, flat, T){
   add(new THREE.CylinderGeometry(.66,.66,.1,22), mdark, 0, 2.06, 0, V.body);
   add(new THREE.CylinderGeometry(.6,.6,.08,22), mdark, 0, 1.06, 0, V.body);
   add(CB(.82,.7,.08), apron, 0, 1.45, .58, V.body);
+  // propulsor que le hace flotar (en lugar de piernas)
+  add(new THREE.CylinderGeometry(.44,.3,.32,20), mdark, 0, .88, 0, V.body);
+  for (let k=0;k<3;k++) add(new THREE.CylinderGeometry(.3 - k*.03, .3 - k*.03, .05, 18), k%2 ? mdark : chrome, 0, .7 - k*.06, 0, V.body, 1.03);
+  add(new THREE.CylinderGeometry(.22,.3,.24,18,1,true), chrome, 0, .46, 0, V.body);
+  for (let i=0;i<4;i++){ const a = i*Math.PI/2 + .78; const fin = add(CB(.06,.34,.22), must, Math.cos(a)*.42, .86, Math.sin(a)*.42, V.body); fin.rotation.y = -a; }
+  for (let i=0;i<6;i++){ const a = i/6*Math.PI*2; flat(new THREE.SphereGeometry(.025,6,4), chrome, Math.cos(a)*.43, 1.0, Math.sin(a)*.43, V.body); }
+  const flameM = new THREE.MeshBasicMaterial({color:0x7fe0ff, transparent:true, opacity:.75, blending:THREE.AdditiveBlending, depthWrite:false});
+  const flameC = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.9, blending:THREE.AdditiveBlending, depthWrite:false});
+  const fl = new THREE.Mesh(new THREE.ConeGeometry(.2,.55,14), flameM); fl.rotation.x = Math.PI; fl.position.y = .07; V.body.add(fl);
+  const fl2 = new THREE.Mesh(new THREE.ConeGeometry(.1,.32,10), flameC); fl2.rotation.x = Math.PI; fl2.position.y = .18; V.body.add(fl2);
+  fl.onBeforeRender = () => { const t = performance.now()*.001; const k = 1 + Math.sin(t*37)*.12 + Math.sin(t*61)*.08; fl.scale.set(1, k, 1); fl2.scale.set(1, 2 - k, 1); };
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, color:0x5fd8ff, transparent:true, opacity:.7, blending:THREE.AdditiveBlending, depthWrite:false}));
+  glow.scale.set(1.3, 1.3, 1); glow.position.y = .3; V.body.add(glow);
   add(CB(.36,.2,.06), T(0x5a3420), 0, 1.3, .63, V.body);
   add(new THREE.BoxGeometry(.05,.3,.04), chrome, .08, 1.38, .67, V.body);
   for (const sd of [-1,1]) flat(new THREE.BoxGeometry(.04,.5,.02), apron, .26*sd, 1.95, .5, V.body).rotation.z = .5*sd;
@@ -5508,7 +5822,7 @@ function sanitizeSave(d){
   for (const x of d.inv){
     const sl = x && slotOf(x.type);
     if (!sl) continue;
-    sv.inv.push({uid:x.uid|0, slot:sl, type:x.type, rar:Math.max(0, Math.min(3, x.rar|0)), lvl:Math.max(0, Math.min(MAXLVL, x.lvl|0))});
+    sv.inv.push({uid:x.uid|0, slot:sl, type:x.type, rar:minRar(x.type, Math.max(0, Math.min(3, x.rar|0))), lvl:Math.max(0, Math.min(MAXLVL, x.lvl|0))});
   }
   sv.uid = Math.max(1, ...sv.inv.map(x => x.uid+1));
   sv.paint = {}; sv.paintOwned = (Array.isArray(d.paintOwned) ? d.paintOwned : []).filter(id => paintById(id)?.price);
@@ -5914,10 +6228,10 @@ $('exitBtn').addEventListener('click', () => { sfx.click(); slow = 0; speedT = 0
 const STAGE1 = RIVALS.findIndex(r => r.stage === 1);
 const dunMenuOpen = () => save.beaten >= STAGE1 || !!save.dungeon?.best || !!save.dungeon?.clears;
 // ================== TUTORIAL INICIAL ==================
-const TUTO_COMMON = sl => it(CAT[sl][Math.random()*CAT[sl].length|0].id, 0, 0);
+const TUTO_COMMON = sl => it(pickType(sl, 0).id, 0, 0);
 const tutoLo = () => Object.fromEntries(SLOTS.map(sl => [sl.id, TUTO_COMMON(sl.id)]));
 const TUTO_RIVALS = {
-  skinny:{name:'MACHACA', colors:[0x7a8a5a,0x3a3a2a,0xff7a3d], css:'#8a9a5a', stage:0, ai:{punch:2.0, shot:.6, dodge:.1, spec:.5, style:'brawler', range:2, fav:'core', guard:.1, hp:1, dmg:1},
+  skinny:{name:'MACHACA', colors:[0x7a8a5a,0x3a3a2a,0xff7a3d], css:'#8a9a5a', stage:0, ai:{punch:5.0, shot:1.4, dodge:.05, spec:1, style:'brawler', range:1.4, fav:'core', guard:0, hp:1, dmg:1},
           lines:{intro:'«¿Esto es un robot? Parece un perchero.»'}},
   practice:{name:'SACO-BOT', colors:[0xc9b07a,0x5a4a3a,0xffe066], css:'#c9b07a', stage:0, ai:{style:'brawler', range:3, fav:'core', guard:0, hp:1, dmg:0}},
   real:{name:'RASPA', colors:[0x5a8aa8,0x2a3a4a,0xff5a4a], css:'#5a8aa8', stage:0, ai:{punch:1.8, shot:.5, dodge:.08, spec:.4, style:'brawler', range:2.4, fav:'smart', guard:.12, hp:.75, dmg:.7},
@@ -6018,7 +6332,7 @@ function skinnify(r, SK){
   }
 }
 function skinnyStats(f){
-  f.st.hp = {core:40, head:14, armR:18, armL:18, legs:22}; f.st.punch.dmg = 1; f.st.speed = Math.min(f.st.speed, 5.6);
+  f.st.hp = {core:18, head:6, armR:8, armL:8, legs:10}; f.st.punch.dmg = 1; f.st.punch.cd = Math.max(f.st.punch.cd, .9); f.st.speed = Math.min(f.st.speed, 3.8); f.st.dashCd = Math.max(f.st.dashCd, 2.2);
   f.noShot = f.noGuard = f.noSpecial = true; f.fixDmg = 1; f.skinny = true;
 }
 // ---- cara expresiva de TUERKO: cejas, boca, ojos de alegría, enfado, tristeza... ----
@@ -6201,6 +6515,7 @@ function tutoFight(kind){
   dbgRival = R; debugLo = kind === 'skinny' ? SK_LO : null; gameMode = 'free';
   start();
   $('pl').querySelector('h2').textContent = kind === 'skinny' ? 'CHATARRILLA' : 'VOLTA';
+  lockOn = false;
   if (kind === 'skinny') tutoUI(false);
   if (kind === 'practice'){ E.dummy = true; E.fixDmg = 0; setTimeout(() => tutoTasks(), 2000); }
   if (kind === 'real') setTimeout(() => { tutoSay([{t:'¡Ahora va en serio! Rómpele las piezas y luego ve a por su <b>núcleo</b>.', e:'angry', hold:true}], null, {pass:true, pos:'top', keep:true}); setTimeout(() => { if (tuto.fight === 'real') tutoUI(false); }, 5000); }, 3400);
@@ -6268,6 +6583,7 @@ function tutoStoreSetup(){
     g.visible = false; cam.add(g); tuto.fist = g;
     tuto.weldLight = new THREE.PointLight(0x9fd8ff, 0, 4); S.add(tuto.weldLight);
   }
+  if (tuto.neckCables && tuto.neckCables[0].parent !== V.body) tuto.neckCables = null;
   V.head.position.set(0, 2.56, 0); V.head.rotation.set(0,0,0); V.g.position.y = 0;
   tuto.sa = {st:'laugh', t:0}; tuto.shake = 0;
   tuto.anim = st => { tuto.sa = {st, t:0, hit:false}; };
@@ -6332,8 +6648,23 @@ function tutoStoreAnim(V, t, dt){
   if (sa.st !== 'weld') tuto.weldLight.intensity = 0;
   if (sa.st !== 'party' && sa.st !== 'idle' && sa.st !== 'laugh') head.rotation.set(0, 0, 0);
   // cabeza descolgada hacia un lado, colgando de un cable
-  if (hangK > 0){ head.position.set(hp0.x + .42*hangK, hp0.y - .38*hangK + Math.sin(t*3)*.02*hangK, hp0.z + .05*hangK); head.rotation.z = -1.25*hangK + Math.sin(t*2.5)*.06*hangK; }
+  if (hangK > 0){ head.position.set(hp0.x + .55*hangK, hp0.y + .12*hangK + Math.sin(t*3)*.02*hangK, hp0.z + .08*hangK); head.rotation.z = -1.05*hangK + Math.sin(t*2.5)*.06*hangK; }
   else head.position.copy(hp0);
+  // cables del cuello a la cabeza mientras cuelga
+  if (!tuto.neckCables){
+    tuto.neckCables = [0x1a1a1a, 0xd8342c, 0x2a7ad8, 0xf2c230].map((c, i) => {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(.032,.032,1,6), new THREE.MeshLambertMaterial({color:c}));
+      m.userData.o = [(i-1.5)*.07, (i%2 ? .05 : -.04)]; V.body.add(m); return m; });
+  }
+  for (const m of tuto.neckCables){
+    m.visible = hangK > .05; if (!m.visible) continue;
+    const [ox, oz] = m.userData.o;
+    const a = new THREE.Vector3(ox*.8, hp0.y - .24, oz);
+    head.updateMatrixWorld(true); V.body.updateMatrixWorld(true);
+    const b = V.body.worldToLocal(head.localToWorld(new THREE.Vector3(ox, -.22, oz)));
+    m.position.copy(a).add(b).multiplyScalar(.5); m.scale.y = a.distanceTo(b) + .02;
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), b.clone().sub(a).normalize());
+  }
   // chispas de soldadura
   for (const s of tuto.sparks){ s.t -= dt; s.v.y -= 9*dt; s.m.position.addScaledVector(s.v, dt); s.m.lookAt(s.m.position.clone().add(s.v)); s.m.material.color.setHex(s.t > .25 ? 0xffffff : s.t > .12 ? 0xffd23f : 0xff6a2a); if (s.t <= 0){ store3.scene.remove(s.m); } }
   tuto.sparks = tuto.sparks.filter(s => s.t > 0);
@@ -6370,7 +6701,7 @@ function tutoToTaller(){
     const keep = [];
     for (const sl of SLOTS){
       const sk = {type:'sk', rar:0, lvl:0, slot:sl.id, uid:save.uid++, sk:true}; keep.push(sk); save.equip[sl.id] = sk.uid;
-      for (const p of CAT[sl.id]) keep.push({...it(p.id, 0, 0), slot:sl.id, uid:save.uid++});
+      for (const p of CAT[sl.id].filter(p => !NO_COMMON.has(p.id))) keep.push({...it(p.id, 0, 0), slot:sl.id, uid:save.uid++});
     }
     save.inv = keep; tab = 'head';
     document.body.classList.add('tutoTaller'); gameMode = 'free';
@@ -6394,8 +6725,8 @@ function tutoTallerDone(){
 // ---- 4. Práctica: cada acción 3 veces ----
 const TUTO_TASKS = [
   {k:'move', t:() => document.body.classList.contains('touch') ? 'Muévete con el joystick.' : `Muévete con ${['up','left','down','right'].map(keyTxt).join(' ')}.`},
-  {k:'punch', t:() => `Golpea con ${keyTxt('punch')}. Tu barra naranja de la espalda marca cuándo puedes volver a golpear.`},
-  {k:'shot', t:() => `Dispara con ${keyTxt('shot')}. La barra azul de la espalda es la recarga del disparo.`},
+  {k:'punch', t:() => `Golpea con ${keyTxt('punch')}. ¿Ves las dos tiras de luz en la <b>espalda</b> de tu robot? La <b>naranja</b> (derecha) es la del golpe: se vacía al pegar y, cuando vuelve a estar llena, puedes golpear otra vez.`},
+  {k:'shot', t:() => `Dispara con ${keyTxt('shot')}. La tira <b>azul</b> de la espalda (izquierda) es la del disparo: se vacía al disparar y se rellena sola. ¡Si está llena, ya puedes volver a disparar!`},
   {k:'dash', t:() => `Haz un impulso con ${keyTxt('dash')}. Mientras dura, ¡no te pueden dar!`},
   {k:'guard', t:() => `Cúbrete con ${keyTxt('guard')}. La guardia para casi todo, pero gasta energía.`},
   {k:'target', t:() => `Elige a qué pieza apuntas con ${keyTxt('prev')} y ${keyTxt('next')}. La pieza elegida sale marcada en el panel del rival.`},
