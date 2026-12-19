@@ -1,5 +1,5 @@
 // Permite jugar sin conexión una vez abierto el juego (versión web)
-const CACHE = 'mechachamps-v25';
+const CACHE = 'mechachamps-v26';
 const FILES = ['./', './index.html', './lib/three.min.js', './fonts/fonts.css',
   './fonts/russo-one-latin-400-normal.woff2', './fonts/nunito-latin-600-normal.woff2', './fonts/nunito-latin-800-normal.woff2', './fonts/share-tech-mono-latin-400-normal.woff2',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
