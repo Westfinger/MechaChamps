@@ -8,5 +8,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 // primero la red (para recibir actualizaciones), y si no hay conexión, la copia guardada
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request)));
+  // no-cache: pregunta siempre al servidor si hay versión nueva (evita quedarse con la copia vieja del navegador)
+  const same = new URL(e.request.url).origin === location.origin;
+  e.respondWith((same ? fetch(e.request.url, {cache:'no-cache'}) : fetch(e.request)).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request)));
 });
