@@ -38,6 +38,30 @@ canvas{display:block}
 #vs.out #vsLine{animation:fade .2s both}
 #vsLine b{display:block;font:14px 'Russo One',sans-serif;letter-spacing:.05em;margin-bottom:2px}
 #vsLine:empty{display:none}
+/* retratos en las franjas de nombre */
+#vs .b .nm{position:relative;z-index:2}
+#vs .ptw{position:absolute;bottom:0;height:100%;width:24%;z-index:1;clip-path:polygon(14% -95%,100% -95%,86% 100%,0 100%)}
+#vs .b1 .ptw{left:9.5%}
+#vs .b2 .ptw{right:9.5%}
+#vs .b1{padding-left:36%!important}
+#vs .b2{padding-right:36%!important}
+#vs .ptw::before{content:'';position:absolute;inset:0;clip-path:polygon(14% 0,100% 0,86% 100%,0 100%);background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 3px,transparent 3px 11px),linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.45));box-shadow:inset 0 0 0 4px #14102a}
+#vs .ptw::after{content:'';position:absolute;left:0;right:0;bottom:0;height:7px;background:#14102a}
+#vs .pt{position:absolute;left:50%;bottom:0;height:185%;transform:translateX(-50%) rotate(6deg);transform-origin:50% 100%;filter:drop-shadow(0 0 0 #14102a) drop-shadow(3px 0 0 #14102a) drop-shadow(-3px 0 0 #14102a) drop-shadow(0 -3px 0 #14102a) drop-shadow(8px 6px 0 rgba(20,16,42,.55));animation:ptIn .45s .2s cubic-bezier(.2,1.4,.4,1) both}
+#vs .b2 .pt{animation-delay:.32s}
+#vs .pt[src=""],#vs .pt:not([src]){display:none}
+@keyframes ptIn{from{opacity:0;transform:translateX(-50%) translateY(30%) rotate(6deg) scale(.9)}}
+@media (max-height:520px){#vs .pt{height:170%}#vs .ptw{width:22%}}
+/* cuenta atrás con números de piezas metálicas */
+#cd{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;width:min(30vh,210px);aspect-ratio:150/230}
+#cd svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 0 rgba(10,8,24,.55)) drop-shadow(0 0 22px var(--cdGlow,rgba(255,170,40,.6)))}
+#cd .seg{transform-box:fill-box;transform-origin:50% 50%;animation:cdSeg .34s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes cdSeg{from{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.6);opacity:0}}
+#cd .plate{transform-box:fill-box;transform-origin:50% 50%;animation:cdPlate .22s ease-out both}
+@keyframes cdPlate{from{transform:scale(.7);opacity:0}}
+#cd.out svg{animation:cdOut .22s ease-in both}
+@keyframes cdOut{to{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){#cd *{animation:none!important}}
 .quote{font-style:italic;opacity:.9;margin-top:6px}
 @media(prefers-reduced-motion:reduce){#vs *{animation:none!important}#speed{display:none}}
 .row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px;align-items:center;font-size:13px;margin-top:3px}
@@ -103,6 +127,14 @@ button.go.alt{background:#fff;box-shadow:0 6px 0 #8aa}
 .inv .ch{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .inv .ch span{font-size:12px;background:#2b3a78;border-radius:6px;padding:2px 6px}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.upGrp{display:inline-flex;gap:0}
+.upGrp>button:first-child{border-top-right-radius:0;border-bottom-right-radius:0}
+.acts .gearBtn{width:40px;min-width:40px;padding:0;display:grid;place-items:center;margin-left:2px;color:#cfe3ff}
+.acts .gearBtn svg{width:20px;height:20px;transition:transform .35s}
+.acts .gearBtn:hover svg{transform:rotate(60deg)}
+.acts .gearBtn[aria-pressed="true"]{background:linear-gradient(180deg,#5ff4ff,#2fb8d0);color:#0b1020;box-shadow:0 0 12px rgba(95,244,255,.6)}
+.acts .gearBtn[aria-pressed="true"] svg{animation:gearSpin 2.4s linear infinite}
+@keyframes gearSpin{to{transform:rotate(360deg)}}
 .acts button{pointer-events:auto;font:13px 'Russo One',sans-serif;border-radius:8px;border:2px solid #fff;min-height:40px;padding:4px 10px;cursor:pointer;background:var(--gold);color:#14102a}
 .acts button.sec{background:#2b3a78;color:#fff}
 .acts button:disabled,button.go:disabled{opacity:.45;cursor:not-allowed}
@@ -503,6 +535,55 @@ button.link:active,.linkbtn:active{transform:translateY(2px)}
 .bestDD summary:hover{color:#fff;box-shadow:inset 0 0 0 1px #ff5a4a}
 .bestDD{text-align:center}.bestDD .bestiary{text-align:left;margin-top:8px}
 
+
+/* ===== menú del campeonato ambientado en cada escenario ===== */
+#champ,#freeScr{background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(0,0,0,.6) 100%)}
+#champ::before,#champ::after,#freeScr::before,#freeScr::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
+#champ #stageTitle,#freeTitle{font-size:clamp(28px,4.6vw,54px);overflow-wrap:anywhere}
+#champ .card,#freeScr .card{backdrop-filter:blur(2px)}
+@media (min-width:901px){#champ,#freeScr{place-items:center start;padding-left:4vw}#champ .card,#freeScr .card{width:min(46vw,580px)}}
+#freeScr .freeRow{margin:12px 0;text-align:left}
+#freeScr .freeRow>span{display:block;font:13px 'Share Tech Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#cfe3ff;margin-bottom:6px}
+#freeScr .tabs{display:flex;flex-wrap:wrap;gap:6px}
+#freeScr .btns{flex-wrap:nowrap;gap:8px}#freeScr .btns .go{flex:1;min-width:0;padding-left:8px;padding-right:8px;font-size:clamp(14px,1.7vw,20px)}
+#freeScr .tabs button[disabled]{opacity:.45;cursor:not-allowed}
+#freeScr .note{min-height:2.6em;margin:6px 0 12px;font-size:13px;opacity:.9}
+@media (max-height:520px){#freeScr .card{max-height:calc(100vh - 16px);overflow:auto}#freeScr .freeRow{margin:6px 0}#freeScr .note{min-height:0;margin:4px 0 8px}}
+/* Bajos Fondos: chapa oxidada, farolas de sodio y chispas */
+#champ[data-st="0"] .card,#freeScr[data-st="0"] .card{background:radial-gradient(circle at 18% 22%,rgba(170,70,20,.35),transparent 28%),radial-gradient(circle at 86% 78%,rgba(150,60,15,.32),transparent 30%),radial-gradient(circle at 60% 10%,rgba(120,50,10,.25),transparent 22%),repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 46px),linear-gradient(180deg,rgba(52,34,22,.9),rgba(22,14,10,.94));box-shadow:inset 0 0 0 2px #ff7a1a,0 0 40px rgba(255,110,20,.3)}
+#champ[data-st="0"] .card::before,#freeScr[data-st="0"] .card::before{background:repeating-linear-gradient(-45deg,#ff7a1a 0 14px,#14100c 14px 28px)!important}
+#champ[data-st="0"] #stageTitle,#freeScr[data-st="0"] #freeTitle{color:#ff9a3a;text-shadow:0 0 18px rgba(255,110,20,.75),0 4px 0 #5a1e06;animation:neonFlick 4s infinite}
+#champ[data-st="0"] .stage,#freeScr[data-st="0"] .stage{color:#ffb070}
+#champ[data-st="0"] .ladder li,#freeScr[data-st="0"] .ladder li{background:linear-gradient(160deg,#3a2a1e,#1c140e);box-shadow:inset 0 0 0 1px #6a4630}
+#champ[data-st="0"]::before,#freeScr[data-st="0"]::before{background:radial-gradient(ellipse at 50% -10%,rgba(255,160,60,.35),transparent 55%);animation:heat 2.6s ease-in-out infinite alternate}
+#champ[data-st="0"]::after,#freeScr[data-st="0"]::after{background:radial-gradient(2px 2px at 12% 88%,#ffb040,transparent),radial-gradient(2px 2px at 34% 94%,#ff7a20,transparent),radial-gradient(3px 3px at 58% 90%,#ffd060,transparent),radial-gradient(2px 2px at 78% 95%,#ff8a30,transparent),radial-gradient(2px 2px at 92% 86%,#ffb040,transparent);animation:champSpark 2.4s linear infinite}
+@keyframes champSpark{from{transform:translateY(0);opacity:1}to{transform:translateY(-40vh);opacity:0}}
+/* Regional: estadio de la costa, cielo azul y olas */
+#champ[data-st="1"] .card,#freeScr[data-st="1"] .card{background:radial-gradient(circle at 85% 0%,rgba(255,255,255,.18),transparent 40%),repeating-radial-gradient(circle at 50% 140%,transparent 0 18px,rgba(95,184,255,.08) 18px 21px),linear-gradient(180deg,rgba(20,70,160,.86),rgba(8,30,80,.92));box-shadow:inset 0 0 0 2px #8fd0ff,0 0 40px rgba(90,180,255,.35)}
+#champ[data-st="1"] .card::before,#freeScr[data-st="1"] .card::before{background:repeating-linear-gradient(-45deg,#ffffff 0 14px,#2f8cff 14px 28px)!important}
+#champ[data-st="1"] #stageTitle,#freeScr[data-st="1"] #freeTitle{color:#ffffff;text-shadow:0 0 18px rgba(120,200,255,.8),0 4px 0 #ff4a3d}
+#champ[data-st="1"] .stage,#freeScr[data-st="1"] .stage{color:#cfeaff}
+#champ[data-st="1"] .ladder li,#freeScr[data-st="1"] .ladder li{background:linear-gradient(160deg,#1f4a96,#11285a);box-shadow:inset 0 0 0 1px #5a8fd8}
+#champ[data-st="1"]::before,#freeScr[data-st="1"]::before{background:conic-gradient(from 200deg at 100% 0%,transparent 0 8deg,rgba(255,255,240,.16) 8deg 14deg,transparent 14deg 22deg,rgba(255,255,240,.12) 22deg 27deg,transparent 27deg);animation:heat 5s ease-in-out infinite alternate}
+#champ[data-st="1"]::after,#freeScr[data-st="1"]::after{top:auto;height:18vh;background:repeating-radial-gradient(ellipse at 50% 160%,transparent 0 26px,rgba(190,230,255,.18) 26px 30px);animation:champWave 6s ease-in-out infinite alternate}
+@keyframes champWave{to{transform:translateX(-4vw)}}
+/* Nacional: Arena Capital al atardecer */
+#champ[data-st="2"] .card,#freeScr[data-st="2"] .card{background:radial-gradient(circle at 50% 120%,rgba(255,140,80,.35),transparent 55%),linear-gradient(180deg,rgba(60,26,96,.88),rgba(28,12,46,.93));box-shadow:inset 0 0 0 2px #b98aff,0 0 40px rgba(255,140,90,.3)}
+#champ[data-st="2"] .card::before,#freeScr[data-st="2"] .card::before{background:repeating-linear-gradient(-45deg,#ff8a5c 0 14px,#3a1a5a 14px 28px)!important}
+#champ[data-st="2"] #stageTitle,#freeScr[data-st="2"] #freeTitle{color:#ffc27a;text-shadow:0 0 20px rgba(255,140,90,.8),0 4px 0 #5a2a8a}
+#champ[data-st="2"] .stage,#freeScr[data-st="2"] .stage{color:#ffc8a8}
+#champ[data-st="2"] .ladder li,#freeScr[data-st="2"] .ladder li{background:linear-gradient(160deg,#4a2a72,#24123a);box-shadow:inset 0 0 0 1px #8a5ab8}
+#champ[data-st="2"]::before,#freeScr[data-st="2"]::before{background:linear-gradient(0deg,rgba(255,130,70,.3),transparent 45%),radial-gradient(ellipse at 80% 100%,rgba(255,200,120,.25),transparent 50%)}
+/* Mundial: noche de gala, oro y focos */
+#champ[data-st="3"] .card,#freeScr[data-st="3"] .card{background:radial-gradient(circle at 50% -10%,rgba(255,201,63,.22),transparent 45%),linear-gradient(180deg,rgba(10,18,52,.9),rgba(4,6,22,.95));box-shadow:inset 0 0 0 2px #ffc93f,inset 0 0 0 5px rgba(255,201,63,.25),0 0 50px rgba(255,201,63,.3)}
+#champ[data-st="3"] .card::before,#freeScr[data-st="3"] .card::before{background:repeating-linear-gradient(-45deg,#ffc93f 0 14px,#0a0c18 14px 28px)!important}
+#champ[data-st="3"] #stageTitle,#freeScr[data-st="3"] #freeTitle{background:linear-gradient(180deg,#fffbe0,#ffd23f 45%,#c98a10 55%,#ffe58a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 0 #5a3a00) drop-shadow(0 0 14px rgba(255,201,63,.6))}
+#champ[data-st="3"] .stage,#freeScr[data-st="3"] .stage{color:#ffe08a}
+#champ[data-st="3"] .ladder li,#freeScr[data-st="3"] .ladder li{background:linear-gradient(160deg,#18224e,#0a1028);box-shadow:inset 0 0 0 1px #8a7030}
+#champ[data-st="3"] .ladder li.next,#freeScr[data-st="3"] .ladder li.next{box-shadow:0 0 0 2px #ffc93f,0 0 18px rgba(255,201,63,.5)}
+#champ[data-st="3"]::before,#freeScr[data-st="3"]::before{background:conic-gradient(from 160deg at 15% 110%,transparent 0 10deg,rgba(255,240,190,.14) 10deg 16deg,transparent 16deg),conic-gradient(from 170deg at 85% 110%,transparent 0 14deg,rgba(255,240,190,.14) 14deg 20deg,transparent 20deg);animation:champBeam 7s ease-in-out infinite alternate}
+@keyframes champBeam{to{transform:skewX(8deg);opacity:.6}}
+#champ[data-st="3"]::after,#freeScr[data-st="3"]::after{background:radial-gradient(1.5px 1.5px at 10% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 6%,#fff,transparent),radial-gradient(2px 2px at 52% 15%,#ffe08a,transparent),radial-gradient(1.5px 1.5px at 70% 8%,#fff,transparent),radial-gradient(2px 2px at 88% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 94% 4%,#ffe08a,transparent);animation:spBlink 2.2s steps(2) infinite}
 /* ===== menú de mazmorra temático ===== */
 #dungeonScr{background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(0,0,0,.65) 100%)}
 #dungeonScr .card{background:linear-gradient(180deg,rgba(20,14,12,.72),rgba(12,9,8,.82));backdrop-filter:blur(2px)}
@@ -686,6 +767,18 @@ body.tutoLock #optBtn,body.tutoLock #backBtn,body.tutoLock #toTitleBtn,body.tuto
 body.tutoForce #start .mCard,body.tutoForce #start #menuShopBtn,body.tutoForce #start #menuStoreBtn{pointer-events:none;filter:brightness(.35) saturate(.3)}
 body.tutoForce #start #freeBtn{pointer-events:auto;filter:none;outline:4px solid #ffd23f;outline-offset:4px;box-shadow:0 0 40px rgba(255,210,63,.6)}
 body.tutoForce #start #freeBtn .mIco{animation:tutoPulse .9s ease-in-out infinite}
+body.tutoForce #start #freeBtn{animation:tutoCardBlink .9s ease-in-out infinite;opacity:1}
+@keyframes tutoCardBlink{0%,100%{outline-color:rgba(255,210,63,.12);box-shadow:0 0 0 rgba(255,210,63,0)}50%{outline-color:#fff2a8;box-shadow:0 0 50px rgba(255,210,63,.95),inset 0 0 0 4px #ffd23f,inset 0 0 34px rgba(255,210,63,.65)}}
+/* taller del tutorial: lo que falta por montar parpadea */
+body.tutoTaller .tBlink{animation:tBorder .9s ease-in-out infinite}
+@keyframes tBorder{0%,100%{box-shadow:inset 0 0 0 2px rgba(95,244,255,.15)}50%{box-shadow:inset 0 0 0 3px #eaffff,inset 0 0 16px 3px #5ff4ff}}
+/* botón LISTO del tutorial: abajo en el centro, sin tener que bajar en el panel */
+body.tutoTaller .dragHint{display:none}
+body.tutoTaller #fightBtn{position:fixed;left:50%;bottom:clamp(10px,3vh,28px);transform:translateX(-50%);z-index:45;width:auto;min-width:min(260px,40vw);margin:0}
+/* en la tienda, TUERKO está en el centro: el bocadillo va centrado abajo */
+#tuto.inStore[data-pos="bottom"] #tutoBox{left:50%;right:auto;width:min(760px,86vw);box-sizing:border-box;transform:translateX(-50%)}
+#tuto.inStore[data-pos="bottom"] #tutoBox.pop{animation:tutoPopC .25s cubic-bezier(.2,1.5,.4,1)}
+@keyframes tutoPopC{from{opacity:0;transform:translateX(-50%) translateY(10px) scale(.97)}}
 @keyframes tutoPulse{50%{transform:scale(1.06)}}
 body.tutoTaller #toStoreBtn,body.tutoTaller #shopBackBtn,body.tutoTaller .paintTab,body.tutoTaller #opts .acts .sec{display:none!important}
 body.tutoTaller #fightBtn:disabled{filter:grayscale(.8) brightness(.7);cursor:not-allowed}
@@ -747,7 +840,8 @@ body.noCursor,body.noCursor *{cursor:none!important}
 <canvas id="tutoCv"></canvas>
 
 <div id="speed"></div>
-<div id="vs"><div class="b b1">VOLTA</div><div class="b b2">BRASA</div><div class="v">VS</div><div id="vsLine"></div></div>
+<div id="vs"><div class="b b1"><span class="nm">VOLTA</span><div class="ptw"><img class="pt" alt=""></div></div><div class="b b2"><div class="ptw"><img class="pt" alt=""></div><span class="nm">BRASA</span></div><div class="v">VS</div><div id="vsLine"></div></div>
+<div id="cd" aria-live="polite"></div>
 <div id="touch">
   <div id="stick"><div id="knob"></div></div>
   <button class="tb" id="tShot">DISPARO</button>
@@ -781,6 +875,17 @@ body.noCursor,body.noCursor *{cursor:none!important}
   </div>
   <p class="mLock" id="mDunLock">🔒 Gana el Torneo Clandestino para descubrir un nuevo modo.</p>
   <div class="mFoot"><button class="link" id="debugBtn">Modo debug</button></div>
+</div>
+<div class="screen" id="freeScr" hidden>
+  <div class="card wide">
+    <p class="stage">Entrenamiento · sin riesgos y sin ganar tuercas</p>
+    <h1 id="freeTitle">COMBATE LIBRE</h1>
+    <div class="freeRow"><span>Escenario</span><div class="tabs" id="freeStage"></div></div>
+    <div class="freeRow"><span>Dificultad del rival</span><div class="tabs" id="freeDiff"></div></div>
+    <p class="note" id="freeNote"></p>
+    <div class="btns"><button class="go" id="freeGo">¡COMBATE!</button><button class="go alt" id="freeShopBtn">TALLER</button><button class="go alt" id="freeStoreBtn">TIENDA</button></div>
+    <button class="linkbtn back" id="freeBackBtn">Volver</button>
+  </div>
 </div>
 <div class="screen" id="champ" hidden>
   <div class="card wide">
@@ -3739,7 +3844,7 @@ const smokeGeo = null;
 const smokeMat = {clone: () => new THREE.SpriteMaterial({map:smokeTexs[Math.random()*3|0], color:new THREE.Color().setHSL(.66, .04, .36 + Math.random()*.16), transparent:true, opacity:0, depthWrite:false, rotation:Math.random()*Math.PI*2})};
 
 function reset(){
-  lockOn = false;
+  lockOn = false; if (typeof stopCountdown === 'function') stopCountdown();
   dungeon.mobs?.forEach(m => { scene.remove(m.b.group); disposeGroup(m.b.group); killMarker(m); }); edgeArrows.forEach(e => e.style.display = 'none'); crowdK = ghostK = 0;
   dungeon = {on:false, mobs:[]}; $('dunHud').hidden = true; $('en').style.visibility = ''; $('fade').style.opacity = 0;
   if (P) P.face = 0;
@@ -3757,7 +3862,7 @@ function reset(){
   for (const id in E.parts){ const q = E.parts[id]; q.max = q.hp = Math.round(q.max*rival.ai.hp); }
   $('en').querySelector('h2').textContent = rival.name;
   $('en').querySelector('h2').style.background = rival.css; $('en').style.borderColor = rival.css;
-  document.querySelector('#vs .b2').textContent = rival.name;
+  document.querySelector('#vs .b2 .nm').textContent = rival.name;
   document.querySelector('#vs .b2').style.background = rival.css;
   buildBars(); updBars();
 }
@@ -4320,7 +4425,7 @@ function impact(pos, victim, attacker, res, power, color=0xffe14a){
 }
 
 function tryPunch(f){
-  if (f.ko || f.stun>0 || f.punchCd>0 || f.guard || f.specT>0 || f.charmT>0 || !alive(f,'armR')) return;
+  if (cdLock || f.ko || f.stun>0 || f.punchCd>0 || f.guard || f.specT>0 || f.charmT>0 || !alive(f,'armR')) return;
   if (f.isPlayer) tutoEv('punch');
   f.punchCd = f.st.punch.cd * (f.rageT > 0 ? .45 : 1); f.punchT = 0; f.punchHit = false;
   sfx.swing();
@@ -4385,7 +4490,7 @@ function shotMesh(color, sz, kind='cannon'){
 function aimBolt(m, vel){ m.lookAt(m.position.clone().add(vel)); }
 function disposeBolt(m){ const sh = m.userData.shadow; if (sh){ scene.remove(sh); sh.material.dispose(); } scene.remove(m); m.traverse(o => o.material && o.material !== outlineMat && o.material.dispose()); }
 function tryShot(f){
-  if (f.ko || f.stun>0 || f.shotCd>0 || f.guard || f.specT>0 || f.charmT>0 || !alive(f,'armL') || f.noShot) return;
+  if (cdLock || f.ko || f.stun>0 || f.shotCd>0 || f.guard || f.specT>0 || f.charmT>0 || !alive(f,'armL') || f.noShot) return;
   if (f.isPlayer) tutoEv('shot');
   const S = f.st.shot, sz = S.size, color = f.isPlayer ? 0x5ff4ff : 0xff4a2a, kind = f.lo?.armL?.type || 'cannon';
   f.shotCd = S.cd; f.recoil = 1;
@@ -4427,7 +4532,7 @@ function beamFx(a, b, color, life, w){
   fx.push({m:g, t:0, life, s0:1, s1:1, rot:0, spin:0, beam:true});
 }
 function tryDash(f, dir){
-  if (f.ko || f.stun>0 || f.dashCd>0 || f.specT>0 || f.charmT>0 || f.noDash) return;
+  if (cdLock || f.ko || f.stun>0 || f.dashCd>0 || f.specT>0 || f.charmT>0 || f.noDash) return;
   if (f.isPlayer) tutoEv('dash');
   const legsOk = alive(f,'legs');
   f.guard = false;
@@ -4439,7 +4544,7 @@ function tryDash(f, dir){
 }
 // ---------- Ataques especiales (según la cabeza) ----------
 function trySpecial(f){
-  if (f.ko || f.stun>0 || f.chg < 100 || f.specT>0 || f.charmT>0 || !headOk(f) || f.noSpecial) return;
+  if (cdLock || f.ko || f.stun>0 || f.chg < 100 || f.specT>0 || f.charmT>0 || !headOk(f) || f.noSpecial) return;
   if (f.isPlayer) tutoEv('special');
   const other = f===P ? E : P, k = f.st.spow, kind = f.st.special;
   f.chg = 0; f.guard = false;
@@ -4616,8 +4721,11 @@ renderer.domElement.addEventListener('mousedown', e => {
   if (performance.now() - lastTouchT < 900) return;   // toque convertido en clic: no golpea
   if (mode === 'fight' && !ptrLocked && !optOpen){ try { renderer.domElement.requestPointerLock?.(); } catch(err){} }
   if (!running) return;
-  if (e.button===0) tryPunch(P); if (e.button===2) tryShot(P);
+  if (e.button===0) tryPunch(P); if (e.button===2){ mouseShot = true; tryShot(P); }
 });
+let mouseShot = false, touchShot = false;   // disparo mantenido: sigue disparando al recargar
+addEventListener('mouseup', e => { if (e.button === 2) mouseShot = false; });
+addEventListener('blur', () => { mouseShot = touchShot = false; });
 renderer.domElement.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('pointerlockchange', () => { ptrLocked = document.pointerLockElement === renderer.domElement; });
 const freeLook = () => { try { document.pointerLockElement && document.exitPointerLock(); } catch(err){} };
@@ -4716,7 +4824,8 @@ function moveStick(e){
   stick.x = x; stick.y = y; $('knob').style.transform = `translate(${x*40}px,${y*40}px)`;
 }
 $('tPunch').addEventListener('pointerdown', e => { e.preventDefault(); running && tryPunch(P); });
-$('tShot').addEventListener('pointerdown', e => { e.preventDefault(); running && tryShot(P); });
+$('tShot').addEventListener('pointerdown', e => { e.preventDefault(); touchShot = true; running && tryShot(P); });
+for (const ev of ['pointerup','pointercancel','pointerleave']) $('tShot').addEventListener(ev, () => touchShot = false);
 $('tDash').addEventListener('pointerdown', e => { e.preventDefault(); running && tryDash(P, moveDir()); });
 
 // dirección relativa a la cámara (adelante = hacia el rival)
@@ -4780,7 +4889,7 @@ function aiUpdate(dt){
   }
   if (!threat) a.reacted = false;
   if (a.guardT > 0){ a.guardT -= dt; }
-  E.guard = a.guardT > 0 && E.sta > 8 && E.stun <= 0 && E.punchT < 0 && !E.ko && E.specT <= 0;
+  E.guard = !cdLock && a.guardT > 0 && E.sta > 8 && E.stun <= 0 && E.punchT < 0 && !E.ko && E.specT <= 0;
   if (E.guard) return dir.normalize();
 
   // ataque especial cuando la sobrecarga está llena
@@ -6059,7 +6168,8 @@ function enterRoom(i){
     playMusic('boss');
     const vs = $('vs'); vs.className = 'on';
     const bn = MOBS[DUNGEON.boss].name, bc = DUNGEON.boss === 'boss2' ? '#2f7a2a' : '#a8322a';
-    document.querySelector('#vs .b2').textContent = bn; document.querySelector('#vs .b2').style.background = bc;
+    document.querySelector('#vs .b1 .nm').textContent = 'VOLTA'; setVsPortraits(robotPortrait(P.r.group, true), mobThumb(DUNGEON.boss));
+    document.querySelector('#vs .b2 .nm').textContent = bn; document.querySelector('#vs .b2').style.background = bc;
     $('vsLine').innerHTML = `<b style="color:${DUNGEON.boss === 'boss2' ? '#7aff3a' : '#ff5a4a'}">${bn}</b>`; $('vsLine').append(DUNGEON.bossLine);
     beep(110,.5,'sawtooth',.07,60); setTimeout(() => thud(1.6), 420);
     setTimeout(() => { vs.className = 'on out'; }, 3000);
@@ -6215,6 +6325,10 @@ function frame(now){
     if ($('dungeonScr').hidden) dunShowcase(false);
     else { const W = innerWidth, H = innerHeight; if (W > 900) camera.setViewOffset(W, H, -W*.2, 0, W, H); else if (camera.view && camera.view.enabled) camera.clearViewOffset(); stepShowcase(dt); renderer.render(scene, camera); return; }
   }
+  if (champView){
+    if ($(champView.scr).hidden || mode !== 'menu') champViewOff();
+    else { const W = innerWidth, H = innerHeight; if (W > 900) camera.setViewOffset(W, H, -W*.2, 0, W, H); else if (camera.view && camera.view.enabled) camera.clearViewOffset(); stepChampView(dt); renderer.render(scene, camera); return; }
+  }
   if (tuto.scene === 'store' && store3.scene){ if (camera.view && camera.view.enabled) camera.clearViewOffset(); stepStore(dt); return; }
   if (!$('store').hidden && store3.scene){ if (camera.view && camera.view.enabled) camera.clearViewOffset(); stepStore(dt); return; }
   if (mode === 'shop' && P){
@@ -6253,7 +6367,8 @@ function frame(now){
   }
   if (slow > 0){ slow -= dt; dt *= .3; }
   if (P && running){
-    { const wasG = P.guard; P.guard = !P.noGuard && (held('guard') || touchGuard) && P.sta > 8 && P.stun <= 0 && P.punchT < 0 && !P.ko && P.specT <= 0; if (P.guard && !wasG) tutoEv('guard'); }
+    if ((held('shot') || mouseShot || touchShot) && P.shotCd <= 0) tryShot(P);   // mantener pulsado = disparo automático
+    { const wasG = P.guard; P.guard = !cdLock && !P.noGuard && (held('guard') || touchGuard) && P.sta > 8 && P.stun <= 0 && P.punchT < 0 && !P.ko && P.specT <= 0; if (P.guard && !wasG) tutoEv('guard'); }
     if (dungeon.on){ P.tgt = 0; dungeonStep(dt, true); stepFighter(P, moveDir(), dt); }
     else {
       if (P.tgt != null && E && !canTgt(E, TGT[P.tgt])) cycleTgt(1);
@@ -6510,7 +6625,8 @@ function itemChips(x){
 }
 const infoOpen = new Set();
 function renderShop(){
-  $('tabs').innerHTML = SLOTS.map(sl => `<button data-tab="${sl.id}" aria-pressed="${sl.id===tab}">${sl.name} (${save.inv.filter(x => x.slot===sl.id && !x.sk).length})</button>`).join('')
+  const blinkSl = id => document.body.classList.contains('tutoTaller') && tuto.guide && !!itemBy(save.equip[id])?.sk;   // tutorial: clase aún sin montar
+  $('tabs').innerHTML = SLOTS.map(sl => `<button data-tab="${sl.id}" aria-pressed="${sl.id===tab}"${blinkSl(sl.id) ? ' class="tBlink"' : ''}>${sl.name} (${save.inv.filter(x => x.slot===sl.id && !x.sk).length})</button>`).join('')
     + `<button class="paintTab" data-tab="paint" aria-pressed="${tab==='paint'}">Pintura</button>`;
   if (tab === 'paint') renderPaint(); else {
   const eq = save.equip[tab];
@@ -6522,8 +6638,8 @@ function renderShop(){
       <button class="infoBtn" data-act="info" data-uid="${x.uid}" aria-expanded="${op}" aria-label="Información de ${pp.name}">i</button>
       <div class="invInfo"${op ? '' : ' hidden'}><small>${pp.desc}</small><small>Estado: ${condName(x)}</small><div class="wear"><i style="width:${Math.max(4,(1-rustOf(x))*100)}%"></i></div>
       <div class="ch">${itemChips(x)}</div></div>
-      <div class="acts">${on ? '<span class="tag">Montada</span>' : `<button data-act="equip" data-uid="${x.uid}">Montar</button>`}
-      <button class="sec" data-act="up" data-uid="${x.uid}" ${max || save.nuts < cost ? 'disabled' : ''}>${max ? 'Nivel máximo' : `Mejorar · ${cost} tuercas`}</button>
+      <div class="acts">${on ? '<span class="tag">Montada</span>' : `<button data-act="equip" data-uid="${x.uid}"${blinkSl(x.slot) ? ' class="tBlink"' : ''}>Montar</button>`}
+      <span class="upGrp"><button class="sec" data-act="up" data-uid="${x.uid}" ${max || save.nuts < cost ? 'disabled' : ''}>${max ? 'Nivel máximo' : `Mejorar · ${cost} tuercas`}</button>${max ? '' : `<button class="sec gearBtn" data-act="uppv" data-uid="${x.uid}" aria-pressed="${upPv === x.uid}" aria-label="Ver cuánto mejora" title="Ver cuánto mejora"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.3 1.5h3.4l.5 2.6a8 8 0 0 1 2 .9l2.2-1.5 2.4 2.4-1.5 2.2c.4.6.7 1.3.9 2l2.6.5v3.4l-2.6.5a8 8 0 0 1-.9 2l1.5 2.2-2.4 2.4-2.2-1.5c-.6.4-1.3.7-2 .9l-.5 2.6h-3.4l-.5-2.6a8 8 0 0 1-2-.9l-2.2 1.5-2.4-2.4 1.5-2.2a8 8 0 0 1-.9-2l-2.6-.5v-3.4l2.6-.5c.2-.7.5-1.4.9-2L3.2 5.9l2.4-2.4 2.2 1.5c.6-.4 1.3-.7 2-.9zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></button>`}</span>
       ${on ? '' : `<button class="sec" data-act="sell" data-uid="${x.uid}">Vender · ${sellPrice(x)}</button>`}</div></div></div>`;
   }).join('');
   fillThumbs($('opts'), k => itemBy(+k));
@@ -6532,7 +6648,7 @@ function renderShop(){
   updNuts();
 }
 // barras de "Tu robot": con una pieza señalada, muestran en verde lo que gana y en rojo lo que pierde
-let pvUid = null;
+let pvUid = null, upPv = null;   // upPv: pieza cuya mejora se está viendo (botón del engranaje)
 function sumRows(lo){
   const st = stats(lo), tot = st.hp.core+st.hp.head+st.hp.armR+st.hp.armL+st.hp.legs;
   return [
@@ -6546,9 +6662,13 @@ function sumRows(lo){
 function renderSum(){
   if (!$('sum')) return;
   const lo = equippedLo(), rows = sumRows(lo);
-  const it2 = pvUid != null ? itemBy(pvUid) : null;
-  const prv = it2 && save.equip[it2.slot] !== it2.uid ? sumRows({...lo, [it2.slot]:it2}) : null;
-  $('sum').innerHTML = (prv ? `<p class="pvHead">Si montas: <b>${getPart(it2.slot, it2.type).name}</b></p>` : '') + rows.map(([n,v,max,fmt], i) => {
+  const iu = upPv != null ? itemBy(upPv) : null;
+  if (iu && iu.lvl >= MAXLVL) upPv = null;
+  const it2 = upPv != null ? null : pvUid != null ? itemBy(pvUid) : null;
+  const prv = upPv != null ? sumRows({...lo, [iu.slot]:{...iu, lvl:iu.lvl + 1}}) : it2 && save.equip[it2.slot] !== it2.uid ? sumRows({...lo, [it2.slot]:it2}) : null;
+  const head = upPv != null ? `<p class="pvHead">⚙ Si mejoras <b>${getPart(iu.slot, iu.type).name}</b> a ${'★'.repeat(iu.lvl + 1) + '☆'.repeat(MAXLVL - iu.lvl - 1)}${save.equip[iu.slot] !== iu.uid ? ' (y la montas)' : ''}</p>`
+    : prv ? `<p class="pvHead">Si montas: <b>${getPart(it2.slot, it2.type).name}</b></p>` : '';
+  $('sum').innerHTML = head + rows.map(([n,v,max,fmt], i) => {
     const v1 = prv ? prv[i][1] : v, a = pct(Math.min(v, v1), max), b = pct(Math.max(v, v1), max), d = v1 - v;
     const seg = Math.abs(d) < .05 ? '' : `<em class="${d > 0 ? 'up' : 'dn'}" style="left:${a}%;width:${b - a}%"></em>`;
     const txt = Math.abs(d) < .05 ? fmt(v) : `${fmt(v)} <span class="${d > 0 ? 'up' : 'dn'}">→ ${fmt(v1)}</span>`;
@@ -6560,7 +6680,7 @@ function setPv(uid){ if (pvUid === uid) return; pvUid = uid; document.querySelec
 $('opts').addEventListener('mouseover', e => { if (document.body.classList.contains('touch')) return; const c = e.target.closest('[data-pv]'); if (c) setPv(+c.dataset.pv); });
 $('opts').addEventListener('mouseleave', () => { if (!document.body.classList.contains('touch')) setPv(null); });
 $('opts').addEventListener('click', e => { if (e.target.closest('button')) return; const c = e.target.closest('[data-pv]'); if (c) setPv(pvUid === +c.dataset.pv ? null : +c.dataset.pv); });
-$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b){ tab = b.dataset.tab; pvUid = null; renderShop(); } });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b){ tab = b.dataset.tab; pvUid = null; upPv = null; renderShop(); } });
 // Pestaña de pintura: color principal y de detalles para todo el robot o para cada pieza
 function renderPaint(){
   const tgts = [{id:'all', name:'Todo el robot'}, ...SLOTS];
@@ -6609,6 +6729,12 @@ $('opts').addEventListener('click', e => {
   const x = itemBy(+b.dataset.uid); if (!x) return;
   initAudio();
   const act = b.dataset.act;
+  if (act === 'uppv'){
+    upPv = upPv === x.uid ? null : x.uid; sfx.click?.();
+    document.querySelectorAll('#opts .gearBtn').forEach(g => g.setAttribute('aria-pressed', +g.dataset.uid === upPv));
+    renderSum(); return;
+  }
+  if (act === 'up' && upPv === x.uid && x.lvl + 1 >= MAXLVL) upPv = null;
   if (act === 'equip'){ save.equip[x.slot] = x.uid; beep(440,.06,'square',.05,300); tutoEv('equip'); }
   else if (act === 'up'){
     const c = upCost(x); if (save.nuts < c || x.lvl >= MAXLVL) return;
@@ -6974,7 +7100,7 @@ function stepStore(dt){
   renderer.render(S, cam);
 }
 // ---------- Modo historia ----------
-function hideScreens(){ document.body.classList.remove('titleOn'); if (mode === 'title') mode = 'menu'; try { title.menu = false; } catch(e){} for (const id of ['title','start','end','shop','champ','store','debug','dungeonScr']) $(id).hidden = true; debugOpen = false; }
+function hideScreens(){ document.body.classList.remove('titleOn'); if (mode === 'title') mode = 'menu'; try { title.menu = false; } catch(e){} for (const id of ['title','start','end','shop','champ','store','debug','dungeonScr','freeScr']) $(id).hidden = true; debugOpen = false; }
 function openChamp(){
   initAudio();
   gameMode = 'champ'; mode = 'menu'; running = false;
@@ -6982,6 +7108,8 @@ function openChamp(){
   $('hud').style.visibility = 'hidden'; $('touch').style.visibility = 'hidden';
   const st = curStage(), S = STAGES[st];
   applyTheme(S.theme);
+  $('champ').dataset.st = save.champion ? 3 : st;
+  champViewOn();
   $('stagePlace').textContent = save.champion ? 'Campeón mundial' : `Etapa ${st+1} de ${STAGES.length} · ${S.place}`;
   $('stageTitle').textContent = save.champion ? '¡CAMPEÓN!' : S.name.toUpperCase();
   $('champText').textContent = save.champion
@@ -6995,6 +7123,74 @@ function openChamp(){
   $('nextBtn').textContent = save.champion ? 'REVANCHA FINAL' : '¡COMBATE!';
   updNuts(); $('nextBtn').focus({preventScroll:true});
 }
+
+
+// ---------- Combate libre: menú previo (escenario, dificultad, taller y tienda) ----------
+const FREE_DIFF = [
+  {name:'Fácil', w:[.85,.15,0,0], lvl:[0,1], note:'Piezas comunes y un rival que pega flojo. Ideal para probar piezas.', ai:{punch:2.2, shot:.5, dodge:.12, guard:.1, spec:.35, hp:.75, dmg:.55}},
+  {name:'Normal', w:[.45,.42,.12,.01], lvl:[0,2], note:'Un rival equilibrado, como los del campeonato.', ai:{punch:3, shot:.8, dodge:.3, guard:.25, spec:.7, hp:1, dmg:.8}},
+  {name:'Difícil', w:[.1,.4,.42,.08], lvl:[2,4], note:'Piezas raras y épicas. Esquiva, se cubre y castiga tus fallos.', ai:{punch:3.6, shot:1, dodge:.45, guard:.4, spec:.9, hp:1.25, dmg:1}},
+  {name:'Extremo', w:[0,.08,.47,.45], lvl:[4,5], note:'Piezas épicas y legendarias al máximo. Solo para campeones.', ai:{punch:4.2, shot:1.2, dodge:.6, guard:.5, spec:1.1, hp:1.5, dmg:1.2}},
+];
+let freeCfg = {st:0, d:1, lo:null};
+try { const c = JSON.parse(localStorage.getItem('mc_free') || 'null'); if (c){ freeCfg.st = Math.max(0, Math.min(3, c.st|0)); freeCfg.d = Math.max(0, Math.min(3, c.d|0)); } } catch(e){}
+const saveFree = () => { try { localStorage.setItem('mc_free', JSON.stringify({st:freeCfg.st, d:freeCfg.d})); } catch(e){} };
+function freeLo(){
+  const D = FREE_DIFF[freeCfg.d];
+  return Object.fromEntries(SLOTS.map(sl => { const rar = rollRarity(D.w); return [sl.id, it(pickType(sl.id, rar).id, rar, D.lvl[0] + (Math.random()*(D.lvl[1]-D.lvl[0]+1)|0))]; }));
+}
+function freeRival(){ const D = FREE_DIFF[freeCfg.d]; return {...FREE_RIVAL, ai:{...FREE_RIVAL.ai, ...D.ai}, stage:Math.min(freeCfg.st, curStage())}; }
+function renderFree(){
+  const top = curStage(); freeCfg.st = Math.min(freeCfg.st, top);
+  $('freeStage').innerHTML = STAGES.map((S, i) => `<button data-fst="${i}" aria-pressed="${i === freeCfg.st}"${i > top ? ' disabled title="Llega a esta etapa en el campeonato"' : ''}>${i > top ? '🔒 ' : ''}${S.place}</button>`).join('');
+  $('freeDiff').innerHTML = FREE_DIFF.map((D, i) => `<button data-fd="${i}" aria-pressed="${i === freeCfg.d}">${D.name}</button>`).join('');
+  $('freeNote').textContent = FREE_DIFF[freeCfg.d].note + (top < 3 ? ' Más escenarios al avanzar en el campeonato.' : '');
+  $('freeScr').dataset.st = freeCfg.st;
+}
+function freePreview(){
+  freeCfg.lo = freeLo();
+  applyTheme(STAGES[freeCfg.st].theme);
+  showView('freeScr', freeRival(), freeCfg.lo);
+}
+function openFree(){
+  initAudio();
+  gameMode = 'free'; mode = 'menu'; running = false; debugLo = null; dbgRival = null;
+  hideScreens(); $('freeScr').hidden = false;
+  $('hud').style.visibility = 'hidden'; $('touch').style.visibility = 'hidden';
+  renderFree(); freePreview(); playMusic?.('menu');
+  $('freeGo').focus({preventScroll:true});
+}
+$('freeStage').addEventListener('click', e => { const b = e.target.closest('[data-fst]'); if (!b || b.disabled) return; sfx.click?.(); freeCfg.st = +b.dataset.fst; saveFree(); renderFree(); freePreview(); });
+$('freeDiff').addEventListener('click', e => { const b = e.target.closest('[data-fd]'); if (!b) return; sfx.click?.(); freeCfg.d = +b.dataset.fd; saveFree(); renderFree(); freePreview(); });
+$('freeGo').addEventListener('click', () => { gameMode = 'free'; debugLo = null; dbgRival = null; start(); });
+$('freeShopBtn').addEventListener('click', () => { sfx.click?.(); shopFrom = 'free'; openShop(); });
+$('freeStoreBtn').addEventListener('click', () => { sfx.click?.(); storeFrom = 'free'; openStore(); });
+$('freeBackBtn').addEventListener('click', () => { sfx.click?.(); openModes(); });
+let shopFrom = null;
+// escaparate del campeonato: el ring de la etapa con tu próximo rival en el centro
+let champView = null;
+function champViewOn(){ showView('champ', champRival(), champRival().lo); }
+function showView(scr, rv, lo){
+  rival = rv; enemyLo = lo; dbgRival = null; reset();
+  P.r.group.visible = false;
+  E.r.group.position.set(0, 0, 0);
+  champView = {t:0, scr};
+}
+function champViewOff(){
+  champView = null;
+  if (P) P.r.group.visible = true;
+  if (E) E.r.group.position.copy(E.pos);
+  if (camera.view && camera.view.enabled) camera.clearViewOffset();
+}
+function stepChampView(dt){
+  const c = champView; c.t += dt; const t = c.t, a = .5 + Math.sin(t*.12)*.6, Rr = 6.4;
+  camera.position.set(Math.sin(a)*Rr, 2.4 + Math.sin(t*.3)*.25, Math.cos(a)*Rr);
+  camera.lookAt(0, 1.35, 0);
+  if (camera.fov !== 50){ camera.fov = 50; camera.updateProjectionMatrix(); }
+  const g = E.r.group; g.rotation.y = a + Math.sin(t*.7)*.12;
+  if (E.r.hover) g.position.y = .08 + Math.sin(t*2)*.06;
+  sky.position.copy(camera.position);
+}
 function champRival(){ return RIVALS[Math.min(save.beaten, RIVALS.length-1)]; }
 function openShop(){
   initAudio();
@@ -7003,6 +7199,84 @@ function openShop(){
   $('hud').style.visibility = 'hidden'; $('touch').style.visibility = 'hidden';
   reset(); renderShop();
 }
+
+// retrato (cara y pecho) de un robot para la presentación del combate
+function robotPortrait(g, faceRight){
+  try {
+    if (!thumbR){ thumbR = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true}); thumbR.setPixelRatio(1); thumbR.setSize(192,192); }
+    const par = g.parent, pos = g.position.clone(), rot = g.rotation.clone(), vis = g.visible;
+    thumbR.setSize(320, 320);
+    thumbScene.add(g); g.position.set(0,0,0); g.rotation.set(0, faceRight ? .6 : -.6, 0); g.visible = true; g.updateMatrixWorld(true);
+    const box = new THREE.Box3(); g.traverse(o => { if (o.isMesh && o.material !== outlineMat) box.expandByObject(o); });
+    const h = box.max.y - box.min.y, cx = (box.min.x + box.max.x)/2, cz = (box.min.z + box.max.z)/2;
+    const cy = box.max.y - h*.17, fr = h*.74, d = fr/2/Math.tan(15*Math.PI/180);
+    thumbCam.position.set(cx, cy, cz + d + .4); thumbCam.lookAt(cx, cy, cz);
+    thumbR.render(thumbScene, thumbCam);
+    const url = thumbR.domElement.toDataURL();
+    thumbScene.remove(g); if (par) par.add(g); g.position.copy(pos); g.rotation.copy(rot); g.visible = vis;
+    thumbR.setSize(192, 192);
+    return url;
+  } catch(e){ return ''; }
+}
+function setVsPortraits(a, b){ const im = document.querySelectorAll('#vs .pt'); im[0].src = a || ''; im[1].src = b || ''; }
+// números de la cuenta atrás: segmentos de chapa con bisel, remaches y ranuras
+const CD_SEGS = {a:[75,24,'h'], b:[128,74,'v'], c:[128,166,'v'], d:[75,216,'h'], e:[22,166,'v'], f:[22,74,'v'], g:[75,120,'h']};
+const CD_DIG = {3:'abgcd', 2:'abged', 1:'bc'};
+function cdSegPoly(cx, cy, L, o, T){
+  const h = L/2, t = T/2;
+  const P = o === 'h' ? [[-h,0],[-h+t,-t],[h-t,-t],[h,0],[h-t,t],[-h+t,t]] : [[0,-h],[t,-h+t],[t,h-t],[0,h],[-t,h-t],[-t,-h+t]];
+  return P.map(([x,y]) => `${(cx+x).toFixed(1)},${(cy+y).toFixed(1)}`).join(' ');
+}
+function metalDigit(n){
+  const acc = {3:'#ff8a2a', 2:'#ffd23f', 1:'#ff4a3d'}[n];
+  let segs = '';
+  [...CD_DIG[n]].forEach((k, i) => {
+    const [cx, cy, o] = CD_SEGS[k], L = o === 'h' ? 92 : 84, T = 26;
+    const ang = Math.random()*Math.PI*2, dx = Math.cos(ang)*160, dy = Math.sin(ang)*160 - 40, r = (Math.random()*90 - 45)|0;
+    const rv = o === 'h' ? [[cx - L/2 + 19, cy], [cx + L/2 - 19, cy]] : [[cx, cy - L/2 + 19], [cx, cy + L/2 - 19]];
+    const groove = o === 'h' ? `M${cx-L/2+30} ${cy-4}H${cx+L/2-30}M${cx-L/2+30} ${cy+4}H${cx+L/2-30}` : `M${cx-4} ${cy-L/2+30}V${cy+L/2-30}M${cx+4} ${cy-L/2+30}V${cy+L/2-30}`;
+    segs += `<g class="seg" style="--dx:${dx|0}px;--dy:${dy|0}px;--r:${r}deg;animation-delay:${i*45}ms">
+      <polygon points="${cdSegPoly(cx+3, cy+5, L, o, T)}" fill="#0a0818" opacity=".55"/>
+      <polygon points="${cdSegPoly(cx, cy, L, o, T)}" fill="url(#cdSteel)" stroke="#14102a" stroke-width="3.5" stroke-linejoin="round"/>
+      <polygon points="${cdSegPoly(cx, cy, L - 12, o, T - 11)}" fill="url(#cdFace)" stroke="rgba(255,255,255,.45)" stroke-width="1.4"/>
+      <path d="${groove}" stroke="#1a1f30" stroke-width="2" opacity=".55"/>
+      <path d="${o === 'h' ? `M${cx-L/2+30} ${cy-2.6}H${cx+L/2-30}` : `M${cx-2.6} ${cy-L/2+30}V${cy+L/2-30}`}" stroke="${acc}" stroke-width="2.2" opacity=".9"/>
+      ${rv.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="4.6" fill="url(#cdRivet)" stroke="#14102a" stroke-width="1.6"/><path d="M${x-2.4} ${y}H${x+2.4}" stroke="#2a3040" stroke-width="1.3"/>`).join('')}
+    </g>`;
+  });
+  return `<svg viewBox="0 0 150 240" aria-label="${n}">
+    <defs>
+      <linearGradient id="cdSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f8ff"/><stop offset=".35" stop-color="#aeb8cc"/><stop offset=".55" stop-color="#6d7890"/><stop offset=".8" stop-color="#9aa6bd"/><stop offset="1" stop-color="#3e4659"/></linearGradient>
+      <linearGradient id="cdFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe6f4"/><stop offset=".5" stop-color="#8f9ab0"/><stop offset="1" stop-color="#c4ccdc"/></linearGradient>
+      <radialGradient id="cdRivet" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9aa4b8"/><stop offset="1" stop-color="#3a4256"/></radialGradient>
+      <linearGradient id="cdBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3447"/><stop offset="1" stop-color="#11151f"/></linearGradient>
+      <pattern id="cdHaz" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="14" fill="${acc}"/><rect x="7" width="7" height="14" fill="#14102a"/></pattern>
+    </defs>
+    <g class="plate">
+      <polygon points="18,0 132,0 150,18 150,222 132,240 18,240 0,222 0,18" fill="url(#cdBack)" stroke="#14102a" stroke-width="4" opacity=".92"/>
+      <polygon points="20,4 130,4 146,20 146,220 130,236 20,236 4,220 4,20" fill="none" stroke="#56637e" stroke-width="2"/>
+      <rect x="30" y="6" width="90" height="7" fill="url(#cdHaz)"/><rect x="30" y="227" width="90" height="7" fill="url(#cdHaz)"/>
+      ${[[12,12],[138,12],[12,228],[138,228]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="4" fill="url(#cdRivet)" stroke="#14102a" stroke-width="1.4"/>`).join('')}
+      ${[...'abcdefg'].map(k => { const [cx, cy, o] = CD_SEGS[k]; return `<polygon points="${cdSegPoly(cx, cy, o === 'h' ? 92 : 84, o, 26)}" fill="#0b0e16" stroke="#1f2636" stroke-width="2"/>`; }).join('')}
+    </g>
+    ${segs}
+  </svg>`;
+}
+var cdLock = false, cdTok = 0;
+function runCountdown(done){
+  const tok = ++cdTok, el = $('cd'); cdLock = true;
+  const step = n => {
+    if (tok !== cdTok || mode !== 'fight'){ el.innerHTML = ''; return; }
+    if (n === 0){ el.innerHTML = ''; cdLock = false; done(); return; }
+    el.className = ''; el.style.setProperty('--cdGlow', {3:'rgba(255,138,42,.65)', 2:'rgba(255,210,63,.65)', 1:'rgba(255,74,61,.75)'}[n]);
+    el.innerHTML = metalDigit(n);
+    thud(.7); setTimeout(() => { if (tok === cdTok) { thud(.5); beep(n === 1 ? 440 : 330, .12, 'square', .05); } }, 260);
+    setTimeout(() => { if (tok === cdTok) el.className = 'out'; }, 780);
+    setTimeout(() => step(n - 1), 1000);
+  };
+  step(3);
+}
+function stopCountdown(){ cdTok++; cdLock = false; const el = $('cd'); if (el){ el.innerHTML = ''; el.className = ''; } }
 function start(){
   initAudio();
   hideScreens();
@@ -7010,8 +7284,8 @@ function start(){
   mode = 'fight';
   if (gameMode === 'champ'){ rival = champRival(); enemyLo = rival.lo; }
   else if (dbgRival){ rival = dbgRival; enemyLo = rival.lo; }
-  else { rival = FREE_RIVAL; enemyLo = randEnemyLo(curStage()); }
-  const stg = gameMode === 'champ' || dbgRival ? rival.stage : curStage();
+  else { rival = freeRival(); enemyLo = freeCfg.lo || freeLo(); }
+  const stg = gameMode === 'champ' || dbgRival ? rival.stage : Math.min(freeCfg.st, curStage());
   applyTheme(STAGES[stg].theme);
   playMusic(STAGES[stg].theme);
   reset();
@@ -7022,6 +7296,9 @@ function start(){
   lockOn = true; camYaw = Math.atan2(E.pos.x - P.pos.x, E.pos.z - P.pos.z); P.face = P.visFace = camYaw;
   running = false;
   const vs = $('vs'); vs.className = 'on';
+  stopCountdown();
+  document.querySelector('#vs .b1 .nm').textContent = debugLo === SK_LO ? 'CHATARRILLA' : 'VOLTA';
+  setVsPortraits(robotPortrait(P.r.group, true), robotPortrait(E.r.group, false));
   $('vsLine').innerHTML = rival.lines ? `<b style="color:${rival.css}">${rival.name}</b>` : '';
   if (rival.lines) $('vsLine').append(rival.lines.intro);
   beep(220,.3,'sawtooth',.05,200); setTimeout(()=>{ thud(1.2); }, 420);
@@ -7030,8 +7307,10 @@ function start(){
   setTimeout(() => {
     vs.className = '';
     if (mode !== 'fight') return;
-    say('¡COMBATE!', 1.1); beep(520,.15,'square',.06); setTimeout(()=>beep(780,.25,'square',.06),150);
+    const go = () => { say('¡COMBATE!', 1.1); beep(520,.15,'square',.06); setTimeout(()=>beep(780,.25,'square',.06),150); };
     running = true;
+    if (tuto.fight === 'practice') go();   // en la práctica del tutorial no hay cuenta atrás
+    else runCountdown(go);   // 3, 2, 1: puedes moverte pero no atacar
   }, vsT + 350);
 }
 $('startBtn').addEventListener('click', e => modeGo(e.currentTarget, () => { debugLo = null; dbgRival = null; openChamp(); }));
@@ -7088,8 +7367,8 @@ $('saveAct').addEventListener('click', () => {
   save = migrateRivals(d); rollShop(); persist(); updNuts(); reset();
   $('saveHelp').textContent = `Partida cargada: ${save.nuts} tuercas, ${save.beaten} rivales vencidos, ${save.inv.length} piezas.`;
 });
-$('freeBtn').addEventListener('click', e => modeGo(e.currentTarget, () => { if (tuto.active) return tutoFreeClicked(); gameMode = 'free'; debugLo = null; dbgRival = null; start(); }));   // combate libre: a pelear directamente
-$('menuShopBtn').addEventListener('click', e => modeGo(e.currentTarget, () => { gameMode = 'free'; debugLo = null; dbgRival = null; openShop(); }));
+$('freeBtn').addEventListener('click', e => modeGo(e.currentTarget, () => { if (tuto.active) return tutoFreeClicked(); openFree(); }));   // combate libre: primero el menú (escenario, dificultad, taller, tienda)
+$('menuShopBtn').addEventListener('click', e => modeGo(e.currentTarget, () => { shopFrom = null; gameMode = 'free'; debugLo = null; dbgRival = null; openShop(); }));
 function setKeysSub(k){ document.querySelectorAll('#oKeysSub button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); document.querySelectorAll('[data-ks]').forEach(d => d.hidden = d.dataset.ks !== k); }
 document.querySelectorAll('#oKeysSub button').forEach(b => b.addEventListener('click', () => { sfx.click(); setKeysSub(b.dataset.k); }));
 setKeysSub(document.body.classList.contains('touch') ? 'mob' : 'pc');
@@ -7155,7 +7434,7 @@ function openOpts(){
 function closeOpts(){ optOpen = false; rebinding = null; $('optPanel').hidden = true; for (const k in keys) keys[k] = false; optReturn?.focus?.(); }
 $('optBtn').addEventListener('click', () => optOpen ? closeOpts() : openOpts());
 // botón volver global (flecha curvada junto al engranaje): pulsa el "Volver" de la pantalla visible
-const BACKS = [['champ','menuBtn'], ['dungeonScr','dunBackBtn'], ['shop','shopBackBtn'], ['store','storeBackBtn'], ['debug','dbgBack'], ['start','toTitleBtn']];
+const BACKS = [['freeScr','freeBackBtn'], ['champ','menuBtn'], ['dungeonScr','dunBackBtn'], ['shop','shopBackBtn'], ['store','storeBackBtn'], ['debug','dbgBack'], ['start','toTitleBtn']];
 function curBack(){ if (optOpen) return null; for (const [scr, btn] of BACKS){ const sc = $(scr); if (sc && !sc.hidden && $(btn)) return $(btn); } return null; }
 setInterval(() => { const b = curBack(); $('backBtn').hidden = !b; }, 150);
 $('backBtn').addEventListener('click', () => { const b = curBack(); if (b){ sfx.click?.(); b.click(); } });
@@ -7218,7 +7497,7 @@ $('nextBtn').addEventListener('click', start);
 $('champShopBtn').addEventListener('click', () => { debugLo = null; openShop(); });
 $('storeBtn').addEventListener('click', () => { storeFrom = 'hub'; openStore(); });
 $('toStoreBtn').addEventListener('click', () => { storeFrom = 'shop'; openStore(); });
-$('storeBackBtn').addEventListener('click', () => storeFrom === 'shop' ? openShop() : storeFrom === 'end' ? backToEnd() : storeFrom === 'modes' ? openModes() : openChamp());
+$('storeBackBtn').addEventListener('click', () => storeFrom === 'free' ? openFree() : storeFrom === 'shop' ? openShop() : storeFrom === 'end' ? backToEnd() : storeFrom === 'modes' ? openModes() : openChamp());
 $('storeTallerBtn').addEventListener('click', () => { if (tuto.active) return; sfx.click?.(); openShop(); });
 $('endStoreBtn').addEventListener('click', () => { storeFrom = 'end'; openStore(); });
 function backToEnd(){ hideScreens(); $('end').hidden = false; $('hud').style.visibility = 'hidden'; $('touch').style.visibility = 'hidden'; }
@@ -7230,7 +7509,7 @@ $('resetChampBtn').addEventListener('click', () => {
   save = freshSave(); rollShop(); persist(); closeOpts(); hideScreens(); openTitle();
 });
 $('fightBtn').addEventListener('click', () => document.body.classList.contains('tutoTaller') ? tutoTallerDone() : gameMode === 'dungeon' ? startDungeon(dunSel) : start());
-$('shopBackBtn').addEventListener('click', () => { if (gameMode === 'champ') openChamp(); else openModes(); });
+$('shopBackBtn').addEventListener('click', () => { if (gameMode === 'champ') openChamp(); else if (shopFrom === 'free') { shopFrom = null; openFree(); } else openModes(); });
 $('toShopBtn').addEventListener('click', () => (debugLo || dbgRival || (gameMode === 'dungeon' && dbgDunRun)) ? openDebug() : openShop());
 $('againBtn').addEventListener('click', () => { if (gameMode === 'champ') openChamp(); else if (gameMode === 'dungeon') (dbgDunRun ? startDungeon(dbgPlay.lvl, true, dbgPlay.room) : startDungeon(dunSel)); else start(); });
 $('dungeonBtn').addEventListener('click', e => modeGo(e.currentTarget, () => { if (!save.dunSeen){ save.dunSeen = true; persist(); } openDungeonScr(); }));
@@ -7470,7 +7749,7 @@ function openTitle(){
   $('playBtn').focus({preventScroll:true});
 }
 $('playBtn').addEventListener('click', () => { initAudio(); sfx.click(); openModes(); });
-$('exitBtn').addEventListener('click', () => { sfx.click(); slow = 0; speedT = 0; $('speed').style.opacity = 0; openModes(); });
+$('exitBtn').addEventListener('click', () => { sfx.click(); slow = 0; speedT = 0; $('speed').style.opacity = 0; if (gameMode === 'free' && !tuto.active && !dbgRival) openFree(); else openModes(); });
 const STAGE1 = RIVALS.findIndex(r => r.stage === 1);
 const dunMenuOpen = () => save.beaten >= STAGE1 || !!save.dungeon?.best || !!save.dungeon?.clears;
 // ================== TUTORIAL INICIAL ==================
@@ -7669,7 +7948,7 @@ function keyTxt(a){
   return '<kbd>' + keyName(opt.keys[a]) + '</kbd>';
 }
 function tutoUI(on, pass, pos){
-  const el = $('tuto'); el.classList.toggle('on', on); el.classList.toggle('pass', !!pass); el.dataset.pos = pos || 'bottom';
+  const el = $('tuto'); el.classList.toggle('on', on); el.classList.toggle('pass', !!pass); el.dataset.pos = pos || 'bottom'; el.classList.toggle('inStore', tuto.scene === 'store');
   tuto.block = on && !pass;
   document.body.classList.toggle('tutoLock', tuto.active);
 }
@@ -7690,6 +7969,7 @@ function fitTutoBox(){
 addEventListener('resize', () => { if (tuto.lines) fitTutoBox(); });
 function tutoShowLine(L){
   const V = tuto.scene === 'store' ? store3.V : tutoOv.V;
+  $('tuto').classList.toggle('inStore', tuto.scene === 'store');
   tuto.full = L.t; tuto.typed = 0; tuto.shownN = -1; $('tutoTxt').innerHTML = ''; $('tutoOpts').innerHTML = ''; $('tutoNext').hidden = true;
   $('tutoBox').hidden = false; $('tutoBox').classList.remove('pop'); void $('tutoBox').offsetWidth; $('tutoBox').classList.add('pop');
   if (V){ V.expr = L.e || 'normal'; V.talkT = Math.min(3.2, L.t.replace(/<[^>]+>/g,'').length*.045); }
@@ -8004,10 +8284,11 @@ function tutoToTaller(){
     }
     save.inv = keep; tab = 'head';
     document.body.classList.add('tutoTaller'); gameMode = 'free';
+    $('shop').appendChild($('fightBtn'));   // LISTO fuera del panel: abajo en el centro, por encima de todo
     openShop(); tutoTallerUpd();
     setTimeout(() => { fd.style.opacity = 0; setTimeout(() => { fd.style.zIndex = ''; }, 500); }, 200);
     tutoSay([{t:'Este es tu cacharro: CHATARRILLA. Vamos a cambiarle <b>todo</b>, que da pena verlo.', e:'normal', hold:true}], null, {pass:true, pos:'mid', keep:true});
-    setTimeout(() => tutoSay([{t:'Arriba tienes las pestañas: <b>Cabeza, Núcleo, Brazo D, Brazo I y Piernas</b>. En cada una, pulsa <b>Montar</b> en la pieza que te guste. Con la <b>i</b> ves qué hace.', e:'happy', hold:true}], null, {pass:true, pos:'mid', keep:true}), 4200);
+    setTimeout(() => tutoSay([{t:'Arriba tienes las pestañas: <b>Cabeza, Núcleo, Brazo D, Brazo I y Piernas</b>. En cada una, pulsa <b>Montar</b> en la pieza que te guste. Con la <b>i</b> ves qué hace. <i>(Toca para empezar)</i>', e:'happy'}], () => { tuto.guide = true; renderShop(); }, {pos:'mid'}), 4200);
   }, 600);
 }
 function tutoTallerUpd(){
@@ -8017,7 +8298,7 @@ function tutoTallerUpd(){
 }
 function tutoTallerDone(){
   save.inv = save.inv.filter(x => !x.sk && save.equip[x.slot] === x.uid);
-  document.body.classList.remove('tutoTaller'); $('fightBtn').textContent = '¡A PELEAR!'; $('fightBtn').disabled = false;
+  tuto.guide = false; document.body.classList.remove('tutoTaller'); $('shopR').insertBefore($('fightBtn'), $('shopBackBtn')); $('fightBtn').textContent = '¡A PELEAR!'; $('fightBtn').disabled = false;
   save.tuto = 1; rollShop(); persist(); reset(); renderShop();
   tutoSay([{t:'¡Me llevo el resto! Ji, ji, ji. Negocios son negocios.', e:'smug'}, {t:'Ahora te enseño a manejarlo. Te he traído un saco de boxeo: no pega, tranquilo.', e:'happy'}], () => tutoPractice(), {pos:'mid'});
 }
@@ -8057,7 +8338,8 @@ function tutoOnEv(kind){
   if (kind === 'equip' && document.body.classList.contains('tutoTaller')){
     setTimeout(() => { const n = tutoTallerUpd();
       const msg = n >= 5 ? '¡Mira qué maravilla! Cuando lo tengas claro, pulsa <b>¡LISTO!</b> (puedes cambiar de idea antes).' : ['¡Buena elección!', '¡Eso ya parece un robot!', 'Hmm, interesante...', '¡Uy, esa me encanta!', '¡Ole!'][Math.random()*5|0] + ` Llevas ${n} de 5.`;
-      tutoSay([{t:msg, e:n >= 5 ? 'happy' : ['happy','smug','surprised'][Math.random()*3|0], hold:true}], null, {pass:true, pos:'mid', keep:true}); }, 30);
+      tutoSay([{t:msg, e:n >= 5 ? 'happy' : ['happy','smug','surprised'][Math.random()*3|0], hold:true}], null, {pass:true, pos:'mid', keep:true});
+      if (n < 5){ const L0 = tuto.lines; setTimeout(() => { if (tuto.lines === L0){ tuto.lines = null; tutoUI(false); } }, 1800); } }, 30);   // comentario corto que se va solo
     return;
   }
   const T = tuto.task; if (!T || T.k !== kind || T.n >= T.need) return;
