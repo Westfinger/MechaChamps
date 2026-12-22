@@ -584,6 +584,14 @@ button.link:active,.linkbtn:active{transform:translateY(2px)}
 #champ[data-st="3"]::before,#freeScr[data-st="3"]::before{background:conic-gradient(from 160deg at 15% 110%,transparent 0 10deg,rgba(255,240,190,.14) 10deg 16deg,transparent 16deg),conic-gradient(from 170deg at 85% 110%,transparent 0 14deg,rgba(255,240,190,.14) 14deg 20deg,transparent 20deg);animation:champBeam 7s ease-in-out infinite alternate}
 @keyframes champBeam{to{transform:skewX(8deg);opacity:.6}}
 #champ[data-st="3"]::after,#freeScr[data-st="3"]::after{background:radial-gradient(1.5px 1.5px at 10% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 6%,#fff,transparent),radial-gradient(2px 2px at 52% 15%,#ffe08a,transparent),radial-gradient(1.5px 1.5px at 70% 8%,#fff,transparent),radial-gradient(2px 2px at 88% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 94% 4%,#ffe08a,transparent);animation:spBlink 2.2s steps(2) infinite}
+#champ .stNav{display:flex;align-items:center;justify-content:center;gap:10px}
+#champ .stNav button{width:34px;height:30px;padding:0;font:14px 'Russo One',sans-serif;color:#0b1020;background:linear-gradient(180deg,#5ff4ff,#2fb8d0);border:0;clip-path:var(--cutS);cursor:pointer}
+#champ .stNav button:disabled{opacity:.3;cursor:default}
+#champ .ladder li{cursor:pointer;transition:transform .12s}
+#champ .ladder li:hover{transform:translateX(4px)}
+#champ .ladder li.sel{outline:2px solid #fff;outline-offset:-2px;box-shadow:0 0 16px rgba(255,255,255,.35)}
+#champ .ladder li.done{opacity:.85}
+#champ #nextBtn:disabled{filter:grayscale(.8) brightness(.7);cursor:not-allowed}
 /* ===== menú de mazmorra temático ===== */
 #dungeonScr{background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(0,0,0,.65) 100%)}
 #dungeonScr .card{background:linear-gradient(180deg,rgba(20,14,12,.72),rgba(12,9,8,.82));backdrop-filter:blur(2px)}
@@ -889,7 +897,7 @@ body.noCursor,body.noCursor *{cursor:none!important}
 </div>
 <div class="screen" id="champ" hidden>
   <div class="card wide">
-    <p class="stage" id="stagePlace"></p>
+    <div class="stNav"><button id="stPrev" aria-label="Etapa anterior">◀</button><p class="stage" id="stagePlace"></p><button id="stNext" aria-label="Etapa siguiente">▶</button></div>
     <h1 id="stageTitle">CAMPEONATO</h1>
     <p id="champText" hidden></p>
     <p class="nuts" id="hubNuts"></p>
@@ -1098,12 +1106,12 @@ const getPart = (slot, id) => CAT[slot].find(p => p.id===id) || CAT[slot][0];
 // Rangos de las piezas
 const RARITY = [
   {name:'Común', css:'#a3abbd', mult:1, price:60, up:35},
-  {name:'Rara', css:'#3fa2ff', mult:1.15, price:150, up:60},
-  {name:'Épica', css:'#b46bff', mult:1.32, price:320, up:100},
-  {name:'Legendaria', css:'#ffc93f', mult:1.55, price:600, up:160},
+  {name:'Rara', css:'#3fa2ff', mult:1.4, price:150, up:60},
+  {name:'Épica', css:'#b46bff', mult:1.95, price:320, up:100},
+  {name:'Legendaria', css:'#ffc93f', mult:2.7, price:600, up:160},
 ];
 const MAXLVL = 5;
-const powerOf = x => RARITY[x.rar].mult * (1 + .07*x.lvl);
+const powerOf = x => RARITY[x.rar].mult * (1 + .08*x.lvl);   // cada rareza ~x1.4 en vida y daño: un nivel de rareza por encima es casi imposible de vencer
 const rustOf = x => x.rar >= 2 ? 0 : Math.max(0, Math.min(1, (x.rar ? .15 : .85) - x.lvl*.14));   // rara = poco óxido, épica y legendaria = sin óxido
 const condName = x => { const r = rustOf(x); return r > .6 ? 'Oxidada' : r > .3 ? 'Desgastada' : r > .05 ? 'Buena' : 'Impecable'; };
 const upCost = x => RARITY[x.rar].up * (x.lvl+1);
@@ -1152,83 +1160,83 @@ const STAGES = [
 const RIVALS = [
   {stage:0, name:'CHATARRA', colors:[0x8a7a6a,0x4a3a2a,0xff9a3d], css:'#8a7a6a', nuts:60,
    lo:{head:it('visor'), core:it('std'), armR:it('fist'), armL:it('cannon'), legs:it('biped')},
-   ai:{punch:1.8, shot:.4, dodge:.05, hp:.8, style:'clumsy', range:1.8, fav:'core', guard:.05, spec:.3},
+   ai:{dmg:0.7, punch:1.8, shot:.4, dodge:.05, hp:0.8, style:'clumsy', range:1.8, fav:'core', guard:.05, spec:.3},
    lines:{intro:'¡Je! Otro montón de chatarra como yo. ¡Te voy a dejar en tornillos!', win:'¡He ganado! ¡He ganado de verdad! ...¿alguien lo ha visto?', lose:'Uf... se me ha caído un tornillo. O tres.'}},
   {stage:0, name:'PERNO', colors:[0x7a8a9a,0x3a3a44,0xffd23f], css:'#7a8a9a', nuts:70,
    lo:{head:it('antenna'), core:it('std'), armR:it('hammer'), armL:it('cannon'), legs:it('treads')},
-   ai:{punch:1.9, dmg:.7, shot:.45, dodge:.05, hp:.75, style:'tank', range:1.8, fav:'core', guard:.2, spec:.35},
+   ai:{punch:1.9, dmg:0.75, shot:.45, dodge:.05, hp:0.8, style:'tank', range:1.8, fav:'core', guard:.2, spec:.35},
    lines:{intro:'Llevo tres años sin salir de este agujero. Mi martillo tiene hambre.', win:'¡Clonc! Y a dormir.', lose:'Me he quedado... sin cuerda...'}},
   {stage:0, name:'REMACHE', colors:[0x4f8a7a,0x2b2b3a,0xffd23f], css:'#4f8a7a', nuts:80,
    lo:{head:it('horns'), core:it('std',0,1), armR:it('claw'), armL:it('shotgun'), legs:it('biped',0,1)},
-   ai:{punch:2.0, dmg:.75, shot:.6, dodge:.1, hp:.75, style:'brawler', range:1.6, fav:'armR', guard:.15, spec:.5},
+   ai:{punch:2.0, dmg:0.75, shot:.6, dodge:.1, hp:0.8, style:'brawler', range:1.6, fav:'armR', guard:.15, spec:.5},
    lines:{intro:'Mi pinza ya ha arrancado veinte brazos. El tuyo será el veintiuno.', win:'Otro brazo para mi colección.', lose:'¿Cómo...? Me has soltado de la pinza...'}},
   {stage:0, name:'SOLDADURA', colors:[0xd07a2a,0x2b2b3a,0x5ff4ff], css:'#d07a2a', nuts:95,
    lo:{head:it('visor',0,1), core:it('light'), armR:it('blade'), armL:it('shotgun'), legs:it('wheels')},
-   ai:{punch:2.1, dmg:.8, shot:.6, dodge:.15, hp:.85, style:'hitrun', range:3.5, fav:'legs', guard:.1, spec:.5},
+   ai:{punch:2.1, dmg:0.8, shot:.6, dodge:.15, hp:0.9, style:'hitrun', range:3.5, fav:'legs', guard:.1, spec:.5},
    lines:{intro:'Corto, sueldo y vuelvo a cortar. ¿Por dónde empiezo contigo?', win:'Te he dejado hecho un colador.', lose:'Se me ha apagado el soplete...'}},
   {stage:0, name:'JEFE ÓXIDO', boss:true, gift:1, colors:[0xb0542a,0x3a2a1a,0xff4a3d], css:'#b0542a', nuts:140,
    lo:{head:it('horns',0,2), core:it('spiked',0,1), armR:it('hammer',0,2), armL:it('bazooka',0,1), legs:it('treads',0,1)},
-   ai:{punch:2.2, dmg:.75, shot:.7, dodge:.05, hp:1, style:'tank', range:1.8, fav:'core', guard:.35, spec:.8},
+   ai:{punch:2.2, dmg:0.9, shot:.7, dodge:.05, hp:1, style:'tank', range:1.8, fav:'core', guard:.35, spec:.8},
    lines:{intro:'Los Bajos Fondos son míos. Nadie sale de mi jaula sin mi permiso.', win:'Vuelve al desguace, que es tu sitio.', lose:'Imposible... Está bien, chaval. Sal ahí fuera y demuéstrales de qué está hecho el óxido.'}},
   {stage:1, name:'CHISPA', colors:[0xffd23f,0x2b2b3a,0x5ff4ff], css:'#ffd23f', nuts:130,
    lo:{head:it('visor',1,0), core:it('light',0,3), armR:it('blade',1,0), armL:it('cannon',0,3), legs:it('wheels',1,0)},
-   ai:{punch:2.8, shot:.7, dodge:.3, hp:.85, style:'hitrun', range:4.5, fav:'legs', guard:.1, spec:.7},
+   ai:{dmg:0.75, punch:2.8, shot:.7, dodge:.3, hp:0.85, style:'hitrun', range:4.5, fav:'legs', guard:.1, spec:.7},
    lines:{intro:'¡Zas, zas! Primero tus piernas, luego el resto. ¡No me vas a pillar!', win:'¡Demasiado lento! ¡Bzzzt!', lose:'¡Cortocircuito! Vale, vale, eres rápido...'}},
   {stage:1, name:'MAREA', colors:[0x2a8ac8,0xe8f4ff,0xffd23f], css:'#2a8ac8', nuts:150,
    lo:{head:it('horns',1,0), core:it('armor',1,0), armR:it('claw',1,0), armL:it('shotgun',1,0), legs:it('treads',0,3)},
-   ai:{punch:2.6, dmg:.42, shot:.6, dodge:.15, hp:.8, style:'tank', range:1.8, fav:'armR', guard:.25, spec:.6},
+   ai:{punch:2.6, dmg:0.75, shot:.6, dodge:.15, hp:0.85, style:'tank', range:1.8, fav:'armR', guard:.25, spec:.6},
    lines:{intro:'Las olas golpean la costa mil veces al día. Yo también puedo.', win:'Arrastrado por la corriente.', lose:'Marea baja... me retiro.'}},
   {stage:1, name:'GAVIOTA', colors:[0xf2f4f8,0x2b2b3a,0xff9a3d], css:'#e8ecf2', nuts:165,
    lo:{head:it('antenna',1,0), core:it('light',1,0), armR:it('fist',1,0), armL:it('laser',1,0), legs:it('jets',1,0)},
-   ai:{punch:2.4, dmg:.66, shot:1.0, dodge:.3, hp:.85, style:'sniper', range:7, fav:'smart', guard:.15, spec:.6},
+   ai:{punch:2.4, dmg:0.8, shot:1.0, dodge:.3, hp:0.85, style:'sniper', range:7, fav:'smart', guard:.15, spec:.6},
    lines:{intro:'Desde ahí arriba se ve todo. Sobre todo tus puntos débiles.', win:'Picotazo certero.', lose:'Me has cortado las alas...'}},
   {stage:1, name:'ROMPEOLAS', colors:[0x5a6a7a,0xffd23f,0xff4a3d], css:'#5a6a7a', nuts:180,
    lo:{head:it('dome',1,0), core:it('spiked',1,0), armR:it('hammer',1,1), armL:it('bazooka',1,0), legs:it('wheels',1,1)},
-   ai:{punch:2.8, dmg:.62, shot:.7, dodge:.1, hp:.95, style:'charger', range:1.8, fav:'core', guard:.4, spec:.7},
+   ai:{punch:2.8, dmg:0.8, shot:.7, dodge:.1, hp:0.9, style:'charger', range:1.8, fav:'core', guard:.4, spec:.7},
    lines:{intro:'Nada me frena. Ni las olas, ni los muros, ni tú.', win:'¡Embestida perfecta!', lose:'Primera vez que algo me frena...'}},
   {stage:1, name:'TORNADO', boss:true, gift:2, colors:[0x3bd16f,0xffffff,0xffd23f], css:'#3bd16f', nuts:190,
    lo:{head:it('antenna',1,1), core:it('std',1,0), armR:it('fist',1,1), armL:it('blaster',1,0), legs:it('jets',1,0)},
-   ai:{punch:3, dmg:.8, shot:1.0, dodge:.35, hp:1, style:'evasive', range:6, fav:'armL', guard:.2, spec:.8},
+   ai:{punch:3, dmg:0.9, shot:1.0, dodge:.35, hp:1, style:'evasive', range:6, fav:'armL', guard:.2, spec:.8},
    lines:{intro:'Nadie ha conseguido tocarme en todo el torneo regional. Nadie.', win:'Ni me has rozado. Como siempre.', lose:'Me has... tocado. Te lo has ganado: nos vemos en el Nacional.'}},
   {stage:2, name:'TOPO', colors:[0xc8742c,0x3a2a1a,0xff4a3d], css:'#c8742c', nuts:230,
    lo:{head:it('dome',2,0), core:it('armor',2,0), armR:it('drill',2,0), armL:it('cannon',1,3), legs:it('spider',2,0)},
-   ai:{punch:3.0, dmg:.45, shot:.8, dodge:.15, hp:.65, style:'tank', range:1.9, fav:'core', guard:.45, spec:.8},
+   ai:{punch:3.0, dmg:0.75, shot:.8, dodge:.15, hp:0.85, style:'tank', range:1.9, fav:'core', guard:.45, spec:.8},
    lines:{intro:'Mi taladro atraviesa cualquier guardia. Cúbrete si quieres, da igual.', win:'Directo al núcleo. Como siempre.', lose:'Mi taladro... se ha quedado sin punta.'}},
   {stage:2, name:'CRISTAL', colors:[0x9ae8ff,0xf2f4f8,0xff8ad8], css:'#9ae8ff', nuts:250,
    lo:{head:it('visor',2,0), core:it('light',2,0), armR:it('blade',2,0), armL:it('blaster',2,0), legs:it('wheels',2,0)},
-   ai:{punch:3.0, dmg:.48, shot:1.1, dodge:.35, hp:.68, style:'evasive', range:5, fav:'legs', guard:.2, spec:.8},
+   ai:{punch:3.0, dmg:0.75, shot:1.1, dodge:.35, hp:0.85, style:'evasive', range:5, fav:'legs', guard:.2, spec:.8},
    lines:{intro:'Brillo mucho, lo sé. Intenta no quedarte mirando.', win:'Demasiado lento para atraparme.', lose:'Me has rayado... imperdonable. Pero bien jugado.'}},
   {stage:2, name:'CENTURIÓN', colors:[0xb0302a,0xffd23f,0x2b2b3a], css:'#b0302a', nuts:270,
    lo:{head:it('warlord',2,0), core:it('bastion',2,0), armR:it('piston',2,0), armL:it('shotgun',2,1), legs:it('crawler',2,0)},
-   ai:{punch:3.1, dmg:.42, shot:.7, dodge:.1, hp:.65, style:'tank', range:1.8, fav:'core', guard:.5, spec:.9},
+   ai:{punch:3.1, dmg:0.8, shot:.7, dodge:.1, hp:0.85, style:'tank', range:1.8, fav:'core', guard:.5, spec:.9},
    lines:{intro:'Mi legión nunca retrocede. Yo tampoco.', win:'¡Por la gloria de la Capital!', lose:'Un buen soldado sabe cuándo rendirse.'}},
   {stage:2, name:'RELÁMPAGO', colors:[0xffe14a,0x2b2b3a,0x8a4dff], css:'#ffe14a', nuts:285,
    lo:{head:it('antenna',2,1), core:it('fusion',2,0), armR:it('shock',2,0), armL:it('rail',2,0), legs:it('raptor',2,0)},
-   ai:{punch:3.2, dmg:.5, shot:1.2, dodge:.35, hp:.7, style:'hitrun', range:4.5, fav:'smart', guard:.2, spec:.9},
+   ai:{punch:3.2, dmg:0.8, shot:1.2, dodge:.35, hp:0.9, style:'hitrun', range:4.5, fav:'smart', guard:.2, spec:.9},
    lines:{intro:'¿Has oído el trueno? Entonces ya llegas tarde.', win:'Fulminado.', lose:'Me he quedado sin carga...'}},
   {stage:2, name:'ZAFIRO', boss:true, gift:2, colors:[0x8a4dff,0xe8e0ff,0x5ff4ff], css:'#8a4dff', nuts:300,
    lo:{head:it('visor',2,1), core:it('reactor',2,1), armR:it('blade',2,1), armL:it('laser',2,0), legs:it('jets',2,1)},
-   ai:{punch:3.2, dmg:.8, shot:1.6, dodge:.35, hp:1, style:'sniper', range:9, fav:'smart', guard:.3, spec:.9},
+   ai:{punch:3.2, dmg:0.9, shot:1.6, dodge:.35, hp:1, style:'sniper', range:9, fav:'smart', guard:.3, spec:.9},
    lines:{intro:'He calculado 4.312 formas de derrotarte. Todas desde lejos.', win:'Exactamente como predije.', lose:'Error de cálculo... No había previsto tanto corazón.'}},
   {stage:3, name:'NOVA', colors:[0x2a2a5a,0xff8ad8,0x5ff4ff], css:'#6a5ac8', nuts:400,
    lo:{head:it('oracle',3,0), core:it('reactor',3,0), armR:it('saw',3,0), armL:it('plasma',3,0), legs:it('jets',3,0)},
-   ai:{punch:3.2, dmg:.4, shot:1.3, dodge:.3, hp:.5, style:'sniper', range:8, fav:'smart', guard:.25, spec:1},
+   ai:{punch:3.2, dmg:0.7, shot:1.3, dodge:.3, hp:0.75, style:'sniper', range:8, fav:'smart', guard:.25, spec:1},
    lines:{intro:'Las estrellas ya han decidido este combate. Mira al cielo.', win:'Estaba escrito en las estrellas.', lose:'Una estrella nueva... eres tú.'}},
   {stage:3, name:'MEDUSA', colors:[0x3bd1b0,0x2b2b3a,0xff8ad8], css:'#3bd1b0', nuts:420,
    lo:{head:it('siren',3,0), core:it('nano',3,0), armR:it('shock',3,1), armL:it('laser',3,1), legs:it('gyro',3,0)},
-   ai:{punch:3.0, dmg:.44, shot:1.1, dodge:.25, hp:.42, style:'evasive', range:4.5, fav:'armR', guard:.25, spec:.6},
+   ai:{punch:3.0, dmg:0.75, shot:1.1, dodge:.25, hp:0.85, style:'evasive', range:4.5, fav:'armR', guard:.25, spec:.6},
    lines:{intro:'Escucha mi canción... y quédate quieto.', win:'Nadie resiste mi canto.', lose:'Te has tapado los oídos... listo.'}},
   {stage:3, name:'KATANA', colors:[0xf2f4f8,0xe8382c,0x2b2b3a], css:'#e8382c', nuts:440,
    lo:{head:it('warlord',3,0), core:it('light',3,1), armR:it('blade',3,2), armL:it('gatling',3,0), legs:it('raptor',3,0)},
-   ai:{punch:3.4, dmg:.47, shot:1.0, dodge:.4, hp:.58, style:'hitrun', range:3, fav:'legs', guard:.3, spec:.9},
+   ai:{punch:3.4, dmg:0.8, shot:1.0, dodge:.4, hp:0.85, style:'hitrun', range:3, fav:'legs', guard:.3, spec:.9},
    lines:{intro:'Un solo corte. Es todo lo que necesito.', win:'Ni lo has visto venir.', lose:'Mi filo... por fin ha encontrado un rival digno.'}},
   {stage:3, name:'TITÁN', colors:[0x8a90a8,0xffd23f,0xff4a3d], css:'#8a90a8', nuts:460,
    lo:{head:it('dome',2,3), core:it('spiked',3,0), armR:it('hammer',2,3), armL:it('bazooka',2,2), legs:it('treads',3,0)},
-   ai:{punch:3.2, dmg:.55, shot:1, dodge:.1, hp:.65, style:'charger', range:1.8, fav:'core', guard:.55, spec:1},
+   ai:{punch:3.2, dmg:0.8, shot:1, dodge:.1, hp:0.9, style:'charger', range:1.8, fav:'core', guard:.55, spec:1},
    lines:{intro:'Diez toneladas de acero. Apártate o te paso por encima.', win:'Aplastado.', lose:'Nadie... había tumbado nunca a TITÁN.'}},
   {stage:3, name:'BRASA', boss:true, colors:[0xff4a3d,0x2b2b3a,0xffd23f], css:'#ff4a3d', nuts:600,
    lo:{head:it('skull',3,1), core:it('reactor',3,1), armR:it('hammer',3,1), armL:it('blaster',3,1), legs:it('jets',3,1)},
-   ai:{punch:3.0, dmg:.5, shot:1.4, dodge:.35, hp:.7, style:'champion', range:2.5, fav:'smart', guard:.3, spec:.6},
+   ai:{punch:3.0, dmg:.62, shot:1.4, dodge:.35, hp:.7, style:'champion', range:2.5, fav:'smart', guard:.3, spec:.6},
    lines:{intro:'Así que tú eres el robot del desguace. Enséñame qué te ha traído hasta aquí.', win:'Vuelve cuando estés listo. Te estaré esperando.', lose:'Ha sido el mejor combate de mi vida. El título es tuyo, campeón.'}},
 ];
 const FREE_RIVAL = {name:'SPARRING', colors:[0x9aa3b5,0x2b2b3a,0xffd23f], css:'#9aa3b5',
@@ -1556,6 +1564,75 @@ function drawRustyScrew(g, x, y){
     g.beginPath(); g.ellipse(px, py, 4 + Math.random()*10, 3 + Math.random()*6, Math.random()*3, 0, 7); g.fill(); }
   g.restore();
 }
+
+// estrella robótica del campeonato: puntas biseladas de metal, placas con remaches, rejillas y un núcleo de engranaje
+const STAR_METAL = {
+  silver:{hi:'#ffffff', lt:'#f2f5fa', md:'#cdd4df', dk:'#95a0b2', dd:'#5c6679', line:'#2a3040', glow:'#5ff4ff', plate:'#aeb7c6'},
+  gold:{hi:'#fffbe0', lt:'#ffe58a', md:'#f2b72c', dk:'#b07a10', dd:'#6a4404', line:'#4a2e00', glow:'#fff2a8', plate:'#d89a1c'},
+  diamond:{hi:'#ffffff', lt:'#e6fbff', md:'#9fe6ff', dk:'#4fa8e0', dd:'#2a5a9a', line:'#123a6a', glow:'#ffffff', plate:'#7fcff4', facets:['#f2fdff','#bdf0ff','#8ad8ff','#d8c8ff','#a8f0f0','#ffe6fa']}};
+function drawMechStar(g, cx, cy, R, r, kind){
+  const M = STAR_METAL[kind] || STAR_METAL.silver, P = (a, d) => [cx + Math.cos(a)*d, cy + Math.sin(a)*d];
+  const tip = i => -Math.PI/2 + i*2*Math.PI/5, val = i => tip(i) + Math.PI/5;
+  const poly = (pts, fill, stroke, lw) => { g.beginPath(); pts.forEach(([x,y], k) => k ? g.lineTo(x,y) : g.moveTo(x,y)); g.closePath(); if (fill){ g.fillStyle = fill; g.fill(); } if (stroke){ g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); } };
+  const outline = []; for (let i=0;i<5;i++){ outline.push(P(tip(i), R), P(val(i), r)); }
+  g.save();
+  // sombra y contorno grueso
+  g.save(); g.translate(5, 8); poly(outline, 'rgba(10,8,24,.45)'); g.restore();
+  poly(outline, M.dd, '#14102a', 12);
+  // puntas: dos caras biseladas (luz arriba-izquierda), el diamante con más facetas
+  const L = [Math.cos(-2.3), Math.sin(-2.3)];
+  for (let i=0;i<5;i++){
+    const T = P(tip(i), R - 4), A = P(val(i-1), r - 2), B = P(val(i), r - 2), C = [cx, cy];
+    for (const [side, V] of [[0, A], [1, B]]){
+      const mx = (T[0]+V[0]+C[0])/3 - cx, my = (T[1]+V[1]+C[1])/3 - cy, nl = Math.hypot(mx, my) || 1;
+      const lit = (mx*L[0] + my*L[1])/nl + (side ? -.35 : .35);
+      if (M.facets){
+        const Mid = [(T[0]+V[0])/2, (T[1]+V[1])/2], Q = [(T[0]+C[0])/2, (T[1]+C[1])/2];
+        poly([T, Mid, Q], M.facets[(i*2+side) % 6]); poly([Mid, V, Q], M.facets[(i*2+side+2) % 6]); poly([Q, V, C], lit > 0 ? M.lt : M.md);
+        g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(...Mid); g.lineTo(...Q); g.lineTo(...V); g.stroke();
+      } else {
+        const gr = g.createLinearGradient(...T, ...C);
+        gr.addColorStop(0, lit > .2 ? M.hi : lit > -.2 ? M.lt : M.md); gr.addColorStop(.55, lit > .2 ? M.lt : lit > -.2 ? M.md : M.dk); gr.addColorStop(1, lit > 0 ? M.md : M.dd);
+        poly([T, V, C], gr);
+      }
+    }
+    // arista central brillante
+    g.strokeStyle = M.hi; g.lineWidth = 2.5; g.beginPath(); g.moveTo(...P(tip(i), R - 8)); g.lineTo(...P(tip(i), r*.55)); g.stroke();
+    // placa de refuerzo en la punta con dos remaches y rejilla
+    const pa = tip(i), d0 = R*.58, ux = Math.cos(pa), uy = Math.sin(pa), vx = -uy, vy = ux, w0 = R*.11;
+    const plate = [[cx+ux*(d0+R*.2)+vx*w0*.45, cy+uy*(d0+R*.2)+vy*w0*.45], [cx+ux*(d0+R*.2)-vx*w0*.45, cy+uy*(d0+R*.2)-vy*w0*.45], [cx+ux*d0-vx*w0, cy+uy*d0-vy*w0], [cx+ux*d0+vx*w0, cy+uy*d0+vy*w0]];
+    poly(plate, M.plate, M.line, 2.5);
+    g.strokeStyle = M.line; g.lineWidth = 1.6;
+    for (let k = 0; k < 3; k++){ const dd = d0 + R*.045 + k*R*.045, hw = w0*(.75 - k*.12); g.beginPath(); g.moveTo(cx+ux*dd+vx*hw, cy+uy*dd+vy*hw); g.lineTo(cx+ux*dd-vx*hw, cy+uy*dd-vy*hw); g.stroke(); }
+    // luz en la punta
+    const [lx, ly] = P(pa, R*.83); g.fillStyle = M.glow; g.shadowColor = M.glow; g.shadowBlur = 10; g.beginPath(); g.arc(lx, ly, R*.028, 0, 7); g.fill(); g.shadowBlur = 0;
+    g.strokeStyle = '#14102a'; g.lineWidth = 1.5; g.stroke();
+    // remache en cada valle
+    const [rx, ry] = P(val(i), r*.78), rg = g.createRadialGradient(rx-1.5, ry-1.5, .5, rx, ry, 5.5);
+    rg.addColorStop(0, '#fff'); rg.addColorStop(.5, M.md); rg.addColorStop(1, M.dd);
+    g.fillStyle = rg; g.beginPath(); g.arc(rx, ry, 5.5, 0, 7); g.fill(); g.strokeStyle = '#14102a'; g.lineWidth = 1.8; g.stroke();
+  }
+  // líneas de panel entre puntas
+  g.strokeStyle = 'rgba(20,16,42,.55)'; g.lineWidth = 2;
+  for (let i=0;i<5;i++){ g.beginPath(); g.moveTo(...P(val(i), r - 2)); g.lineTo(...P(val(i), r*.62)); g.stroke(); }
+  // núcleo: corona de engranaje + anillo + disco oscuro donde va el MC
+  const hr = r*.86, teeth = 16;
+  g.beginPath();
+  for (let k = 0; k < teeth*2; k++){ const a = k/(teeth*2)*Math.PI*2, d = k % 2 ? hr : hr*1.13; g.lineTo(cx + Math.cos(a - .06)*d, cy + Math.sin(a - .06)*d); g.lineTo(cx + Math.cos(a + .06)*d, cy + Math.sin(a + .06)*d); }
+  g.closePath(); const gg = g.createLinearGradient(cx-hr, cy-hr, cx+hr, cy+hr); gg.addColorStop(0, M.lt); gg.addColorStop(1, M.dk); g.fillStyle = gg; g.fill(); g.strokeStyle = '#14102a'; g.lineWidth = 3; g.stroke();
+  g.beginPath(); g.arc(cx, cy, hr*.86, 0, 7); g.fillStyle = M.dd; g.fill(); g.strokeStyle = M.hi; g.lineWidth = 2; g.stroke();
+  const dg = g.createRadialGradient(cx, cy - hr*.3, 2, cx, cy, hr*.78); dg.addColorStop(0, '#2a3148'); dg.addColorStop(1, '#0c0f1a');
+  g.beginPath(); g.arc(cx, cy, hr*.76, 0, 7); g.fillStyle = dg; g.fill(); g.strokeStyle = M.glow; g.lineWidth = 2; g.globalAlpha = .7; g.stroke(); g.globalAlpha = 1;
+  for (let k = 0; k < 10; k++){ const a = k/10*Math.PI*2; g.fillStyle = k % 2 ? M.md : M.glow; g.beginPath(); g.arc(cx + Math.cos(a)*hr*.81, cy + Math.sin(a)*hr*.81, 1.8, 0, 7); g.fill(); }
+  // destellos del diamante
+  if (M.facets){
+    g.fillStyle = '#fff';
+    for (const [a, d, s] of [[-1.9, .78, 9], [.4, .7, 7], [2.6, .74, 8], [-.6, .45, 5]]){
+      const [x, y] = P(a, R*d); g.beginPath(); g.moveTo(x, y - s); g.lineTo(x + s*.22, y - s*.22); g.lineTo(x + s, y); g.lineTo(x + s*.22, y + s*.22); g.lineTo(x, y + s); g.lineTo(x - s*.22, y + s*.22); g.lineTo(x - s, y); g.lineTo(x - s*.22, y - s*.22); g.closePath(); g.fill();
+    }
+  }
+  g.restore();
+}
 function drawFloor(g, w){
   const c = w/2, F = floorPal;
   g.fillStyle = F.base; g.fillRect(0,0,w,w);
@@ -1588,12 +1665,10 @@ function drawFloor(g, w){
   ring(170, 26, F.inner); ring(150, 6, '#14102a');
   if (F.emblem === 'screw') drawRustyScrew(g, c, c);
   else {
-    g.fillStyle = F.star; g.strokeStyle = '#14102a'; g.lineWidth = 8; g.beginPath();
-    const sr = F.label ? .82 : 1;   // con nombre, la estrella encoge un poco para dejarle sitio
-    for (let i=0;i<10;i++){ const a = -Math.PI/2 + i*Math.PI/5, r = (i%2 ? 50 : 120)*sr; g.lineTo(c+Math.cos(a)*r, c+Math.sin(a)*r); }
-    g.closePath(); g.fill(); g.stroke();
+    const sr = F.label ? .86 : 1;   // con nombre, la estrella encoge un poco para dejarle sitio
+    drawMechStar(g, c, c, 122*sr, 62*sr, F.metal);
   }
-  mechText(g, F.text, c, c+4, 66, '#5ff4ff');
+  mechText(g, F.text, c, c+3, F.metal ? 50 : 66, '#5ff4ff');   // con estrella robótica, el MC cabe dentro del núcleo
   if (F.label){   // nombre del campeonato curvado bajo la estrella, siguiendo el círculo
     const px = 25, rr = 124, step = px*.8/rr, n = F.label.length;   // entre la estrella y el círculo
     for (let i = 0; i < n; i++){
@@ -1884,11 +1959,11 @@ const THEMES = [
   {sky:[0x070a1c,0x1a1f48,0x3b2c48], fog:[0x1a1830,30,80], hemi:[0x8a96ff,0x2a1e2e,.4], sun:[0xffa860,.8], crowd:0x6a6a80, lamp:0xffa040, clouds:false, stars:true, cage:true, side:0x3a3a44,
    floor:{base:'#6a5d4e', alt:'#635646', ring:'#ff7a1a', inner:'#ffd23f', star:'#ff7a1a', text:'BF', grime:90, plates:true, emblem:'screw'}},
   {sky:[0x1f6fff,0x5cb8ff,0xd6f1ff], fog:[0xbfe6ff,45,110], hemi:[0xffffff,0x6a7fd0,.6], sun:[0xfff4e0,.95], crowd:0xffffff, lamp:0xfff6c2, tiers:2, fill:.6, clouds:true, stars:false, cage:false, side:0x3b4fd8,
-   floor:{base:'#f3ecdc', alt:'#e8dfcb', ring:'#ff4a3d', inner:'#2f8cff', star:'#ffd23f', text:'MC', grime:0, label:'REGIONAL'}},
+   floor:{base:'#f3ecdc', alt:'#e8dfcb', ring:'#ff4a3d', inner:'#2f8cff', star:'#dfe6f2', text:'MC', grime:0, label:'REGIONAL', metal:'silver'}},
   {sky:[0x3a2a7a,0xff8a5c,0xffd29a], fog:[0xffb88a,45,110], hemi:[0xffd0b0,0x6a4f90,.55], sun:[0xffb070,1], crowd:0xffe0d0, lamp:0xffe0a0, tiers:3, fill:.9, clouds:true, stars:false, cage:false, side:0x5a3a8a,
-   floor:{base:'#f6e6d2', alt:'#ecd6bd', ring:'#8a4dff', inner:'#ff8a5c', star:'#ffd23f', text:'MC', grime:0, label:'NACIONAL'}},
+   floor:{base:'#f6e6d2', alt:'#ecd6bd', ring:'#8a4dff', inner:'#ff8a5c', star:'#ffd23f', text:'MC', grime:0, label:'NACIONAL', metal:'gold'}},
   {sky:[0x03061a,0x0c1850,0x2a3c90], fog:[0x14204a,45,110], hemi:[0xc0d0ff,0x30306a,.62], sun:[0xffffff,1.05], crowd:0xd0d8ff, lamp:0xffffff, tiers:4, fill:1, clouds:false, stars:true, cage:false, side:0x14204a,
-   floor:{base:'#f4f1ea', alt:'#e6e1d6', ring:'#ffc93f', inner:'#ff4a3d', star:'#ffc93f', text:'MC', grime:0, label:'MUNDIAL'}},
+   floor:{base:'#f4f1ea', alt:'#e6e1d6', ring:'#ffc93f', inner:'#ff4a3d', star:'#bff4ff', text:'MC', grime:0, label:'MUNDIAL', metal:'diamond'}},
 ];
 let themeNow = -1;
 function applyTheme(i){
@@ -4375,6 +4450,7 @@ function dmgNum(pos, n, broke, onPlayer, crit, blocked){
   if (!opt.nums) return;
   const el = document.createElement('div');
   el.className = 'dmg' + (broke ? ' brk' : '');
+  if (typeof n === 'number') n = (Math.round(n*10)/10).toFixed(1).replace(/\.0$/, '').replace('.', ',');   // un decimal como mucho (13,6)
   el.textContent = n + (broke ? ' ¡ROTO!' : crit ? ' ¡CRÍTICO!' : blocked ? ' BLOQUEO' : '');
   el.style.color = blocked ? '#5ff4ff' : onPlayer ? '#ff6b5e' : '#ffe14a';
   $('hud').appendChild(el);
@@ -5732,7 +5808,7 @@ const LVL_NAMES = ['Normal', 'Difícil', 'Pesadilla', 'Infierno'];
 const lvlName = L => L < LVL_NAMES.length ? LVL_NAMES[L] : `Infierno ${L - LVL_NAMES.length + 2}`;
 function scaledMob(type, L){
   const B = MOBS[type];
-  return {...B, hp:Math.round(B.hp*(1 + .3*L)), dmg:Math.max(1, Math.round(B.dmg*((B.boss ? 1 : .75) + (B.boss ? .25 : .12)*L))), speed:B.speed*(1 + .07*Math.min(L, 5)), cd:B.cd*Math.max(.6, 1 - .08*L), windup:B.windup*Math.max(.65, 1 - .07*L), nuts:Math.round(B.nuts*(1 + .5*L))};
+  return {...B, hp:Math.round(B.hp*(1 + .5*L)), dmg:Math.max(1, Math.round(B.dmg*((B.boss ? 1 : .75) + (B.boss ? .35 : .2)*L))), speed:B.speed*(1 + .07*Math.min(L, 5)), cd:B.cd*Math.max(.6, 1 - .08*L), windup:B.windup*Math.max(.65, 1 - .07*L), nuts:Math.round(B.nuts*(1 + .5*L))};
 }
 function makeMob(type, x, z, spawn=1){
   const T = scaledMob(type, dungeon.lvl || 0), b = buildMob(type); scene.add(b.group);
@@ -6525,7 +6601,7 @@ function endFight(loser){
       if (save.beaten >= RIVALS.length){ save.champion = true; final = true; }
       else if (RIVALS[save.beaten].stage !== rival.stage) newStage = true;
       if (save.beaten === STAGE1) reward.push('¡NUEVO MODO DESBLOQUEADO: MAZMORRA!');
-    } else if (won){ const nuts = Math.round(rival.nuts*.3); save.nuts += nuts; reward.push(`+${nuts} tuercas`); }
+    } else if (won){ const nuts = Math.round((rival.nuts + brokenE*10)*.25); save.nuts += nuts; reward.push(`+${nuts} tuercas (revancha: 25% del premio)`); }
     else { save.nuts += 15; reward.push('+15 tuercas por participar'); }
     rollShop(); persist(); updNuts();
   }
@@ -7106,21 +7182,8 @@ function openChamp(){
   gameMode = 'champ'; mode = 'menu'; running = false;
   hideScreens(); $('champ').hidden = false;
   $('hud').style.visibility = 'hidden'; $('touch').style.visibility = 'hidden';
-  const st = curStage(), S = STAGES[st];
-  applyTheme(S.theme);
-  $('champ').dataset.st = save.champion ? 3 : st;
-  champViewOn();
-  $('stagePlace').textContent = save.champion ? 'Campeón mundial' : `Etapa ${st+1} de ${STAGES.length} · ${S.place}`;
-  $('stageTitle').textContent = save.champion ? '¡CAMPEÓN!' : S.name.toUpperCase();
-  $('champText').textContent = save.champion
-    ? 'VOLTA ya es campeón del mundo. Puedes seguir peleando contra BRASA para ganar tuercas, o empezar la historia de cero.'
-    : S.story;
-  $('ladder').innerHTML = RIVALS.map((r, i) => ({r, i})).filter(o => o.r.stage === st).map(({r, i}) => {
-    const stt = i < save.beaten ? 'done' : i === save.beaten ? 'next' : '';
-    const sub = `${r.boss ? 'Jefe de la etapa · ' : ''}Premio: ${r.nuts} tuercas${r.gift != null ? ' y una pieza ' + RARITY[r.gift].name.toLowerCase() : ''}`;
-    return `<li class="${stt}"><i style="background:${r.css}"></i><div><b>${r.name}</b><small>${sub}</small></div><em>${i < save.beaten ? 'Vencido' : i === save.beaten ? 'Siguiente' : 'Pendiente'}</em></li>`;
-  }).join('');
-  $('nextBtn').textContent = save.champion ? 'REVANCHA FINAL' : '¡COMBATE!';
+  champSt = save.champion ? STAGES.length - 1 : curStage(); champSel = null;
+  renderChamp();
   updNuts(); $('nextBtn').focus({preventScroll:true});
 }
 
@@ -7167,6 +7230,49 @@ $('freeShopBtn').addEventListener('click', () => { sfx.click?.(); shopFrom = 'fr
 $('freeStoreBtn').addEventListener('click', () => { sfx.click?.(); storeFrom = 'free'; openStore(); });
 $('freeBackBtn').addEventListener('click', () => { sfx.click?.(); openModes(); });
 let shopFrom = null;
+
+// menú del campeonato: puedes cambiar de etapa y pulsar cada rival para verlo (silueta si aún no le has vencido)
+let champSt = 0, champSel = null, champFightI = null;   // champFightI: rival elegido para pelear (uno ya vencido = revancha al 25%)
+function renderChamp(){
+  const st = champSt, S = STAGES[st], cur = save.champion ? STAGES.length - 1 : curStage();
+  applyTheme(S.theme);
+  $('champ').dataset.st = st;
+  $('stagePlace').textContent = save.champion && st === cur ? 'Campeón mundial' : `Etapa ${st+1} de ${STAGES.length} · ${S.place}`;
+  $('stageTitle').textContent = save.champion && st === cur ? '¡CAMPEÓN!' : S.name.toUpperCase();
+  $('champText').textContent = save.champion && st === cur ? 'VOLTA ya es campeón del mundo. Puedes volver a pelear contra cualquier rival (25% del premio) o empezar la historia de cero.' : S.story;
+  $('stPrev').disabled = st <= 0; $('stNext').disabled = st >= STAGES.length - 1;
+  const idx = RIVALS.map((r, i) => i).filter(i => RIVALS[i].stage === st);
+  if (champSel == null || !idx.includes(champSel)) champSel = idx.includes(save.beaten) ? save.beaten : idx[idx.length - 1];
+  $('ladder').innerHTML = idx.map(i => {
+    const r = RIVALS[i], beat = save.champion || i < save.beaten;
+    const stt = (beat ? 'done' : i === save.beaten ? 'next' : '') + (i === champSel ? ' sel' : '');
+    const sub = `${r.boss ? 'Jefe de la etapa · ' : ''}` + (beat ? `Revancha: ${Math.round(r.nuts*.25)} tuercas` : `Premio: ${r.nuts} tuercas${r.gift != null ? ' y una pieza ' + RARITY[r.gift].name.toLowerCase() : ''}`);
+    return `<li class="${stt}" data-ri="${i}" tabindex="0" role="button" aria-pressed="${i === champSel}"><i style="background:${r.css}"></i><div><b>${r.name}</b><small>${sub}</small></div><em>${beat ? 'Vencido' : i === save.beaten ? 'Siguiente' : 'Pendiente'}</em></li>`;
+  }).join('');
+  champBtn();
+  champShow();
+}
+// botón de combate: el siguiente rival, o revancha contra uno ya vencido (premio al 25%)
+function champBtn(){
+  const beat = save.champion || champSel < save.beaten, next = champSel === save.beaten;
+  $('nextBtn').disabled = !(beat || next);
+  $('nextBtn').textContent = beat ? 'REVANCHA · 25% DEL PREMIO' : next ? '¡COMBATE!' : 'BLOQUEADO';
+}
+const silMat = new THREE.MeshBasicMaterial({color:0x07080d}); silMat.userData.shared = true;
+function champShow(){
+  const r = RIVALS[champSel], beat = save.champion || champSel < save.beaten;
+  showView('champ', r, r.lo);
+  if (!beat) E.r.group.traverse(o => {   // aún sin vencer: solo su silueta en negro
+    if (o.isSprite || o.isPoints || o.isLight || o.isLine) o.visible = false;
+    else if (o.isMesh && o.material !== outlineMat) o.material = silMat;
+  });
+}
+$('stPrev').addEventListener('click', () => { if (champSt > 0){ sfx.click?.(); champSt--; champSel = null; renderChamp(); } });
+$('stNext').addEventListener('click', () => { if (champSt < STAGES.length - 1){ sfx.click?.(); champSt++; champSel = null; renderChamp(); } });
+const pickRival = li => { if (!li) return; const i = +li.dataset.ri; if (i === champSel) return; sfx.click?.(); champSel = i;
+  $('ladder').querySelectorAll('li').forEach(x => { const on = +x.dataset.ri === i; x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on); }); champBtn(); champShow(); };
+$('ladder').addEventListener('click', e => pickRival(e.target.closest('li[data-ri]')));
+$('ladder').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pickRival(e.target.closest('li[data-ri]')); } });
 // escaparate del campeonato: el ring de la etapa con tu próximo rival en el centro
 let champView = null;
 function champViewOn(){ showView('champ', champRival(), champRival().lo); }
@@ -7282,7 +7388,7 @@ function start(){
   hideScreens();
   $('hud').style.visibility = ''; $('touch').style.visibility = '';
   mode = 'fight';
-  if (gameMode === 'champ'){ rival = champRival(); enemyLo = rival.lo; }
+  if (gameMode === 'champ'){ rival = champFightI != null ? RIVALS[champFightI] : champRival(); enemyLo = rival.lo; }
   else if (dbgRival){ rival = dbgRival; enemyLo = rival.lo; }
   else { rival = freeRival(); enemyLo = freeCfg.lo || freeLo(); }
   const stg = gameMode === 'champ' || dbgRival ? rival.stage : Math.min(freeCfg.st, curStage());
@@ -7493,7 +7599,7 @@ $('dbgRivalGo').addEventListener('click', () => { debugLo = dbg.lo; dbgRival = R
 $('dbgUnlockDun').addEventListener('click', () => { const d = dunData(0); d.clears = Math.max(1, d.clears); persist(); $('dbgMsg').textContent = 'Mazmorras desbloqueadas: ya puedes entrar en Las Cloacas Tóxicas desde el modo mazmorra.'; });
 $('dbgNuts').addEventListener('click', () => { save.nuts += 1000; persist(); updNuts(); $('dbgMsg').textContent = `Ahora tienes ${save.nuts} tuercas.`; });
 $('dbgBack').addEventListener('click', () => { debugLo = null; hideScreens(); mode = 'menu'; reset(); openModes(); });
-$('nextBtn').addEventListener('click', start);
+$('nextBtn').addEventListener('click', () => { if ($('nextBtn').disabled) return; champFightI = champSel; start(); });
 $('champShopBtn').addEventListener('click', () => { debugLo = null; openShop(); });
 $('storeBtn').addEventListener('click', () => { storeFrom = 'hub'; openStore(); });
 $('toStoreBtn').addEventListener('click', () => { storeFrom = 'shop'; openStore(); });
